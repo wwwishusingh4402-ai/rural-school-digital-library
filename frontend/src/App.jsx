@@ -1,0 +1,687 @@
+import React, { useState, useEffect, useCallback } from 'react';
+
+function App() {
+  // Theme state
+  const [theme, setTheme] = useState(() => {
+    return localStorage.getItem('gyanganga-theme') || 'light';
+  });
+
+  // App & Book States
+  const [books, setBooks] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState('All');
+  const [activeTab, setActiveTab] = useState('browse'); // 'browse' or 'manage'
+  
+  // Connection & Cache States
+  const [isOnline, setIsOnline] = useState(navigator.onLine);
+  const [cacheStatus, setCacheStatus] = useState('none'); // 'none', 'network-fresh', 'hit-fresh', 'hit-stale', 'hit-fresh-offline'
+  const [cacheTimestamp, setCacheTimestamp] = useState(null);
+  const [cacheAgeText, setCacheAgeText] = useState('');
+  const [syncStatus, setSyncStatus] = useState(''); // Status messages for manual syncing
+
+  // Book Reader State
+  const [selectedBook, setSelectedBook] = useState(null);
+  const [aiWord, setAiWord] = useState('');
+  const [aiResult, setAiResult] = useState(null);
+  const [aiLoading, setAiLoading] = useState(false);
+
+  // New Book Form State
+  const [formSuccess, setFormSuccess] = useState('');
+  const [newBook, setNewBook] = useState({
+    title: '',
+    author: '',
+    category: 'Science',
+    description: '',
+    language: 'English',
+    coverImage: '',
+    content: ''
+  });
+
+  // Initialize Theme
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('gyanganga-theme', theme);
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme(prev => prev === 'light' ? 'dark' : 'light');
+  };
+
+  // Fetch books
+  const fetchBooks = useCallback(async (isManualSync = false) => {
+    setLoading(true);
+    setError(null);
+    if (isManualSync) {
+      setSyncStatus('Syncing digital collection...');
+    }
+    
+    try {
+      // If manual sync is requested and online, append a query parameter to bypass cache check
+      const url = isManualSync && isOnline
+        ? `/api/books?_sync=${Date.now()}`
+        : '/api/books';
+
+      const response = await fetch(url);
+      
+      // Read custom headers from Service Worker
+      const swCacheStatus = response.headers.get('x-cache-status') || 'network-fresh';
+      const swCacheTimestamp = response.headers.get('x-cache-timestamp');
+
+      const data = await response.json();
+      
+      if (response.ok) {
+        setBooks(data);
+        setCacheStatus(swCacheStatus);
+        if (swCacheTimestamp) {
+          setCacheTimestamp(parseInt(swCacheTimestamp, 10));
+        } else {
+          setCacheTimestamp(Date.now());
+        }
+        
+        if (isManualSync) {
+          setSyncStatus('Collection synced successfully!');
+          setTimeout(() => setSyncStatus(''), 3000);
+        }
+      } else {
+        throw new Error(data.error || 'Failed to fetch digital collection');
+      }
+    } catch (err) {
+      console.error('Fetch error:', err);
+      setError(err.message || 'Server connection failed. No cached library found.');
+      if (isManualSync) {
+        setSyncStatus('Sync failed: Server unreachable.');
+        setTimeout(() => setSyncStatus(''), 3000);
+      }
+    } finally {
+      setLoading(false);
+    }
+  }, [isOnline]);
+
+  // Connection listeners
+  useEffect(() => {
+    const handleOnline = () => {
+      setIsOnline(true);
+      setSyncStatus('Internet restored. Syncing collection...');
+      fetchBooks().then(() => {
+        setSyncStatus('Sync completed automatically!');
+        setTimeout(() => setSyncStatus(''), 3000);
+      });
+    };
+
+    const handleOffline = () => {
+      setIsOnline(false);
+    };
+
+    window.addEventListener('online', handleOnline);
+    window.addEventListener('offline', handleOffline);
+
+    // Initial load
+    fetchBooks();
+
+    return () => {
+      window.removeEventListener('online', handleOnline);
+      window.removeEventListener('offline', handleOffline);
+    };
+  }, [fetchBooks]);
+
+  // Update Cache Age display text every few seconds
+  useEffect(() => {
+    if (!cacheTimestamp) return;
+
+    const updateAge = () => {
+      const diffMs = Date.now() - cacheTimestamp;
+      const diffSec = Math.floor(diffMs / 1000);
+      
+      if (diffSec < 10) {
+        setCacheAgeText('Just now');
+      } else if (diffSec < 60) {
+        setCacheAgeText(`${diffSec} seconds ago`);
+      } else {
+        const diffMin = Math.floor(diffSec / 60);
+        const remSec = diffSec % 60;
+        setCacheAgeText(`${diffMin}m ${remSec}s ago`);
+      }
+    };
+
+    updateAge();
+    const interval = setInterval(updateAge, 5000);
+    return () => clearInterval(interval);
+  }, [cacheTimestamp]);
+
+  // Handle clarifying words via NLP
+  const handleWordClarification = async (word) => {
+    if (!word || word.trim().length === 0) return;
+    
+    setAiLoading(true);
+    setAiResult(null);
+    setAiWord(word);
+
+    try {
+      // Use GET request for caching support in service worker
+      const cleanWord = encodeURIComponent(word.trim());
+      const context = selectedBook ? encodeURIComponent(selectedBook.title) : '';
+      const response = await fetch(`/api/ai/clarify?word=${cleanWord}&contextText=${context}`);
+      
+      const swCacheStatus = response.headers.get('x-cache-status') || 'network-fresh';
+      const data = await response.json();
+
+      if (response.ok) {
+        setAiResult({
+          ...data,
+          status: swCacheStatus
+        });
+      } else {
+        throw new Error(data.error || 'Failed to clarify term.');
+      }
+    } catch (error) {
+      console.error('AI Clarification failed:', error);
+      setAiResult({
+        word,
+        definition: 'Could not connect to the clarification service. This word context was not cached previously.',
+        context: 'Offline Mode fallback',
+        translation: 'इस शब्द का अनुवाद उपलब्ध नहीं है (ऑफ़लाइन सीमा)।',
+        status: 'offline-error'
+      });
+    } finally {
+      setAiLoading(false);
+    }
+  };
+
+  // Add a new book (Teacher / Librarian Panel)
+  const handleAddBook = async (e) => {
+    e.preventDefault();
+    if (!isOnline) {
+      alert('You are currently offline. You cannot add new books to the remote library without an internet connection.');
+      return;
+    }
+
+    setFormSuccess('');
+    setError(null);
+
+    // Basic validation
+    if (!newBook.title || !newBook.author || !newBook.category || !newBook.description || !newBook.content) {
+      alert('Please fill out all required fields.');
+      return;
+    }
+
+    try {
+      const response = await fetch('/api/books', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(newBook)
+      });
+
+      const data = await response.json();
+
+      if (response.ok) {
+        setFormSuccess('Book successfully added to the digital collection!');
+        setNewBook({
+          title: '',
+          author: '',
+          category: 'Science',
+          description: '',
+          language: 'English',
+          coverImage: '',
+          content: ''
+        });
+        // Refresh the list of books
+        fetchBooks();
+      } else {
+        throw new Error(data.error || 'Failed to add book.');
+      }
+    } catch (err) {
+      console.error('Add book error:', err);
+      alert(err.message || 'Error occurred while saving book.');
+    }
+  };
+
+  // Input change handler
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    setNewBook(prev => ({
+      ...prev,
+      [name]: value
+    }));
+  };
+
+  // Interactive reading text parser
+  const renderInteractiveText = (text) => {
+    if (!text) return null;
+    const paragraphs = text.split('\n');
+    return paragraphs.map((para, pIdx) => {
+      // Split on spacing elements to preserve spacing, and map words
+      const words = para.split(/(\s+)/);
+      return (
+        <p key={pIdx} style={{ marginBottom: '16px' }}>
+          {words.map((word, wIdx) => {
+            if (/^\s+$/.test(word)) {
+              return word;
+            }
+            // Strip punctuation for lookup purposes
+            const cleanWord = word.replace(/[.,\/#!$%\^&\*;:{}=\-_`~()?"'।]/g, "");
+            if (cleanWord.length === 0) {
+              return word;
+            }
+            return (
+              <span 
+                key={wIdx} 
+                className="interactive-word"
+                onClick={() => handleWordClarification(cleanWord)}
+                title="Tap to explain with AI assistant"
+              >
+                {word}
+              </span>
+            );
+          })}
+        </p>
+      );
+    });
+  };
+
+  // Filter books locally by query & category
+  const filteredBooks = books.filter(book => {
+    const matchesSearch = book.title.toLowerCase().includes(searchQuery.toLowerCase()) || 
+                          book.author.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                          book.description.toLowerCase().includes(searchQuery.toLowerCase());
+    
+    const matchesCategory = selectedCategory === 'All' || book.category === selectedCategory;
+
+    return matchesSearch && matchesCategory;
+  });
+
+  // Extract unique categories for filtering
+  const categories = ['All', ...new Set(books.map(b => b.category))];
+
+  return (
+    <>
+      {/* App Header */}
+      <header className="app-header">
+        <div className="logo-section">
+          <div className="logo-icon">GG</div>
+          <div className="logo-title">
+            <h1>GyanGanga</h1>
+            <div className="logo-subtitle">Rural School Digital Library</div>
+          </div>
+        </div>
+
+        <div className="header-controls">
+          {/* Online status indicator */}
+          <div className={`status-badge ${isOnline ? 'online' : 'offline'}`}>
+            <span className="status-dot"></span>
+            <span>{isOnline ? 'Online' : 'Offline Mode'}</span>
+          </div>
+
+          {/* Theme switcher */}
+          <button className="btn-icon-only" onClick={toggleTheme} aria-label="Toggle Theme" title="Toggle Light/Dark Theme">
+            {theme === 'light' ? '🌙' : '☀️'}
+          </button>
+        </div>
+      </header>
+
+      {/* Connection notification bar */}
+      {syncStatus && (
+        <div className="notification-banner info">
+          <span>ℹ️ {syncStatus}</span>
+        </div>
+      )}
+
+      {/* Cache Status bar */}
+      <section className="cache-info-banner">
+        <div className="cache-info-text">
+          <span>📦 Library Cache Status:</span>
+          {cacheStatus === 'network-fresh' && (
+            <span className="cache-indicator-pill fresh">Live (Network)</span>
+          )}
+          {cacheStatus === 'hit-fresh' && (
+            <span className="cache-indicator-pill fresh">Cached (Fresh)</span>
+          )}
+          {cacheStatus === 'hit-fresh-offline' && (
+            <span className="cache-indicator-pill fresh">Offline (Fresh Cache)</span>
+          )}
+          {cacheStatus.includes('stale') && (
+            <span className="cache-indicator-pill stale">Stale Cache (Expired)</span>
+          )}
+          {cacheStatus === 'none' && (
+            <span className="cache-indicator-pill offline">Not Cached</span>
+          )}
+          {cacheTimestamp && (
+            <span style={{ color: 'var(--text-muted)' }}>
+              (Last Updated: {cacheAgeText})
+            </span>
+          )}
+        </div>
+        
+        {isOnline && (
+          <button 
+            className="btn-secondary" 
+            onClick={() => fetchBooks(true)} 
+            disabled={loading}
+            style={{ padding: '6px 12px', fontSize: '0.8rem' }}
+          >
+            🔄 Sync Library
+          </button>
+        )}
+      </section>
+
+      {/* Tab Selectors */}
+      <div className="controls-row">
+        <div className="tab-buttons">
+          <button 
+            className={`tab-btn ${activeTab === 'browse' ? 'active' : ''}`}
+            onClick={() => { setActiveTab('browse'); setFormSuccess(''); }}
+          >
+            📚 Browse Digital Books
+          </button>
+          <button 
+            className={`tab-btn ${activeTab === 'manage' ? 'active' : ''}`}
+            onClick={() => setActiveTab('manage')}
+          >
+            ✏️ Manage Collection (Teachers)
+          </button>
+        </div>
+
+        {activeTab === 'browse' && (
+          <div className="search-filter-box">
+            <input 
+              type="text"
+              placeholder="Search books, authors, description..."
+              className="search-input"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+            />
+            <select 
+              className="category-select"
+              value={selectedCategory}
+              onChange={(e) => setSelectedCategory(e.target.value)}
+            >
+              {categories.map(cat => (
+                <option key={cat} value={cat}>{cat}</option>
+              ))}
+            </select>
+          </div>
+        )}
+      </div>
+
+      {/* Error state */}
+      {error && (
+        <div className="notification-banner warning" style={{ margin: '20px 0' }}>
+          <span>⚠️ {error}</span>
+          <button className="btn-secondary" onClick={() => fetchBooks(false)} style={{ padding: '4px 10px', fontSize: '0.75rem' }}>Retry</button>
+        </div>
+      )}
+
+      {/* Browse Tab content */}
+      {activeTab === 'browse' && (
+        <>
+          {loading && books.length === 0 ? (
+            <div className="ai-loading-spinner" style={{ minHeight: '200px' }}>
+              <div className="spinner"></div>
+              <p>Loading digital books catalog...</p>
+            </div>
+          ) : filteredBooks.length === 0 ? (
+            <div className="empty-state">
+              <h3>No Books Found</h3>
+              <p>Try refining your search text or choosing a different category filter.</p>
+            </div>
+          ) : (
+            <div className="books-grid">
+              {filteredBooks.map((book) => (
+                <article key={book._id} className="book-card">
+                  <div className="book-cover-container">
+                    <img 
+                      src={book.coverImage || "https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=400&q=80"} 
+                      alt={book.title} 
+                      className="book-cover"
+                      onError={(e) => {
+                        e.target.src = "https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=400&q=80";
+                      }}
+                    />
+                    <span className="book-badge">{book.category}</span>
+                    <span className="book-lang-badge">{book.language}</span>
+                  </div>
+                  <div className="book-details">
+                    <h3 className="book-title" title={book.title}>{book.title}</h3>
+                    <p className="book-author">By {book.author}</p>
+                    <p className="book-desc">{book.description}</p>
+                    <div className="book-footer">
+                      <button className="btn-primary" onClick={() => setSelectedBook(book)}>
+                        📖 Read Offline
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
+        </>
+      )}
+
+      {/* Teacher / Collection Management Tab content */}
+      {activeTab === 'manage' && (
+        <section className="empty-state" style={{ textAlign: 'left', maxWidth: '800px', margin: '0 auto 40px auto' }}>
+          <h2 style={{ marginBottom: '10px' }}>Librarian Desk</h2>
+          <p style={{ marginBottom: '20px' }}>
+            Add and manage books in the digital library collection. Added items are automatically cached for student reading during active connection periods.
+          </p>
+
+          {!isOnline && (
+            <div className="notification-banner warning" style={{ marginBottom: '20px' }}>
+              <span>⚠️ <strong>Collection management is locked:</strong> You are offline. Please restore your internet connection to add books to the database.</span>
+            </div>
+          )}
+
+          {formSuccess && (
+            <div className="notification-banner success" style={{ marginBottom: '20px' }}>
+              <span>✅ {formSuccess}</span>
+            </div>
+          )}
+
+          <form onSubmit={handleAddBook}>
+            <div className="form-grid">
+              <div className="form-group">
+                <label htmlFor="title">Book Title *</label>
+                <input 
+                  type="text" 
+                  id="title" 
+                  name="title" 
+                  placeholder="e.g. Life Under the Oceans" 
+                  value={newBook.title}
+                  onChange={handleInputChange}
+                  disabled={!isOnline}
+                  required 
+                />
+              </div>
+              <div className="form-group">
+                <label htmlFor="author">Author *</label>
+                <input 
+                  type="text" 
+                  id="author" 
+                  name="author" 
+                  placeholder="e.g. Dr. Robert Ballard" 
+                  value={newBook.author}
+                  onChange={handleInputChange}
+                  disabled={!isOnline}
+                  required 
+                />
+              </div>
+              <div className="form-group">
+                <label htmlFor="category">Category *</label>
+                <select 
+                  id="category" 
+                  name="category" 
+                  value={newBook.category}
+                  onChange={handleInputChange}
+                  disabled={!isOnline}
+                >
+                  <option value="Science">Science & Nature</option>
+                  <option value="Literature">Literature & Stories</option>
+                  <option value="Mathematics">Mathematics & Puzzles</option>
+                  <option value="History">History & Geography</option>
+                  <option value="General">General Knowledge</option>
+                </select>
+              </div>
+              <div className="form-group">
+                <label htmlFor="language">Language *</label>
+                <select 
+                  id="language" 
+                  name="language" 
+                  value={newBook.language}
+                  onChange={handleInputChange}
+                  disabled={!isOnline}
+                >
+                  <option value="English">English</option>
+                  <option value="Hindi">Hindi (हिंदी)</option>
+                  <option value="Bilingual">Bilingual</option>
+                </select>
+              </div>
+              <div className="form-group full-width">
+                <label htmlFor="coverImage">Cover Image URL</label>
+                <input 
+                  type="url" 
+                  id="coverImage" 
+                  name="coverImage" 
+                  placeholder="https://images.unsplash.com/..." 
+                  value={newBook.coverImage}
+                  onChange={handleInputChange}
+                  disabled={!isOnline}
+                />
+              </div>
+              <div className="form-group full-width">
+                <label htmlFor="description">Short Description *</label>
+                <textarea 
+                  id="description" 
+                  name="description" 
+                  placeholder="Describe what the book is about, summaries, target age..." 
+                  value={newBook.description}
+                  onChange={handleInputChange}
+                  disabled={!isOnline}
+                  required
+                ></textarea>
+              </div>
+              <div className="form-group full-width">
+                <label htmlFor="content">Book Text / Chapter Content *</label>
+                <textarea 
+                  id="content" 
+                  name="content" 
+                  placeholder="Paste the book pages, content, or chapters here. Words will be interactive for student lookups." 
+                  value={newBook.content}
+                  onChange={handleInputChange}
+                  disabled={!isOnline}
+                  style={{ height: '180px' }}
+                  required
+                ></textarea>
+              </div>
+            </div>
+            
+            <div className="form-actions">
+              <button 
+                type="submit" 
+                className="btn-primary" 
+                disabled={!isOnline}
+              >
+                📥 Add Book to Catalog
+              </button>
+            </div>
+          </form>
+        </section>
+      )}
+
+      {/* Book Reader Modal */}
+      {selectedBook && (
+        <div className="modal-overlay" onClick={() => { setSelectedBook(null); setAiResult(null); setAiWord(''); }}>
+          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-header">
+              <div className="modal-title">
+                <h2>{selectedBook.title}</h2>
+                <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>By {selectedBook.author} • Click any word below to clarify concepts</p>
+              </div>
+              <button className="btn-icon-only" onClick={() => { setSelectedBook(null); setAiResult(null); setAiWord(''); }}>✕</button>
+            </div>
+            <div className="modal-body">
+              <div className="reader-container">
+                {/* Book Text Reader Panel */}
+                <div className="reader-text-area">
+                  {renderInteractiveText(selectedBook.content)}
+                </div>
+
+                {/* AI Assistant Sidebar Panel */}
+                <div className="ai-panel">
+                  <div className="ai-panel-header">
+                    <span>🤖 AI Reading Assistant</span>
+                  </div>
+                  <div className="ai-panel-body">
+                    <p className="ai-instruction">
+                      Tap any word in the text on the left, or type a concept below for explanations tailored to rural learners.
+                    </p>
+                    
+                    <div className="ai-word-input-box">
+                      <input 
+                        type="text" 
+                        placeholder="Type a word..." 
+                        className="ai-word-input"
+                        value={aiWord}
+                        onChange={(e) => setAiWord(e.target.value)}
+                        onKeyDown={(e) => e.key === 'Enter' && handleWordClarification(aiWord)}
+                      />
+                      <button className="btn-primary" onClick={() => handleWordClarification(aiWord)}>Explain</button>
+                    </div>
+
+                    {aiLoading && (
+                      <div className="ai-loading-spinner">
+                        <div className="spinner"></div>
+                        <p>Asking assistant...</p>
+                      </div>
+                    )}
+
+                    {aiResult && (
+                      <div className="ai-result-card">
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                          <span className="ai-result-word">{aiResult.word}</span>
+                          <span className="ai-result-meta">{aiResult.context}</span>
+                        </div>
+                        
+                        <p className="ai-result-def">{aiResult.definition}</p>
+                        
+                        {aiResult.translation && (
+                          <div className="ai-result-trans">
+                            <strong>Local Translation:</strong>
+                            <p style={{ fontSize: '0.85rem', marginTop: '2px', color: 'inherit' }}>{aiResult.translation}</p>
+                          </div>
+                        )}
+
+                        {/* Cache metadata for explanation */}
+                        <div className="ai-result-cache-status-container" style={{ display: 'flex', alignItems: 'center', gap: '6px', marginTop: '4px' }}>
+                          <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Status:</span>
+                          {aiResult.status === 'network-fresh' && (
+                            <span className="ai-result-cache-status fresh">Online (Fresh)</span>
+                          )}
+                          {aiResult.status && aiResult.status.startsWith('hit') && (
+                            <span className="ai-result-cache-status cached">Cached (Offline)</span>
+                          )}
+                          {aiResult.status === 'offline-error' && (
+                            <span className="ai-result-cache-status stale">Uncached (Offline Error)</span>
+                          )}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* App Footer */}
+      <footer className="app-footer">
+        <p>© 2026 GyanGanga Library. Designed for low bandwidth connectivity and rural digital literacy.</p>
+      </footer>
+    </>
+  );
+}
+
+export default App;
