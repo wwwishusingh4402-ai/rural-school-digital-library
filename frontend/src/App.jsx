@@ -104,7 +104,7 @@ function App() {
     const handleOnline = () => {
       setIsOnline(true);
       setSyncStatus('Internet restored. Syncing collection...');
-      fetchBooks().then(() => {
+      fetchBooks(true).then(() => {
         setSyncStatus('Sync completed automatically!');
         setTimeout(() => setSyncStatus(''), 3000);
       });

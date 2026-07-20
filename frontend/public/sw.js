@@ -47,6 +47,11 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const requestUrl = new URL(event.request.url);
 
+  // Skip non-http/https requests
+  if (!requestUrl.protocol.startsWith('http')) {
+    return;
+  }
+
   // Check if it's an API request
   if (requestUrl.pathname.startsWith('/api/')) {
     // Only cache GET requests
@@ -57,8 +62,12 @@ self.addEventListener('fetch', (event) => {
       event.respondWith(fetch(event.request));
     }
   } else {
-    // Static assets - Cache First strategy
-    event.respondWith(handleStaticFetch(event.request));
+    // Static assets - Cache First strategy (only for GET requests)
+    if (event.request.method === 'GET') {
+      event.respondWith(handleStaticFetch(event.request));
+    } else {
+      event.respondWith(fetch(event.request));
+    }
   }
 });
 
@@ -78,7 +87,7 @@ async function handleStaticFetch(request) {
     return networkResponse;
   } catch (error) {
     // Return offline fallback if it's a document/page
-    if (request.headers.get('accept').includes('text/html')) {
+    if (request.headers.get('accept') && request.headers.get('accept').includes('text/html')) {
       const fallback = await caches.match('/index.html');
       if (fallback) return fallback;
     }
@@ -86,12 +95,48 @@ async function handleStaticFetch(request) {
   }
 }
 
+// Helper to remove custom cache bypass parameter '_sync'
+function getCleanRequest(request) {
+  const url = new URL(request.url);
+  if (url.searchParams.has('_sync')) {
+    url.searchParams.delete('_sync');
+    return new Request(url.toString(), {
+      method: request.method,
+      headers: request.headers,
+      mode: request.mode,
+      credentials: request.credentials,
+      redirect: request.redirect
+    });
+  }
+  return request;
+}
+
 // Network-First with Cache Expiry and Fallback Strategy for API
 async function handleApiFetch(request) {
   const cache = await caches.open(DATA_CACHE_NAME);
-  const cachedResponse = await cache.match(request);
+  
+  // Create clean request for cache lookup/storage (without _sync param)
+  const cleanRequest = getCleanRequest(request);
+  const cachedResponse = await cache.match(cleanRequest);
   
   const isOnline = navigator.onLine;
+  const hasSyncParam = new URL(request.url).searchParams.has('_sync');
+
+  // If a manual or automatic sync is requested (represented by _sync param) and we are online,
+  // bypass cache and fetch directly from network to refresh the cache.
+  if (hasSyncParam && isOnline) {
+    try {
+      console.log(`[Service Worker] Sync requested. Fetching fresh from network: ${request.url}`);
+      const networkResponse = await fetch(request);
+      if (networkResponse && networkResponse.status === 200) {
+        const now = Date.now();
+        await cacheResponseWithTimestamp(cache, cleanRequest, networkResponse.clone(), now);
+        return cloneResponseWithStatus(networkResponse, 'network-fresh', now);
+      }
+    } catch (err) {
+      console.warn(`[Service Worker] Sync fetch failed.`, err);
+    }
+  }
 
   if (cachedResponse) {
     const timestampHeader = cachedResponse.headers.get('x-cache-timestamp');
@@ -100,7 +145,7 @@ async function handleApiFetch(request) {
     const age = now - cachedTime;
     const isExpired = age > CACHE_EXPIRY_MS;
 
-    console.log(`[Service Worker] API Cache Hit: ${request.url}. Age: ${Math.round(age/1000)}s. Expired: ${isExpired}`);
+    console.log(`[Service Worker] API Cache Hit: ${cleanRequest.url}. Age: ${Math.round(age/1000)}s. Expired: ${isExpired}`);
 
     if (!isExpired && isOnline) {
       // Return fresh cache
@@ -114,7 +159,7 @@ async function handleApiFetch(request) {
         console.log(`[Service Worker] Cache expired. Fetching fresh data from network: ${request.url}`);
         const networkResponse = await fetch(request);
         if (networkResponse && networkResponse.status === 200) {
-          await cacheResponseWithTimestamp(cache, request, networkResponse.clone(), now);
+          await cacheResponseWithTimestamp(cache, cleanRequest, networkResponse.clone(), now);
           return cloneResponseWithStatus(networkResponse, 'network-fresh', now);
         }
       } catch (err) {
@@ -133,7 +178,7 @@ async function handleApiFetch(request) {
     const networkResponse = await fetch(request);
     if (networkResponse && networkResponse.status === 200) {
       const now = Date.now();
-      await cacheResponseWithTimestamp(cache, request, networkResponse.clone(), now);
+      await cacheResponseWithTimestamp(cache, cleanRequest, networkResponse.clone(), now);
       return cloneResponseWithStatus(networkResponse, 'network-fresh', now);
     }
     return networkResponse;
