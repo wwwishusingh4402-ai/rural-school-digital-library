@@ -1,5 +1,5 @@
 const STATIC_CACHE_NAME = 'rural-library-static-v1';
-const DATA_CACHE_NAME = 'rural-library-data-v1';
+const DATA_CACHE_NAME = 'rural-library-data-v2';
 
 // Cache expiration time: 2 minutes (120000 ms) for demo purposes, so it's easy to test
 const CACHE_EXPIRY_MS = 120000; 

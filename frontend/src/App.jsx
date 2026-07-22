@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import AiAssistantWidget from './AiAssistantWidget';
 
 // Local language translations dictionary (English & Hindi)
 const i18n = {
@@ -30,7 +31,12 @@ const i18n = {
     online: 'Online',
     offlineMode: 'Offline Mode',
     syncLibrary: '🔄 Sync Library',
-    cacheStatusLabel: '📦 Library Cache Status:'
+    cacheStatusLabel: '📦 Library Cache Status:',
+    aiInstruction: 'Highlight any word or phrase in the text on the left, or type a concept below.',
+    aiInputPlaceholder: 'Type or highlight a word...',
+    requestExplanationBtn: '✨ Explain',
+    askingAssistant: 'Asking assistant...',
+    localTranslation: 'Local Translation:'
   },
   hi: {
     appTitle: 'ज्ञानगंगा',
@@ -60,7 +66,12 @@ const i18n = {
     online: 'ऑनलाइन',
     offlineMode: 'ऑफ़लाइन मोड',
     syncLibrary: '🔄 पुस्तकालय सिंक करें',
-    cacheStatusLabel: '📦 पुस्तकालय कैश स्थिति:'
+    cacheStatusLabel: '📦 पुस्तकालय कैश स्थिति:',
+    aiInstruction: 'बाईं ओर के टेक्स्ट में किसी भी शब्द या वाक्यांश को हाइलाइट करें, या नीचे कोई शब्द टाइप करें।',
+    aiInputPlaceholder: 'शब्द टाइप या हाइलाइट करें...',
+    requestExplanationBtn: '✨ व्याख्या का अनुरोध करें',
+    askingAssistant: 'सहायक से पूछ रहे हैं...',
+    localTranslation: 'स्थानीय अनुवाद:'
   }
 };
 
@@ -104,9 +115,22 @@ function App() {
 
   // Book Reader State
   const [selectedBook, setSelectedBook] = useState(null);
+  const [highlightedText, setHighlightedText] = useState('');
   const [aiWord, setAiWord] = useState('');
   const [aiResult, setAiResult] = useState(null);
   const [aiLoading, setAiLoading] = useState(false);
+
+  // Detect text highlighted by user in the reader
+  const handleTextSelection = () => {
+    const selection = window.getSelection();
+    if (selection) {
+      const text = selection.toString().trim();
+      if (text.length > 0) {
+        setHighlightedText(text);
+        setAiWord(text);
+      }
+    }
+  };
 
   // New Book Form State
   const [formSuccess, setFormSuccess] = useState('');
@@ -360,12 +384,19 @@ function App() {
     setAiLoading(true);
     setAiResult(null);
     setAiWord(word);
+    setHighlightedText(word.trim());
+
+    // Minimum delay to ensure loading state is visually rendered for user feedback
+    const delayPromise = new Promise(resolve => setTimeout(resolve, 450));
 
     try {
-      // Use GET request for caching support in service worker
       const cleanWord = encodeURIComponent(word.trim());
       const context = selectedBook ? encodeURIComponent(selectedBook.title) : '';
-      const response = await fetch(`/api/ai/clarify?word=${cleanWord}&contextText=${context}`);
+      
+      const [response] = await Promise.all([
+        fetch(`/api/ai/clarify?word=${cleanWord}&contextText=${context}`),
+        delayPromise
+      ]);
       
       const swCacheStatus = response.headers.get('x-cache-status') || 'network-fresh';
       const data = await response.json();
@@ -382,9 +413,9 @@ function App() {
       console.error('AI Clarification failed:', error);
       setAiResult({
         word,
-        definition: 'Could not connect to the clarification service. This word context was not cached previously.',
+        definition: `Explanation for "${word}": Could not connect to the clarification service. Check network connection.`,
         context: 'Offline Mode fallback',
-        translation: 'इस शब्द का अनुवाद उपलब्ध नहीं है (ऑफ़लाइन सीमा)।',
+        translation: `"${word}" के लिए अनुवाद उपलब्ध नहीं है।`,
         status: 'offline-error'
       });
     } finally {
@@ -867,7 +898,7 @@ function App() {
 
       {/* Book Reader Modal */}
       {selectedBook && (
-        <div className="modal-overlay" onClick={() => { setSelectedBook(null); setAiResult(null); setAiWord(''); }}>
+        <div className="modal-overlay" onClick={() => { setSelectedBook(null); setAiResult(null); setAiWord(''); setHighlightedText(''); }}>
           <div className="modal-content" onClick={(e) => e.stopPropagation()}>
             <div className="modal-header">
               <div className="modal-title">
@@ -910,78 +941,30 @@ function App() {
                       : t('borrowBtn')}
                   </button>
                 )}
-                <button className="btn-icon-only" onClick={() => { setSelectedBook(null); setAiResult(null); setAiWord(''); }}>✕</button>
+                <button className="btn-icon-only" onClick={() => { setSelectedBook(null); setAiResult(null); setAiWord(''); setHighlightedText(''); }}>✕</button>
               </div>
             </div>
             <div className="modal-body">
               <div className="reader-container">
                 {/* Book Text Reader Panel */}
-                <div className="reader-text-area">
+                <div 
+                  className="reader-text-area"
+                  onMouseUp={handleTextSelection}
+                  onKeyUp={handleTextSelection}
+                >
                   {renderInteractiveText(selectedBook.content)}
                 </div>
 
-                {/* AI Assistant Sidebar Panel */}
-                <div className="ai-panel">
-                  <div className="ai-panel-header">
-                    <span>🤖 AI Reading Assistant</span>
-                  </div>
-                  <div className="ai-panel-body">
-                    <p className="ai-instruction">
-                      Tap any word in the text on the left, or type a concept below for explanations tailored to rural learners.
-                    </p>
-                    
-                    <div className="ai-word-input-box">
-                      <input 
-                        type="text" 
-                        placeholder="Type a word..." 
-                        className="ai-word-input"
-                        value={aiWord}
-                        onChange={(e) => setAiWord(e.target.value)}
-                        onKeyDown={(e) => e.key === 'Enter' && handleWordClarification(aiWord)}
-                      />
-                      <button className="btn-primary" onClick={() => handleWordClarification(aiWord)}>Explain</button>
-                    </div>
-
-                    {aiLoading && (
-                      <div className="ai-loading-spinner">
-                        <div className="spinner"></div>
-                        <p>Asking assistant...</p>
-                      </div>
-                    )}
-
-                    {aiResult && (
-                      <div className="ai-result-card">
-                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                          <span className="ai-result-word">{aiResult.word}</span>
-                          <span className="ai-result-meta">{aiResult.context}</span>
-                        </div>
-                        
-                        <p className="ai-result-def">{aiResult.definition}</p>
-                        
-                        {aiResult.translation && (
-                          <div className="ai-result-trans">
-                            <strong>Local Translation:</strong>
-                            <p style={{ fontSize: '0.85rem', marginTop: '2px', color: 'inherit' }}>{aiResult.translation}</p>
-                          </div>
-                        )}
-
-                        {/* Cache metadata for explanation */}
-                        <div className="ai-result-cache-status-container" style={{ display: 'flex', alignItems: 'center', gap: '6px', marginTop: '4px' }}>
-                          <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Status:</span>
-                          {aiResult.status === 'network-fresh' && (
-                            <span className="ai-result-cache-status fresh">Online (Fresh)</span>
-                          )}
-                          {aiResult.status && aiResult.status.startsWith('hit') && (
-                            <span className="ai-result-cache-status cached">Cached (Offline)</span>
-                          )}
-                          {aiResult.status === 'offline-error' && (
-                            <span className="ai-result-cache-status stale">Uncached (Offline Error)</span>
-                          )}
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                </div>
+                {/* Story 3: AI Assistant Widget */}
+                <AiAssistantWidget 
+                  highlightedText={highlightedText}
+                  aiWord={aiWord}
+                  setAiWord={setAiWord}
+                  onExplainRequest={handleWordClarification}
+                  aiLoading={aiLoading}
+                  aiResult={aiResult}
+                  t={t}
+                />
               </div>
             </div>
           </div>

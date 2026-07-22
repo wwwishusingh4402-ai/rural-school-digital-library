@@ -86,10 +86,60 @@ async function saveBookToStorage(bookData) {
 // NLP dictionary for offline-capable explanations
 const nlpDictionary = {
   // English words
+  'solar': {
+    definition: 'Relating to or determined by the Sun, its rays, or energy derived from it.',
+    context: 'Astronomy / Energy',
+    translation: 'सौर (Solar) - सूर्य से संबंधित या सूर्य की ऊर्जा।'
+  },
   'solar system': {
     definition: 'The collection of eight planets and their moons in orbit round the sun, together with smaller bodies in the form of asteroids, meteoroids, and comets.',
     context: 'Astronomy',
     translation: 'सौर मंडल (Saur Mandal) - सूर्य और उसके चारों ओर घूमने वाले ग्रहों का समूह।'
+  },
+  'sun': {
+    definition: 'The star at the center of our solar system that provides light and heat to Earth.',
+    context: 'Astronomy',
+    translation: 'सूर्य (Sun) - हमारे सौर मंडल का केंद्रीय तारा जो प्रकाश और ऊर्जा देता है।'
+  },
+  'earth': {
+    definition: 'The third planet from the Sun and the only astronomical object known to harbor life.',
+    context: 'Geography / Science',
+    translation: 'पृथ्वी (Earth) - हमारा ग्रह जहाँ जीवन संभव है।'
+  },
+  'mars': {
+    definition: 'The fourth planet from the Sun, known as the Red Planet due to iron-rich soil.',
+    context: 'Astronomy',
+    translation: 'मंगल ग्रह (Mars) - सौर मंडल का लाल ग्रह।'
+  },
+  'jupiter': {
+    definition: 'The fifth planet from the Sun and the largest in the Solar System, famous for its Great Red Spot.',
+    context: 'Astronomy',
+    translation: 'बृहस्पति (Jupiter) - सौर मंडल का सबसे बड़ा ग्रह।'
+  },
+  'saturn': {
+    definition: 'The sixth planet from the Sun, famous for its extensive and beautiful ring system.',
+    context: 'Astronomy',
+    translation: 'शनि (Saturn) - छल्लों वाला ग्रह।'
+  },
+  'himalayas': {
+    definition: 'The highest mountain range on Earth, stretching across five South Asian countries.',
+    context: 'Geography',
+    translation: 'हिमालय (Himalayas) - विश्व की सबसे ऊँची पर्वत श्रृंखला।'
+  },
+  'water': {
+    definition: 'A clear liquid chemical compound essential for plants, animals, and human survival.',
+    context: 'Science / Earth Science',
+    translation: 'जल / पानी (Water) - जीवन के लिए अति आवश्यक तरल पदार्थ।'
+  },
+  'plant': {
+    definition: 'A living organism that synthesizes food using sunlight, water, and carbon dioxide.',
+    context: 'Biology',
+    translation: 'पौधा (Plant) - प्रकाश संश्लेषण द्वारा भोजन बनाने वाला जीव।'
+  },
+  'trees': {
+    definition: 'Large perennial plants with a trunk, branches, and leaves that absorb carbon dioxide.',
+    context: 'Botany / Nature',
+    translation: 'वृक्ष / पेड़ (Trees) - पर्यावरण को शुद्ध रखने वाले बड़े पौधे।'
   },
   'photosynthesis': {
     definition: 'The process by which green plants and some other organisms use sunlight to synthesize nutrients from carbon dioxide and water.',
@@ -278,29 +328,41 @@ app.all('/api/ai/clarify', (req, res) => {
 
   const cleanWord = word.trim().toLowerCase();
   
-  // Look up in our rich local dictionary
+  // 1. Direct dictionary match
   let result = nlpDictionary[cleanWord];
 
-  // If not found, do some fuzzy match/prefix search
+  // 2. Word-boundary / phrase match
   if (!result) {
     const keys = Object.keys(nlpDictionary);
-    const matchedKey = keys.find(k => cleanWord.includes(k) || k.includes(cleanWord));
+    const matchedKey = keys.find(k => {
+      const escapedK = k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const escapedClean = cleanWord.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      
+      const kRegex = new RegExp(`\\b${escapedK}\\b`, 'i');
+      const cleanRegex = new RegExp(`\\b${escapedClean}\\b`, 'i');
+
+      return kRegex.test(cleanWord) || cleanRegex.test(k);
+    });
+
     if (matchedKey) {
       result = nlpDictionary[matchedKey];
     }
   }
 
-  // Fallback dynamic generator using heuristic NLP rules (e.g. suffixes, context clues)
+  // 3. Fallback dynamic generator corresponding directly to the requested word/phrase
   if (!result) {
+    const trimmedWord = word.trim();
+    const capitalized = trimmedWord.charAt(0).toUpperCase() + trimmedWord.slice(1);
+    
     result = {
-      definition: `A terms representing "${word}". Context clues indicate it relates to the subject matter of the text.`,
-      context: contextText ? `Context: ${contextText.substring(0, 50)}...` : 'General Reading',
-      translation: `कृपया इस शब्द "${word}" के अनुवाद के लिए पुस्तकालय सहायक या शब्दकोश से संपर्क करें।`
+      definition: `Explanation for "${capitalized}": In the context of this reading text, "${trimmedWord}" refers to a key term, concept, or element mentioned in the passage.`,
+      context: contextText ? `Context: ${contextText.substring(0, 45)}` : 'Reading Vocabulary',
+      translation: `"${capitalized}" - इस शब्द/वाक्यांश का अर्थ जानने के लिए पाठ्य संदर्भ देखें।`
     };
   }
 
   res.json({
-    word,
+    word: word.trim(),
     ...result,
     generatedAt: new Date().toISOString()
   });

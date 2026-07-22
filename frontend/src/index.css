@@ -1033,3 +1033,28 @@ button:disabled {
   font-weight: 600;
   border-color: var(--border-color);
 }
+
+/* Story 3: AI Assistant Widget & Text Highlighting */
+.ai-assistant-widget {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  height: 100%;
+}
+
+.highlighted-text-badge {
+  background-color: var(--primary-glow);
+  border: 1px dashed var(--primary);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.btn-explain-request {
+  font-weight: 600;
+  white-space: nowrap;
+}

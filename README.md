@@ -14,6 +14,9 @@ GyanGanga is an offline-capable digital library and reading application designed
 - **Borrowing Status Indicators (Story 2)**: Displays clear status badges (`Available`, `Borrowed`, `Unavailable`) and total borrow counts per book.
 - **Graceful Error Handling (Story 2)**: Handles edge cases gracefully, such as unavailable books, already borrowed books, and offline borrowing attempts.
 - **Local Language Support / Localization (Story 2)**: Toggles the borrowing workflow UI, button labels, status indicators, and notification messages between English and local language (Hindi).
+- **Embedded AI Assistant Widget (Story 3)**: Embeds a dedicated AI assistant widget on the book reader screen with low-bandwidth optimized controls.
+- **Text Highlighting & Detection (Story 3)**: Allows students to highlight any word or multi-word phrase in the reader text area, automatically detecting and passing the selection to the widget.
+- **Explanation Request Action & Loading Feedback (Story 3)**: Provides an explanation request button that queries the clarification service, showing real-time loading state and offline cached responses.
 
 ## Technologies Used
 - **Frontend**: React, Vite, Service Worker API, Vanilla CSS
@@ -23,7 +26,7 @@ GyanGanga is an offline-capable digital library and reading application designed
   - `POST /api/books` - Add a new book (Teacher / Librarian).
   - `POST /api/books/:id/borrow` (or `POST /api/borrow/:id`) - Borrow an available book.
   - `POST /api/books/:id/return` (or `POST /api/return/:id`) - Return a borrowed book.
-  - `GET/POST /api/ai/clarify` - AI word lookup and explanation.
+  - `GET/POST /api/ai/clarify` - AI word/phrase lookup and explanation.
 
 ## How to Run Frontend and Backend
 
@@ -90,3 +93,12 @@ GyanGanga is an offline-capable digital library and reading application designed
 10. **Local Language Support Verification (Story 2)**:
     - Click the language toggle button in the header (`🌐 English` / `🌐 हिंदी`).
     - Verify that borrowing buttons, status indicators, tabs, and notification messages translate instantly into Hindi.
+11. **Embedded AI Assistant Widget (Story 3)**:
+    - Click **Read Offline** on any book to open the reader screen.
+    - Confirm the AI Assistant Widget is embedded on the right sidebar panel with low-bandwidth styled controls.
+12. **Text Highlighting & Selection (Story 3)**:
+    - Highlight any word or multi-word phrase in the reader text area.
+    - Confirm that the highlighted selection is detected and automatically displayed in the widget input and selection badge.
+13. **Request Explanation & Loading State (Story 3)**:
+    - Click the **✨ Explain** (or **✨ व्याख्या का अनुरोध करें**) button in the widget.
+    - Confirm the loading spinner appears while querying, followed by the definition, context, local translation, and cache status.
