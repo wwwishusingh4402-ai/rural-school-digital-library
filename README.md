@@ -17,9 +17,13 @@ GyanGanga is an offline-capable digital library and reading application designed
 - **Embedded AI Assistant Widget (Story 3)**: Embeds a dedicated AI assistant widget on the book reader screen with low-bandwidth optimized controls.
 - **Text Highlighting & Detection (Story 3)**: Allows students to highlight any word or multi-word phrase in the reader text area, automatically detecting and passing the selection to the widget.
 - **Explanation Request Action & Loading Feedback (Story 3)**: Provides an explanation request button that queries the clarification service, showing real-time loading state and offline cached responses.
+- **Offline Storage & Cache Manager (Story 4)**: Enables users to manually select and download digital books for offline reading, view total storage usage, and manage cached items.
+- **Storage Usage Calculation & Progress (Story 4)**: Calculates exact storage used by cached books (in KB/MB) along with browser storage quota estimates (`navigator.storage.estimate`).
+- **Cache Item Management & Deletion (Story 4)**: Supports removing individual cached books or clearing all offline cache entries, freeing local storage.
+- **Real-Time Cache UI Updates (Story 4)**: Dynamically updates storage metrics, cached item counts, and action buttons in real-time as books are downloaded or deleted.
 
 ## Technologies Used
-- **Frontend**: React, Vite, Service Worker API, Vanilla CSS
+- **Frontend**: React, Vite, Service Worker API, Cache API, Vanilla CSS
 - **Backend**: Node.js, Express, MongoDB (with local JSON file fallback)
 - **API Endpoints**:
   - `GET /api/books` - Retrieve all books in catalog.
@@ -102,3 +106,19 @@ GyanGanga is an offline-capable digital library and reading application designed
 13. **Request Explanation & Loading State (Story 3)**:
     - Click the **✨ Explain** (or **✨ व्याख्या का अनुरोध करें**) button in the widget.
     - Confirm the loading spinner appears while querying, followed by the definition, context, local translation, and cache status.
+14. **Offline & Cache Manager Tab (Story 4)**:
+    - Click the **💾 Offline & Cache** (or **💾 ऑफ़लाइन एवं कैश**) tab.
+    - Confirm the storage dashboard shows total storage used, number of cached books, and network mode.
+15. **Manual Selection & Offline Download (Story 4)**:
+    - Under **Available Books for Offline Download**, click **⬇️ Download Offline** on any available book.
+    - Verify that the button switches to loading state and the book immediately moves into the **Downloaded Books for Offline** list.
+16. **Real-Time Storage & UI Updates (Story 4)**:
+    - Confirm the **Storage Used** counter and **Cached Books** count update in real-time right after downloading.
+    - Return to the **📚 Browse Digital Books** tab and verify the book displays a **💾 Cached** / **💾 ऑफ़लाइन** badge on its cover.
+17. **Deleting Cached Books (Story 4)**:
+    - Switch back to the **💾 Offline & Cache** tab.
+    - Click **🗑️ Delete Cache** on a cached book.
+    - Verify the book is immediately removed from local storage and cache, and storage usage metrics decrease instantly.
+18. **Clear All Cache Action (Story 4)**:
+    - Click **🗑️ Clear All Offline Cache** and confirm the prompt.
+    - Verify all cached entries are removed and storage usage resets to 0 KB in real-time.

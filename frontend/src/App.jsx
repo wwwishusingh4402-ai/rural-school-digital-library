@@ -1,5 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import AiAssistantWidget from './AiAssistantWidget';
+import CacheManager from './CacheManager';
+import { isBookCached } from './offlineCache';
 
 // Local language translations dictionary (English & Hindi)
 const i18n = {
@@ -7,6 +9,7 @@ const i18n = {
     appTitle: 'GyanGanga',
     appSubtitle: 'Rural School Digital Library',
     browseTab: '📚 Browse Digital Books',
+    cacheTab: '💾 Offline & Cache',
     manageTab: '✏️ Manage Collection (Teachers)',
     searchPlaceholder: 'Search books, authors, description...',
     borrowBtn: '📥 Borrow Book',
@@ -36,12 +39,27 @@ const i18n = {
     aiInputPlaceholder: 'Type or highlight a word...',
     requestExplanationBtn: '✨ Explain',
     askingAssistant: 'Asking assistant...',
-    localTranslation: 'Local Translation:'
+    localTranslation: 'Local Translation:',
+    cacheManagerTitle: 'Offline Storage & Cache Manager',
+    cacheManagerDesc: 'Manually download books for offline reading, view local storage usage, and manage cached content.',
+    storageUsed: 'Storage Used',
+    totalCachedBooks: 'Cached Books',
+    downloadedBooksSection: 'Downloaded Books for Offline',
+    availableToDownloadSection: 'Available Books for Offline Download',
+    downloadBtn: '⬇️ Download Offline',
+    downloadingBtn: '⏳ Downloading...',
+    downloadedBtn: '✓ Cached Offline',
+    deleteCacheBtn: '🗑️ Delete Cache',
+    deletingBtn: '⏳ Deleting...',
+    clearAllCacheBtn: '🗑️ Clear All Offline Cache',
+    noCachedBooks: 'No books currently cached for offline reading.',
+    noCachedBooksSubtext: 'Select books from below to download them for offline access.'
   },
   hi: {
     appTitle: 'ज्ञानगंगा',
     appSubtitle: 'ग्रामीण विद्यालय डिजिटल पुस्तकालय',
     browseTab: '📚 डिजिटल पुस्तकें देखें',
+    cacheTab: '💾 ऑफ़लाइन एवं कैश',
     manageTab: '✏️ संग्रह प्रबंधन (शिक्षक)',
     searchPlaceholder: 'पुस्तकें, लेखक, विवरण खोजें...',
     borrowBtn: '📥 पुस्तक उधार लें',
@@ -71,7 +89,21 @@ const i18n = {
     aiInputPlaceholder: 'शब्द टाइप या हाइलाइट करें...',
     requestExplanationBtn: '✨ व्याख्या का अनुरोध करें',
     askingAssistant: 'सहायक से पूछ रहे हैं...',
-    localTranslation: 'स्थानीय अनुवाद:'
+    localTranslation: 'स्थानीय अनुवाद:',
+    cacheManagerTitle: 'ऑफ़लाइन संग्रहण एवं कैश प्रबंधक',
+    cacheManagerDesc: 'ऑफ़लाइन पढ़ने के लिए पुस्तकें डाउनलोड करें, स्थानीय संग्रहण उपयोग देखें और कैश की गई सामग्री का प्रबंधन करें।',
+    storageUsed: 'उपयोग किया गया संग्रहण',
+    totalCachedBooks: 'कैश की गई पुस्तकें',
+    downloadedBooksSection: 'ऑफ़लाइन डाउनलोड की गई पुस्तकें',
+    availableToDownloadSection: 'ऑफ़लाइन डाउनलोड के लिए उपलब्ध पुस्तकें',
+    downloadBtn: '⬇️ ऑफ़लाइन डाउनलोड करें',
+    downloadingBtn: '⏳ डाउनलोड हो रहा है...',
+    downloadedBtn: '✓ ऑफ़लाइन कैश',
+    deleteCacheBtn: '🗑️ कैश हटाएं',
+    deletingBtn: '⏳ हटा रहे हैं...',
+    clearAllCacheBtn: '🗑️ सभी ऑफ़लाइन कैश साफ़ करें',
+    noCachedBooks: 'वर्तमान में ऑफ़लाइन पढ़ने के लिए कोई पुस्तक कैश नहीं की गई है।',
+    noCachedBooksSubtext: 'ऑफ़लाइन पहुंच के लिए नीचे से पुस्तकें चुनें और डाउनलोड करें।'
   }
 };
 
@@ -632,6 +664,12 @@ function App() {
             {t('browseTab')}
           </button>
           <button 
+            className={`tab-btn ${activeTab === 'cache' ? 'active' : ''}`}
+            onClick={() => { setActiveTab('cache'); setFormSuccess(''); setBorrowMessage(null); }}
+          >
+            {t('cacheTab')}
+          </button>
+          <button 
             className={`tab-btn ${activeTab === 'manage' ? 'active' : ''}`}
             onClick={() => { setActiveTab('manage'); setBorrowMessage(null); }}
           >
@@ -702,6 +740,13 @@ function App() {
                       <span className="book-badge">{book.category}</span>
                       <span className="book-lang-badge">{book.language}</span>
 
+                      {/* Offline Cached Badge Indicator (Story 4) */}
+                      {isBookCached(bookId) && (
+                        <span className="cached-offline-badge" title="Cached for offline reading">
+                          💾 {uiLang === 'hi' ? 'ऑफ़लाइन' : 'Cached'}
+                        </span>
+                      )}
+
                       {/* Borrow Status Badge Overlay */}
                       {isBorrowed ? (
                         <span className="borrow-status-badge borrowed">
@@ -764,6 +809,17 @@ function App() {
             </div>
           )}
         </>
+      )}
+
+      {/* Offline Storage & Cache Manager Tab content (Story 4) */}
+      {activeTab === 'cache' && (
+        <CacheManager 
+          books={books}
+          setSelectedBook={setSelectedBook}
+          t={t}
+          isOnline={isOnline}
+          uiLang={uiLang}
+        />
       )}
 
       {/* Teacher / Collection Management Tab content */}
