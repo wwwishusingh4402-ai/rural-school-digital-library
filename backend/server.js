@@ -13,6 +13,7 @@ app.use(express.json());
 
 // Path to mock books file
 const booksFilePath = path.join(__dirname, 'data', 'books.json');
+const studentProgressFilePath = path.join(__dirname, 'data', 'student_progress.json');
 
 // Connect to MongoDB if MONGO_URI is present, otherwise fallback to mock JSON
 let isUsingMongoDB = false;
@@ -41,6 +42,44 @@ const bookSchema = new mongoose.Schema({
 }, { timestamps: true });
 
 const Book = mongoose.model('Book', bookSchema);
+
+// Student Progress Schema
+const studentProgressSchema = new mongoose.Schema({
+  studentId: { type: String, required: true },
+  studentName: { type: String, required: true },
+  class: { type: String, required: true },
+  bookId: { type: String, required: true },
+  bookTitle: { type: String, required: true },
+  pagesRead: { type: Number, default: 0 },
+  totalPages: { type: Number, default: 1 },
+  completionPercentage: { type: Number, default: 0 },
+  minutesSpent: { type: Number, default: 0 },
+  lastReadDate: { type: String, required: true },
+  status: { type: String, default: 'In Progress' }
+}, { timestamps: true });
+
+const StudentProgress = mongoose.model('StudentProgress', studentProgressSchema);
+
+// Helper to get student progress (from DB or File)
+async function getStudentProgressFromStorage() {
+  if (isUsingMongoDB) {
+    try {
+      const records = await StudentProgress.find({});
+      if (records && records.length > 0) {
+        return records;
+      }
+    } catch (e) {
+      console.error('Failed to fetch student progress from MongoDB, reading local JSON', e);
+    }
+  }
+  try {
+    const rawData = fs.readFileSync(studentProgressFilePath, 'utf8');
+    return JSON.parse(rawData);
+  } catch (error) {
+    console.error('Error reading student progress from file:', error);
+    return [];
+  }
+}
 
 // Helper to get books (from DB or File)
 async function getBooksFromStorage() {
@@ -366,6 +405,109 @@ app.all('/api/ai/clarify', (req, res) => {
     ...result,
     generatedAt: new Date().toISOString()
   });
+});
+
+// Helper for filtering student progress records
+function filterStudentProgressRecords(allRecords, filters = {}) {
+  const { class: className, book, date, search } = filters;
+  return allRecords.filter(record => {
+    // Filter by class
+    if (className && className !== 'All' && record.class !== className) {
+      return false;
+    }
+    // Filter by book (matches bookId or bookTitle)
+    if (book && book !== 'All') {
+      const matchId = record.bookId === book;
+      const matchTitle = record.bookTitle === book || record.bookTitle.toLowerCase().includes(book.toLowerCase());
+      if (!matchId && !matchTitle) return false;
+    }
+    // Filter by date (YYYY-MM-DD prefix match)
+    if (date && date !== 'All') {
+      if (!record.lastReadDate || !record.lastReadDate.startsWith(date)) {
+        return false;
+      }
+    }
+    // Search query (student name, student ID, or book title)
+    if (search && search.trim() !== '') {
+      const query = search.trim().toLowerCase();
+      const matchStudent = (record.studentName && record.studentName.toLowerCase().includes(query)) ||
+                           (record.studentId && record.studentId.toLowerCase().includes(query));
+      const matchBook = record.bookTitle && record.bookTitle.toLowerCase().includes(query);
+      if (!matchStudent && !matchBook) return false;
+    }
+    return true;
+  });
+}
+
+// API: Get student reading progress summaries with filtering
+app.get('/api/dashboard/progress', async (req, res) => {
+  try {
+    const allRecords = await getStudentProgressFromStorage();
+    const filteredRecords = filterStudentProgressRecords(allRecords, req.query);
+    res.json(filteredRecords);
+  } catch (error) {
+    console.error('Error fetching dashboard progress:', error);
+    res.status(500).json({ error: 'Failed to retrieve student reading progress' });
+  }
+});
+
+// API: Get summary statistics for teacher dashboard
+app.get('/api/dashboard/stats', async (req, res) => {
+  try {
+    const allRecords = await getStudentProgressFromStorage();
+    const filteredRecords = filterStudentProgressRecords(allRecords, req.query);
+
+    const totalRecords = filteredRecords.length;
+    const uniqueStudents = new Set(filteredRecords.map(r => r.studentId || r.studentName)).size;
+    const totalPagesRead = filteredRecords.reduce((sum, r) => sum + (r.pagesRead || 0), 0);
+    const avgPagesRead = totalRecords > 0 ? parseFloat((totalPagesRead / totalRecords).toFixed(1)) : 0;
+    
+    const totalCompletion = filteredRecords.reduce((sum, r) => {
+      const pct = r.completionPercentage !== undefined ? r.completionPercentage : (r.totalPages ? Math.round((r.pagesRead / r.totalPages) * 100) : 0);
+      return sum + pct;
+    }, 0);
+    const avgCompletionRate = totalRecords > 0 ? Math.round(totalCompletion / totalRecords) : 0;
+    const totalTimeSpentMinutes = filteredRecords.reduce((sum, r) => sum + (r.minutesSpent || 0), 0);
+    const completedCount = filteredRecords.filter(r => r.status === 'Completed').length;
+    const inProgressCount = filteredRecords.filter(r => r.status === 'In Progress').length;
+
+    res.json({
+      totalStudents: uniqueStudents,
+      totalRecords,
+      totalPagesRead,
+      avgPagesRead,
+      avgCompletionRate,
+      totalTimeSpentMinutes,
+      completedCount,
+      inProgressCount
+    });
+  } catch (error) {
+    console.error('Error calculating dashboard stats:', error);
+    res.status(500).json({ error: 'Failed to calculate summary statistics' });
+  }
+});
+
+// API: Get filter metadata (classes, books, dates)
+app.get('/api/dashboard/filters', async (req, res) => {
+  try {
+    const allRecords = await getStudentProgressFromStorage();
+    const classes = ['All', ...new Set(allRecords.map(r => r.class).filter(Boolean))];
+    
+    const booksMap = {};
+    allRecords.forEach(r => {
+      if (r.bookTitle) {
+        booksMap[r.bookId || r.bookTitle] = r.bookTitle;
+      }
+    });
+    const books = Object.entries(booksMap).map(([id, title]) => ({ id, title }));
+
+    const dates = ['All', ...new Set(allRecords.map(r => r.lastReadDate).filter(Boolean))].sort().reverse();
+
+    res.json({ classes, books, dates });
+  } catch (error) {
+    console.error('Error fetching dashboard filters:', error);
+    res.status(500).json({ error: 'Failed to retrieve filter options' });
+  }
 });
 
 app.listen(PORT, () => {

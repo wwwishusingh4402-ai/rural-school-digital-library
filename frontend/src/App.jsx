@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import AiAssistantWidget from './AiAssistantWidget';
 import CacheManager from './CacheManager';
+import TeacherDashboard from './TeacherDashboard';
 import { isBookCached } from './offlineCache';
 
 // Local language translations dictionary (English & Hindi)
@@ -10,6 +11,7 @@ const i18n = {
     appSubtitle: 'Rural School Digital Library',
     browseTab: '📚 Browse Digital Books',
     cacheTab: '💾 Offline & Cache',
+    dashboardTab: '📊 Teacher Dashboard',
     manageTab: '✏️ Manage Collection (Teachers)',
     searchPlaceholder: 'Search books, authors, description...',
     borrowBtn: '📥 Borrow Book',
@@ -53,13 +55,38 @@ const i18n = {
     deletingBtn: '⏳ Deleting...',
     clearAllCacheBtn: '🗑️ Clear All Offline Cache',
     noCachedBooks: 'No books currently cached for offline reading.',
-    noCachedBooksSubtext: 'Select books from below to download them for offline access.'
+    noCachedBooksSubtext: 'Select books from below to download them for offline access.',
+    dashboardTitle: 'Teacher Reading Dashboard',
+    dashboardSubtitle: 'Monitor, filter, and analyze student reading progress, page completion, and aggregate engagement statistics.',
+    filterByClass: 'Filter by Class',
+    filterByBook: 'Filter by Book',
+    filterByDate: 'Filter by Date',
+    searchStudent: 'Search Student Name or ID...',
+    allClasses: 'All Classes',
+    allBooks: 'All Books',
+    allDates: 'All Dates',
+    resetFilters: 'Reset Filters',
+    statTotalStudents: 'Total Students',
+    statTotalPages: 'Total Pages Read',
+    statAvgPages: 'Avg. Pages Read',
+    statAvgCompletion: 'Avg. Completion Rate',
+    studentListTitle: 'Student Progress Reports',
+    colStudent: 'Student Name',
+    colClass: 'Class',
+    colBook: 'Book Title',
+    colProgress: 'Reading Progress',
+    colTime: 'Time Spent',
+    colLastRead: 'Last Active',
+    colStatus: 'Status',
+    statusCompleted: 'Completed',
+    statusInProgress: 'In Progress'
   },
   hi: {
     appTitle: 'ज्ञानगंगा',
     appSubtitle: 'ग्रामीण विद्यालय डिजिटल पुस्तकालय',
     browseTab: '📚 डिजिटल पुस्तकें देखें',
     cacheTab: '💾 ऑफ़लाइन एवं कैश',
+    dashboardTab: '📊 शिक्षक डैशबोर्ड',
     manageTab: '✏️ संग्रह प्रबंधन (शिक्षक)',
     searchPlaceholder: 'पुस्तकें, लेखक, विवरण खोजें...',
     borrowBtn: '📥 पुस्तक उधार लें',
@@ -103,7 +130,31 @@ const i18n = {
     deletingBtn: '⏳ हटा रहे हैं...',
     clearAllCacheBtn: '🗑️ सभी ऑफ़लाइन कैश साफ़ करें',
     noCachedBooks: 'वर्तमान में ऑफ़लाइन पढ़ने के लिए कोई पुस्तक कैश नहीं की गई है।',
-    noCachedBooksSubtext: 'ऑफ़लाइन पहुंच के लिए नीचे से पुस्तकें चुनें और डाउनलोड करें।'
+    noCachedBooksSubtext: 'ऑफ़लाइन पहुंच के लिए नीचे से पुस्तकें चुनें और डाउनलोड करें।',
+    dashboardTitle: 'शिक्षक पठन डैशबोर्ड',
+    dashboardSubtitle: 'छात्रों की पठन प्रगति, पढ़े गए पृष्ठों और कुल आँकड़ों को देखें तथा फ़िल्टर करें।',
+    filterByClass: 'कक्षा अनुसार फ़िल्टर',
+    filterByBook: 'पुस्तक अनुसार फ़िल्टर',
+    filterByDate: 'दिनांक अनुसार फ़िल्टर',
+    searchStudent: 'छात्र का नाम या ID खोजें...',
+    allClasses: 'सभी कक्षाएं',
+    allBooks: 'सभी पुस्तकें',
+    allDates: 'सभी दिनांक',
+    resetFilters: 'फ़िल्टर रीसेट करें',
+    statTotalStudents: 'कुल छात्र',
+    statTotalPages: 'कुल पढ़े गए पृष्ठ',
+    statAvgPages: 'औसत पढ़े गए पृष्ठ',
+    statAvgCompletion: 'औसत पूर्णता दर',
+    studentListTitle: 'छात्र प्रगति रिपोर्ट',
+    colStudent: 'छात्र का नाम',
+    colClass: 'कक्षा',
+    colBook: 'पुस्तक',
+    colProgress: 'पठन प्रगति',
+    colTime: 'समय spent',
+    colLastRead: 'अंतिम सक्रिय',
+    colStatus: 'स्थिति',
+    statusCompleted: 'पूर्ण',
+    statusInProgress: 'प्रगति पर'
   }
 };
 
@@ -670,6 +721,12 @@ function App() {
             {t('cacheTab')}
           </button>
           <button 
+            className={`tab-btn ${activeTab === 'dashboard' ? 'active' : ''}`}
+            onClick={() => { setActiveTab('dashboard'); setFormSuccess(''); setBorrowMessage(null); }}
+          >
+            {t('dashboardTab')}
+          </button>
+          <button 
             className={`tab-btn ${activeTab === 'manage' ? 'active' : ''}`}
             onClick={() => { setActiveTab('manage'); setBorrowMessage(null); }}
           >
@@ -819,6 +876,15 @@ function App() {
           t={t}
           isOnline={isOnline}
           uiLang={uiLang}
+        />
+      )}
+
+      {/* Teacher Reading Dashboard Tab content (Story 5) */}
+      {activeTab === 'dashboard' && (
+        <TeacherDashboard 
+          t={t}
+          uiLang={uiLang}
+          isOnline={isOnline}
         />
       )}
 

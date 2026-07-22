@@ -21,6 +21,10 @@ GyanGanga is an offline-capable digital library and reading application designed
 - **Storage Usage Calculation & Progress (Story 4)**: Calculates exact storage used by cached books (in KB/MB) along with browser storage quota estimates (`navigator.storage.estimate`).
 - **Cache Item Management & Deletion (Story 4)**: Supports removing individual cached books or clearing all offline cache entries, freeing local storage.
 - **Real-Time Cache UI Updates (Story 4)**: Dynamically updates storage metrics, cached item counts, and action buttons in real-time as books are downloaded or deleted.
+- **Teacher Reading Progress Dashboard (Story 5)**: Provides teachers with a comprehensive dashboard to view, filter, and analyze student reading progress, page completion, and engagement.
+- **Student Progress Summaries & Reports (Story 5)**: Lists all students with detailed progress summaries including pages read, completion percentages, total reading time, last active dates, and status badges.
+- **Multi-Criteria Filtering (Story 5)**: Allows filtering student reading records dynamically by class, book title, date, or searching by student name/ID.
+- **Aggregate Statistics Display (Story 5)**: Computes and displays real-time aggregate statistics, prominently featuring Average Pages Read per student, Total Monitored Students, Total Pages Read, and Average Completion Rate.
 
 ## Technologies Used
 - **Frontend**: React, Vite, Service Worker API, Cache API, Vanilla CSS
@@ -31,6 +35,9 @@ GyanGanga is an offline-capable digital library and reading application designed
   - `POST /api/books/:id/borrow` (or `POST /api/borrow/:id`) - Borrow an available book.
   - `POST /api/books/:id/return` (or `POST /api/return/:id`) - Return a borrowed book.
   - `GET/POST /api/ai/clarify` - AI word/phrase lookup and explanation.
+  - `GET /api/dashboard/progress` - Fetch student reading progress records with filtering (`class`, `book`, `date`, `search`).
+  - `GET /api/dashboard/stats` - Retrieve aggregate reading summary statistics.
+  - `GET /api/dashboard/filters` - Fetch available filter metadata options (classes, books, dates).
 
 ## How to Run Frontend and Backend
 
@@ -122,3 +129,15 @@ GyanGanga is an offline-capable digital library and reading application designed
 18. **Clear All Cache Action (Story 4)**:
     - Click **🗑️ Clear All Offline Cache** and confirm the prompt.
     - Verify all cached entries are removed and storage usage resets to 0 KB in real-time.
+19. **Teacher Reading Dashboard Tab (Story 5)**:
+    - Click the **📊 Teacher Dashboard** (or **📊 शिक्षक डैशबोर्ड**) tab.
+    - Confirm the dashboard loads with summary statistics and a student reading progress report table.
+20. **Aggregate Statistics & Average Pages Read (Story 5)**:
+    - Verify that summary statistic cards are displayed at the top, showing **Average Pages Read**, **Total Students**, **Total Pages Read**, and **Avg. Completion Rate**.
+21. **Filtering Progress Reports (Story 5)**:
+    - Change the **Filter by Class** dropdown to `Class 5` or `Class 6`.
+    - Change the **Filter by Book** dropdown to a specific book, or type a student's name into **Search Student Name or ID...**.
+    - Confirm that the student list and aggregate statistics update dynamically based on the selected filters.
+22. **Reset Filters Action (Story 5)**:
+    - Click **🔄 Reset Filters**.
+    - Confirm all filter controls reset to `All` and all student reading records are re-displayed.
