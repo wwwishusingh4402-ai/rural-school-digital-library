@@ -10,10 +10,20 @@ GyanGanga is an offline-capable digital library and reading application designed
 - **Librarian Desk**: Allows teachers and librarians to add new books to the digital collection (available in online mode).
 - **AI Reading Assistant**: AI Reading Assistant helps students understand selected words while reading.
 - **Theme Selection**: Supports Light and Dark modes.
+- **Book Borrowing Workflow (Story 2)**: Allows students to borrow available books, view borrowing status, and return borrowed books.
+- **Borrowing Status Indicators (Story 2)**: Displays clear status badges (`Available`, `Borrowed`, `Unavailable`) and total borrow counts per book.
+- **Graceful Error Handling (Story 2)**: Handles edge cases gracefully, such as unavailable books, already borrowed books, and offline borrowing attempts.
+- **Local Language Support / Localization (Story 2)**: Toggles the borrowing workflow UI, button labels, status indicators, and notification messages between English and local language (Hindi).
 
 ## Technologies Used
 - **Frontend**: React, Vite, Service Worker API, Vanilla CSS
 - **Backend**: Node.js, Express, MongoDB (with local JSON file fallback)
+- **API Endpoints**:
+  - `GET /api/books` - Retrieve all books in catalog.
+  - `POST /api/books` - Add a new book (Teacher / Librarian).
+  - `POST /api/books/:id/borrow` (or `POST /api/borrow/:id`) - Borrow an available book.
+  - `POST /api/books/:id/return` (or `POST /api/return/:id`) - Return a borrowed book.
+  - `GET/POST /api/ai/clarify` - AI word lookup and explanation.
 
 ## How to Run Frontend and Backend
 
@@ -67,3 +77,16 @@ GyanGanga is an offline-capable digital library and reading application designed
 6. **Manual Sync**:
    - While online, click the **Sync Library** button.
    - The app updates from the server and displays `Collection synced successfully.`
+7. **Borrow Available Book (Story 2)**:
+   - While online, click **Borrow Book** on an available book card.
+   - The status badge updates to **Borrowed**, the borrow count increments, and a success banner appears.
+8. **Unavailable Book Handling (Story 2)**:
+   - Locate an unavailable book (marked **Unavailable** with a disabled button).
+   - Confirm that unavailable books cannot be borrowed and display clear status indicators.
+9. **Offline Borrowing Error Handling (Story 2)**:
+   - Disconnect internet / switch to Offline mode.
+   - Click the **Borrow Book** button.
+   - A user-friendly error message is displayed: `"You are offline. Please connect to the internet to borrow books."`
+10. **Local Language Support Verification (Story 2)**:
+    - Click the language toggle button in the header (`🌐 English` / `🌐 हिंदी`).
+    - Verify that borrowing buttons, status indicators, tabs, and notification messages translate instantly into Hindi.

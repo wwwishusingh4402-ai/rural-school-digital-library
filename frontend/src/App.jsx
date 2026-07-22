@@ -1,9 +1,78 @@
 import React, { useState, useEffect, useCallback } from 'react';
 
+// Local language translations dictionary (English & Hindi)
+const i18n = {
+  en: {
+    appTitle: 'GyanGanga',
+    appSubtitle: 'Rural School Digital Library',
+    browseTab: '📚 Browse Digital Books',
+    manageTab: '✏️ Manage Collection (Teachers)',
+    searchPlaceholder: 'Search books, authors, description...',
+    borrowBtn: '📥 Borrow Book',
+    borrowingBtn: '⏳ Borrowing...',
+    borrowedBtn: '✓ Borrowed',
+    unavailableBtn: '⛔ Unavailable',
+    returnBtn: '↩ Return Book',
+    returningBtn: '⏳ Returning...',
+    statusAvailable: 'Available',
+    statusBorrowed: 'Borrowed',
+    statusUnavailable: 'Unavailable',
+    borrowCountLabel: 'Borrowed {{count}} times',
+    borrowSuccess: 'Book borrowed successfully!',
+    returnSuccess: 'Book returned successfully!',
+    alreadyBorrowedError: 'You have already borrowed this book.',
+    unavailableError: 'This book is currently unavailable for borrowing.',
+    offlineBorrowError: 'You are offline. Please connect to the internet to borrow books.',
+    readOffline: '📖 Read Offline',
+    noBooksFound: 'No Books Found',
+    noBooksSubtext: 'Try refining your search text or choosing a different category filter.',
+    allCategories: 'All',
+    online: 'Online',
+    offlineMode: 'Offline Mode',
+    syncLibrary: '🔄 Sync Library',
+    cacheStatusLabel: '📦 Library Cache Status:'
+  },
+  hi: {
+    appTitle: 'ज्ञानगंगा',
+    appSubtitle: 'ग्रामीण विद्यालय डिजिटल पुस्तकालय',
+    browseTab: '📚 डिजिटल पुस्तकें देखें',
+    manageTab: '✏️ संग्रह प्रबंधन (शिक्षक)',
+    searchPlaceholder: 'पुस्तकें, लेखक, विवरण खोजें...',
+    borrowBtn: '📥 पुस्तक उधार लें',
+    borrowingBtn: '⏳ उधार ले रहे हैं...',
+    borrowedBtn: '✓ उधार ली गई',
+    unavailableBtn: '⛔ अनुपलब्ध',
+    returnBtn: '↩ पुस्तक लौटाएं',
+    returningBtn: '⏳ लौटा रहे हैं...',
+    statusAvailable: 'उपलब्ध',
+    statusBorrowed: 'उधार ली गई',
+    statusUnavailable: 'अनुपलब्ध',
+    borrowCountLabel: '{{count}} बार उधार ली गई',
+    borrowSuccess: 'पुस्तक सफलतापूर्वक उधार ली गई!',
+    returnSuccess: 'पुस्तक सफलतापूर्वक लौटा दी गई!',
+    alreadyBorrowedError: 'आप यह पुस्तक पहले ही उधार ले चुके हैं।',
+    unavailableError: 'यह पुस्तक वर्तमान में उधार लेने के लिए उपलब्ध नहीं है।',
+    offlineBorrowError: 'आप ऑफ़लाइन हैं। पुस्तकें उधार लेने के लिए कृपया इंटरनेट से जुड़ें।',
+    readOffline: '📖 ऑफ़लाइन पढ़ें',
+    noBooksFound: 'कोई पुस्तक नहीं मिली',
+    noBooksSubtext: 'खोज शब्द बदलें या कोई अन्य श्रेणी फ़िल्टर चुनें।',
+    allCategories: 'सभी',
+    online: 'ऑनलाइन',
+    offlineMode: 'ऑफ़लाइन मोड',
+    syncLibrary: '🔄 पुस्तकालय सिंक करें',
+    cacheStatusLabel: '📦 पुस्तकालय कैश स्थिति:'
+  }
+};
+
 function App() {
   // Theme state
   const [theme, setTheme] = useState(() => {
     return localStorage.getItem('gyanganga-theme') || 'light';
+  });
+
+  // Language state
+  const [uiLang, setUiLang] = useState(() => {
+    return localStorage.getItem('gyanganga-lang') || 'en';
   });
 
   // App & Book States
@@ -20,6 +89,18 @@ function App() {
   const [cacheTimestamp, setCacheTimestamp] = useState(null);
   const [cacheAgeText, setCacheAgeText] = useState('');
   const [syncStatus, setSyncStatus] = useState(''); // Status messages for manual syncing
+
+  // Borrowing States
+  const [borrowedBookIds, setBorrowedBookIds] = useState(() => {
+    try {
+      const saved = localStorage.getItem('gyanganga-borrowed-books');
+      return saved ? JSON.parse(saved) : [];
+    } catch (e) {
+      return [];
+    }
+  });
+  const [borrowingId, setBorrowingId] = useState(null);
+  const [borrowMessage, setBorrowMessage] = useState(null);
 
   // Book Reader State
   const [selectedBook, setSelectedBook] = useState(null);
@@ -47,6 +128,20 @@ function App() {
 
   const toggleTheme = () => {
     setTheme(prev => prev === 'light' ? 'dark' : 'light');
+  };
+
+  const toggleLanguage = () => {
+    const nextLang = uiLang === 'en' ? 'hi' : 'en';
+    setUiLang(nextLang);
+    localStorage.setItem('gyanganga-lang', nextLang);
+  };
+
+  const t = (key, params = {}) => {
+    let text = (i18n[uiLang] && i18n[uiLang][key]) || i18n.en[key] || key;
+    Object.keys(params).forEach(p => {
+      text = text.replace(`{{${p}}}`, params[p]);
+    });
+    return text;
   };
 
   // Fetch books
@@ -149,6 +244,114 @@ function App() {
     const interval = setInterval(updateAge, 5000);
     return () => clearInterval(interval);
   }, [cacheTimestamp]);
+
+  // Borrow Book Handler
+  const handleBorrowBook = async (book) => {
+    if (!book) return;
+    const bookId = book._id || book.id;
+
+    // Handle offline borrowing check
+    if (!navigator.onLine || !isOnline) {
+      const offlineMsg = t('offlineBorrowError');
+      setBorrowMessage({ type: 'danger', text: offlineMsg });
+      alert(offlineMsg);
+      return;
+    }
+
+    if (borrowedBookIds.includes(bookId)) {
+      setBorrowMessage({ type: 'warning', text: t('alreadyBorrowedError') });
+      return;
+    }
+
+    if (!book.available) {
+      setBorrowMessage({ type: 'danger', text: t('unavailableError') });
+      return;
+    }
+
+    setBorrowingId(bookId);
+    setBorrowMessage(null);
+
+    try {
+      const response = await fetch(`/api/books/${bookId}/borrow`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' }
+      });
+
+      const data = await response.json().catch(() => ({}));
+
+      if (response.ok && data.book) {
+        const updatedList = [...borrowedBookIds, bookId];
+        setBorrowedBookIds(updatedList);
+        localStorage.setItem('gyanganga-borrowed-books', JSON.stringify(updatedList));
+
+        setBooks(prev => prev.map(b => (b._id === bookId || b.id === bookId) ? data.book : b));
+
+        if (selectedBook && (selectedBook._id === bookId || selectedBook.id === bookId)) {
+          setSelectedBook(data.book);
+        }
+
+        setBorrowMessage({ type: 'success', text: `${t('borrowSuccess')} ("${book.title}")` });
+      } else {
+        const isOffline = !navigator.onLine || !isOnline || response.status === 503;
+        const errMsg = isOffline ? t('offlineBorrowError') : (data.error || t('unavailableError'));
+        setBorrowMessage({ type: 'danger', text: errMsg });
+        if (isOffline) {
+          alert(errMsg);
+        }
+      }
+    } catch (err) {
+      console.error('Borrow error:', err);
+      const offlineMsg = t('offlineBorrowError');
+      setBorrowMessage({ type: 'danger', text: offlineMsg });
+      alert(offlineMsg);
+    } finally {
+      setBorrowingId(null);
+    }
+  };
+
+  // Return Book Handler
+  const handleReturnBook = async (book) => {
+    if (!book) return;
+    const bookId = book._id || book.id;
+
+    if (!isOnline) {
+      setBorrowMessage({ type: 'warning', text: t('offlineBorrowError') });
+      return;
+    }
+
+    setBorrowingId(bookId);
+    setBorrowMessage(null);
+
+    try {
+      const response = await fetch(`/api/books/${bookId}/return`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' }
+      });
+
+      const data = await response.json();
+
+      if (response.ok && data.book) {
+        const updatedList = borrowedBookIds.filter(id => id !== bookId);
+        setBorrowedBookIds(updatedList);
+        localStorage.setItem('gyanganga-borrowed-books', JSON.stringify(updatedList));
+
+        setBooks(prev => prev.map(b => (b._id === bookId || b.id === bookId) ? data.book : b));
+
+        if (selectedBook && (selectedBook._id === bookId || selectedBook.id === bookId)) {
+          setSelectedBook(data.book);
+        }
+
+        setBorrowMessage({ type: 'success', text: `${t('returnSuccess')} ("${book.title}")` });
+      } else {
+        setBorrowMessage({ type: 'danger', text: data.error || 'Failed to return book.' });
+      }
+    } catch (err) {
+      console.error('Return error:', err);
+      setBorrowMessage({ type: 'danger', text: 'Error returning book.' });
+    } finally {
+      setBorrowingId(null);
+    }
+  };
 
   // Handle clarifying words via NLP
   const handleWordClarification = async (word) => {
@@ -262,7 +465,7 @@ function App() {
               return word;
             }
             // Strip punctuation for lookup purposes
-            const cleanWord = word.replace(/[.,\/#!$%\^&\*;:{}=\-_`~()?"'।]/g, "");
+            const cleanWord = word.replace(/[.,/#!$%^&*;:{}=\-_`~()?"'।]/g, "");
             if (cleanWord.length === 0) {
               return word;
             }
@@ -303,8 +506,8 @@ function App() {
         <div className="logo-section">
           <div className="logo-icon">GG</div>
           <div className="logo-title">
-            <h1>GyanGanga</h1>
-            <div className="logo-subtitle">Rural School Digital Library</div>
+            <h1>{t('appTitle')}</h1>
+            <div className="logo-subtitle">{t('appSubtitle')}</div>
           </div>
         </div>
 
@@ -312,8 +515,19 @@ function App() {
           {/* Online status indicator */}
           <div className={`status-badge ${isOnline ? 'online' : 'offline'}`}>
             <span className="status-dot"></span>
-            <span>{isOnline ? 'Online' : 'Offline Mode'}</span>
+            <span>{isOnline ? t('online') : t('offlineMode')}</span>
           </div>
+
+          {/* Language Toggle Button */}
+          <button 
+            className="btn-secondary lang-toggle-btn" 
+            onClick={toggleLanguage} 
+            aria-label="Toggle Language" 
+            title="Switch Language (English / हिंदी)"
+            style={{ padding: '6px 12px', fontSize: '0.85rem' }}
+          >
+            🌐 {uiLang === 'en' ? 'हिंदी' : 'English'}
+          </button>
 
           {/* Theme switcher */}
           <button className="btn-icon-only" onClick={toggleTheme} aria-label="Toggle Theme" title="Toggle Light/Dark Theme">
@@ -329,10 +543,20 @@ function App() {
         </div>
       )}
 
+      {/* Borrowing workflow UI error / success notification bar */}
+      {borrowMessage && (
+        <div className={`notification-banner ${borrowMessage.type}`} style={{ margin: '16px 0' }}>
+          <span>
+            {borrowMessage.type === 'success' ? '✅' : borrowMessage.type === 'danger' ? '⛔' : '⚠️'} {borrowMessage.text}
+          </span>
+          <button className="btn-icon-only" onClick={() => setBorrowMessage(null)} style={{ padding: '2px 8px', fontSize: '0.8rem' }}>✕</button>
+        </div>
+      )}
+
       {/* Cache Status bar */}
       <section className="cache-info-banner">
         <div className="cache-info-text">
-          <span>📦 Library Cache Status:</span>
+          <span>{t('cacheStatusLabel')}</span>
           {cacheStatus === 'network-fresh' && (
             <span className="cache-indicator-pill fresh">Live (Network)</span>
           )}
@@ -362,7 +586,7 @@ function App() {
             disabled={loading}
             style={{ padding: '6px 12px', fontSize: '0.8rem' }}
           >
-            🔄 Sync Library
+            {t('syncLibrary')}
           </button>
         )}
       </section>
@@ -372,15 +596,15 @@ function App() {
         <div className="tab-buttons">
           <button 
             className={`tab-btn ${activeTab === 'browse' ? 'active' : ''}`}
-            onClick={() => { setActiveTab('browse'); setFormSuccess(''); }}
+            onClick={() => { setActiveTab('browse'); setFormSuccess(''); setBorrowMessage(null); }}
           >
-            📚 Browse Digital Books
+            {t('browseTab')}
           </button>
           <button 
             className={`tab-btn ${activeTab === 'manage' ? 'active' : ''}`}
-            onClick={() => setActiveTab('manage')}
+            onClick={() => { setActiveTab('manage'); setBorrowMessage(null); }}
           >
-            ✏️ Manage Collection (Teachers)
+            {t('manageTab')}
           </button>
         </div>
 
@@ -388,7 +612,7 @@ function App() {
           <div className="search-filter-box">
             <input 
               type="text"
-              placeholder="Search books, authors, description..."
+              placeholder={t('searchPlaceholder')}
               className="search-input"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
@@ -399,7 +623,7 @@ function App() {
               onChange={(e) => setSelectedCategory(e.target.value)}
             >
               {categories.map(cat => (
-                <option key={cat} value={cat}>{cat}</option>
+                <option key={cat} value={cat}>{cat === 'All' ? t('allCategories') : cat}</option>
               ))}
             </select>
           </div>
@@ -424,37 +648,88 @@ function App() {
             </div>
           ) : filteredBooks.length === 0 ? (
             <div className="empty-state">
-              <h3>No Books Found</h3>
-              <p>Try refining your search text or choosing a different category filter.</p>
+              <h3>{t('noBooksFound')}</h3>
+              <p>{t('noBooksSubtext')}</p>
             </div>
           ) : (
             <div className="books-grid">
-              {filteredBooks.map((book) => (
-                <article key={book._id} className="book-card">
-                  <div className="book-cover-container">
-                    <img 
-                      src={book.coverImage || "https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=400&q=80"} 
-                      alt={book.title} 
-                      className="book-cover"
-                      onError={(e) => {
-                        e.target.src = "https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=400&q=80";
-                      }}
-                    />
-                    <span className="book-badge">{book.category}</span>
-                    <span className="book-lang-badge">{book.language}</span>
-                  </div>
-                  <div className="book-details">
-                    <h3 className="book-title" title={book.title}>{book.title}</h3>
-                    <p className="book-author">By {book.author}</p>
-                    <p className="book-desc">{book.description}</p>
-                    <div className="book-footer">
-                      <button className="btn-primary" onClick={() => setSelectedBook(book)}>
-                        📖 Read Offline
-                      </button>
+              {filteredBooks.map((book) => {
+                const bookId = book._id || book.id;
+                const isBorrowed = borrowedBookIds.includes(bookId);
+
+                return (
+                  <article key={bookId} className="book-card">
+                    <div className="book-cover-container">
+                      <img 
+                        src={book.coverImage || "https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=400&q=80"} 
+                        alt={book.title} 
+                        className="book-cover"
+                        onError={(e) => {
+                          e.target.src = "https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=400&q=80";
+                        }}
+                      />
+                      <span className="book-badge">{book.category}</span>
+                      <span className="book-lang-badge">{book.language}</span>
+
+                      {/* Borrow Status Badge Overlay */}
+                      {isBorrowed ? (
+                        <span className="borrow-status-badge borrowed">
+                          ✓ {t('statusBorrowed')}
+                        </span>
+                      ) : !book.available ? (
+                        <span className="borrow-status-badge unavailable">
+                          ⛔ {t('statusUnavailable')}
+                        </span>
+                      ) : (
+                        <span className="borrow-status-badge available">
+                          ● {t('statusAvailable')}
+                        </span>
+                      )}
                     </div>
-                  </div>
-                </article>
-              ))}
+                    <div className="book-details">
+                      <h3 className="book-title" title={book.title}>{book.title}</h3>
+                      <div className="book-meta-info" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
+                        <span className="book-author" style={{ marginBottom: 0 }}>By {book.author}</span>
+                        <span className="borrowed-count-pill" title="Total borrow count">
+                          📊 {t('borrowCountLabel', { count: book.borrowedCount || 0 })}
+                        </span>
+                      </div>
+                      <p className="book-desc">{book.description}</p>
+                      
+                      <div className="book-footer" style={{ gap: '8px' }}>
+                        <button className="btn-primary" onClick={() => setSelectedBook(book)}>
+                          {t('readOffline')}
+                        </button>
+
+                        {/* Borrow / Return Action Button */}
+                        {isBorrowed ? (
+                          <button 
+                            className="btn-secondary btn-borrow-action"
+                            onClick={() => handleReturnBook(book)}
+                            disabled={borrowingId === bookId}
+                            style={{ borderColor: 'var(--primary)', color: 'var(--primary)' }}
+                          >
+                            {borrowingId === bookId ? t('returningBtn') : t('returnBtn')}
+                          </button>
+                        ) : (
+                          <button 
+                            className={`btn-borrow-action ${!book.available ? 'btn-unavailable' : 'btn-borrow-active'}`}
+                            onClick={() => handleBorrowBook(book)}
+                            disabled={!book.available || borrowingId === bookId}
+                            title={!book.available ? t('unavailableError') : t('borrowBtn')}
+                          >
+                            {borrowingId === bookId
+                              ? t('borrowingBtn')
+                              : !book.available
+                              ? t('unavailableBtn')
+                              : t('borrowBtn')}
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
             </div>
           )}
         </>
@@ -597,9 +872,46 @@ function App() {
             <div className="modal-header">
               <div className="modal-title">
                 <h2>{selectedBook.title}</h2>
-                <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>By {selectedBook.author} • Click any word below to clarify concepts</p>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginTop: '4px' }}>
+                  <span style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>By {selectedBook.author}</span>
+                  
+                  {borrowedBookIds.includes(selectedBook._id || selectedBook.id) ? (
+                    <span className="borrow-status-badge borrowed" style={{ position: 'static' }}>✓ {t('statusBorrowed')}</span>
+                  ) : !selectedBook.available ? (
+                    <span className="borrow-status-badge unavailable" style={{ position: 'static' }}>⛔ {t('statusUnavailable')}</span>
+                  ) : (
+                    <span className="borrow-status-badge available" style={{ position: 'static' }}>● {t('statusAvailable')}</span>
+                  )}
+                </div>
               </div>
-              <button className="btn-icon-only" onClick={() => { setSelectedBook(null); setAiResult(null); setAiWord(''); }}>✕</button>
+
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                {/* Borrow / Return Button inside Modal Header */}
+                {borrowedBookIds.includes(selectedBook._id || selectedBook.id) ? (
+                  <button 
+                    className="btn-secondary" 
+                    onClick={() => handleReturnBook(selectedBook)}
+                    disabled={borrowingId === (selectedBook._id || selectedBook.id)}
+                    style={{ padding: '6px 12px', fontSize: '0.8rem' }}
+                  >
+                    {borrowingId === (selectedBook._id || selectedBook.id) ? t('returningBtn') : t('returnBtn')}
+                  </button>
+                ) : (
+                  <button 
+                    className={`btn-borrow-action ${!selectedBook.available ? 'btn-unavailable' : 'btn-borrow-active'}`}
+                    onClick={() => handleBorrowBook(selectedBook)}
+                    disabled={!selectedBook.available || borrowingId === (selectedBook._id || selectedBook.id)}
+                    style={{ padding: '6px 12px', fontSize: '0.8rem' }}
+                  >
+                    {borrowingId === (selectedBook._id || selectedBook.id)
+                      ? t('borrowingBtn')
+                      : !selectedBook.available
+                      ? t('unavailableBtn')
+                      : t('borrowBtn')}
+                  </button>
+                )}
+                <button className="btn-icon-only" onClick={() => { setSelectedBook(null); setAiResult(null); setAiWord(''); }}>✕</button>
+              </div>
             </div>
             <div className="modal-body">
               <div className="reader-container">

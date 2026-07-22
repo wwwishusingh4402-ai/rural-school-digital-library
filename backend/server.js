@@ -180,6 +180,92 @@ app.post('/api/books', async (req, res) => {
   }
 });
 
+// API: Borrow a book
+app.post('/api/books/:id/borrow', async (req, res) => {
+  const { id } = req.params;
+  try {
+    if (isUsingMongoDB) {
+      if (!mongoose.Types.ObjectId.isValid(id)) {
+        return res.status(400).json({ error: 'Invalid book ID format' });
+      }
+      const book = await Book.findById(id);
+      if (!book) {
+        return res.status(404).json({ error: 'Book not found' });
+      }
+      if (!book.available) {
+        return res.status(400).json({ error: 'This book is currently unavailable for borrowing' });
+      }
+      book.borrowedCount = (book.borrowedCount || 0) + 1;
+      book.available = false;
+      await book.save();
+      return res.json({ message: 'Book borrowed successfully', book });
+    } else {
+      const books = await getBooksFromStorage();
+      const bookIndex = books.findIndex(b => b._id === id || b.id === id);
+      if (bookIndex === -1) {
+        return res.status(404).json({ error: 'Book not found' });
+      }
+      const book = books[bookIndex];
+      if (!book.available) {
+        return res.status(400).json({ error: 'This book is currently unavailable for borrowing' });
+      }
+      book.borrowedCount = (book.borrowedCount || 0) + 1;
+      book.available = false;
+      books[bookIndex] = book;
+      fs.writeFileSync(booksFilePath, JSON.stringify(books, null, 2), 'utf8');
+      return res.json({ message: 'Book borrowed successfully', book });
+    }
+  } catch (error) {
+    console.error('Borrow error:', error);
+    res.status(500).json({ error: 'Failed to process borrow request' });
+  }
+});
+
+// Alias for /api/borrow/:id
+app.post('/api/borrow/:id', async (req, res) => {
+  req.url = `/api/books/${req.params.id}/borrow`;
+  app._router.handle(req, res);
+});
+
+// API: Return a borrowed book
+app.post('/api/books/:id/return', async (req, res) => {
+  const { id } = req.params;
+  try {
+    if (isUsingMongoDB) {
+      if (!mongoose.Types.ObjectId.isValid(id)) {
+        return res.status(400).json({ error: 'Invalid book ID format' });
+      }
+      const book = await Book.findById(id);
+      if (!book) {
+        return res.status(404).json({ error: 'Book not found' });
+      }
+      book.available = true;
+      await book.save();
+      return res.json({ message: 'Book returned successfully', book });
+    } else {
+      const books = await getBooksFromStorage();
+      const bookIndex = books.findIndex(b => b._id === id || b.id === id);
+      if (bookIndex === -1) {
+        return res.status(404).json({ error: 'Book not found' });
+      }
+      const book = books[bookIndex];
+      book.available = true;
+      books[bookIndex] = book;
+      fs.writeFileSync(booksFilePath, JSON.stringify(books, null, 2), 'utf8');
+      return res.json({ message: 'Book returned successfully', book });
+    }
+  } catch (error) {
+    console.error('Return error:', error);
+    res.status(500).json({ error: 'Failed to process return request' });
+  }
+});
+
+// Alias for /api/return/:id
+app.post('/api/return/:id', async (req, res) => {
+  req.url = `/api/books/${req.params.id}/return`;
+  app._router.handle(req, res);
+});
+
 // API: AI explanation helper (NLP simulated service with translation)
 // Supports both GET (for easy SW caching) and POST
 app.all('/api/ai/clarify', (req, res) => {

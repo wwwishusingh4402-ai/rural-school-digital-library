@@ -8,7 +8,7 @@
     "language": "English",
     "coverImage": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=400&q=80",
     "content": "Our Solar System consists of a central star called the Sun, and all the objects that travel around it. These objects include eight planets: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, and Neptune. Mercury is the closest planet to the Sun. It is very hot during the day and freezing cold at night. Venus is the brightest object in our night sky after the Moon, and it has thick clouds of acid. Earth is our home, the only planet known to harbor life and liquid water. Mars is known as the Red Planet because of its iron-rich soil. Jupiter is the largest planet, famous for its Great Red Spot, a giant storm. Saturn has beautiful rings made of ice and rock. Uranus tilts on its side as it orbits, and Neptune is a windy, blue ice giant. Beyond these planets are dwarf planets like Pluto, and millions of asteroids and comets.",
-    "borrowedCount": 12,
+    "borrowedCount": 14,
     "available": true
   },
   {
@@ -32,7 +32,7 @@
     "language": "English",
     "coverImage": "https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=400&q=80",
     "content": "Mathematics is not just about memorizing formulas; it is a way of thinking! Let's explore a simple puzzle. Imagine you have a basket of apples. If you double the number of apples and add 5, you get 25. How many apples did you start with? Let's solve this step by step. First, write down the equation: 2 * x + 5 = 25. Next, subtract 5 from both sides of the equation: 2 * x = 20. Finally, divide both sides by 2: x = 10. You started with 10 apples! Mathematics helps us solve real-life puzzles every day, from calculating change at a shop to measuring ingredients for cooking.",
-    "borrowedCount": 8,
+    "borrowedCount": 9,
     "available": true
   },
   {
@@ -56,7 +56,7 @@
     "language": "English",
     "coverImage": "https://images.unsplash.com/photo-1599849594747-d88d2f537f0d?auto=format&fit=crop&w=400&q=80",
     "content": "India's struggle for independence was a long and inspiring movement. For nearly two centuries, India was ruled by the British Empire. The fight for freedom saw many phases. It began with the Revolt of 1857, also known as the First War of Independence. Later, leaders like Mahatma Gandhi introduced non-violent protests, such as the Satyagraha and the Salt March. Gandhi advocated for truth and non-violence (Ahimsa), mobilizing millions of ordinary citizens. Other great leaders like Netaji Subhas Chandra Bose, Bhagat Singh, Sardar Vallabhbhai Patel, and Jawaharlal Nehru contributed in diverse ways. Finally, on August 15, 1947, India became a free nation, starting its journey as the world's largest democracy.",
-    "borrowedCount": 18,
+    "borrowedCount": 19,
     "available": true
   },
   {
@@ -81,6 +81,6 @@
     "coverImage": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600",
     "content": "The Himalayas are the highest mountain range on Earth. They stretch across five countries: India, Nepal, Bhutan, China, and Pakistan. Mount Everest, the world's tallest mountain, is part of the Himalayas.\n\nThe Himalayas are often called the \"Water Tower of Asia\" because many important rivers, such as the Ganga, Brahmaputra, and Indus, begin there. These rivers provide water to millions of people.\n\nThe region is home to many plants and animals, including snow leopards, red pandas, and Himalayan monals. Many people visit the Himalayas for trekking, mountain climbing, and to enjoy the beautiful scenery.\n\nThe Himalayas also have great cultural and historical importance. Many ancient temples, monasteries, and pilgrimage sites are located in these mountains.",
     "borrowedCount": 0,
-    "available": true
+    "available": false
   }
 ]
