@@ -673,19 +673,17 @@ button:disabled {
 
 /* Words interactives */
 .interactive-word {
-  display: inline-block;
-  cursor: help;
-  border-bottom: 2px dashed var(--primary);
-  padding: 0 2px;
+  display: inline;
+  cursor: pointer;
+  border-bottom: none;
+  padding: 0 1px;
   border-radius: 2px;
-  transition: all 0.2s;
-  font-weight: 500;
+  transition: all 0.15s ease;
 }
 
 .interactive-word:hover {
   background-color: var(--primary-glow);
   color: var(--primary);
-  transform: translateY(-1px);
 }
 
 /* AI Assistant Panel */
@@ -1744,8 +1742,153 @@ button:disabled {
 }
 
 .status-pill.in-progress {
-  background-color: var(--info-bg);
+  background-color: var(--bg-tertiary);
   color: var(--info);
   border: 1px solid var(--info-border);
 }
+
+/* ==========================================================================
+   Story 7: Word Difficulty Highlighting & Explanation Suggestions
+   ========================================================================== */
+
+/* Highlighted difficult words in text */
+.interactive-word.difficult-word {
+  background-color: rgba(245, 158, 11, 0.18);
+  border-bottom: 2px solid #f59e0b;
+  border-radius: 4px;
+  padding: 1px 4px;
+  margin: 0 1px;
+  font-weight: 600;
+  box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.25);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.interactive-word.difficult-word:hover {
+  background-color: rgba(245, 158, 11, 0.35);
+  border-bottom-color: #d97706;
+  color: #b45309;
+  transform: translateY(-1.5px) scale(1.03);
+  box-shadow: 0 2px 8px rgba(245, 158, 11, 0.4);
+}
+
+[data-theme="dark"] .interactive-word.difficult-word {
+  background-color: rgba(251, 191, 36, 0.22);
+  border-bottom-color: #fbbf24;
+  color: #fef08a;
+  box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.3);
+}
+
+[data-theme="dark"] .interactive-word.difficult-word:hover {
+  background-color: rgba(251, 191, 36, 0.4);
+  color: #ffffff;
+}
+
+/* Suggested Words Bar above Reader */
+.suggested-words-bar {
+  background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-tertiary) 100%);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.suggested-words-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  gap: 12px;
+}
+
+.suggested-words-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-toggle-highlight {
+  font-size: 0.75rem;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+}
+
+.btn-toggle-highlight.active {
+  background-color: var(--primary-glow);
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+.suggested-words-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.suggested-chip {
+  background-color: var(--bg-secondary);
+  color: var(--primary);
+  border: 1px solid var(--primary-glow);
+  border-radius: var(--radius-full);
+  padding: 4px 12px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.suggested-chip:hover {
+  background-color: var(--primary);
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px var(--primary-glow);
+}
+
+/* AI Assistant Widget Suggested Section */
+.ai-suggested-words-section {
+  margin: 12px 0;
+  padding: 10px 12px;
+  background-color: var(--bg-tertiary);
+  border: 1px dashed var(--border-color);
+  border-radius: var(--radius-sm);
+}
+
+.ai-suggested-title {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.ai-suggested-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.suggested-chip-btn {
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 3px 8px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.suggested-chip-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background-color: var(--primary-glow);
+}
+
 

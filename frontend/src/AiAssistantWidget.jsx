@@ -7,6 +7,7 @@ function AiAssistantWidget({
   onExplainRequest,
   aiLoading,
   aiResult,
+  suggestedWords = [],
   t
 }) {
   return (
@@ -23,6 +24,27 @@ function AiAssistantWidget({
           <div className="highlighted-text-badge">
             <span style={{ fontSize: '0.75rem', color: 'var(--primary)', fontWeight: 600 }}>🔍 Selected Text:</span>
             <span style={{ fontSize: '0.85rem', fontWeight: 600, display: 'block', wordBreak: 'break-word' }}>"{highlightedText}"</span>
+          </div>
+        )}
+
+        {/* Story 7: Suggested Difficult Words Panel */}
+        {suggestedWords && suggestedWords.length > 0 && (
+          <div className="ai-suggested-words-section">
+            <span className="ai-suggested-title">
+              💡 {t('suggestedWordsLabel') || 'Suggested Words for Explanation:'}
+            </span>
+            <div className="ai-suggested-chips">
+              {suggestedWords.map((item, idx) => (
+                <button
+                  key={item.cleanWord || idx}
+                  className="suggested-chip-btn"
+                  onClick={() => onExplainRequest(item.displayWord)}
+                  title={`Click for instant explanation of "${item.displayWord}"`}
+                >
+                  ✨ {item.displayWord}
+                </button>
+              ))}
+            </div>
           </div>
         )}
         

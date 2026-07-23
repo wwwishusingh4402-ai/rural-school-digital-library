@@ -28,6 +28,10 @@ GyanGanga is an offline-capable digital library and reading application designed
 - **Student Reading Progress Component (Story 6)**: React component displaying a student's reading progress, including books read, pages completed, and last activity.
 - **Progress Bars & Activity Dates (Story 6)**: Renders a user-friendly progress bar for each book showing page completion percentage along with the last activity date (`Last Activity: YYYY-MM-DD`).
 - **Loading Spinner, Error Banner & Retry Functionality (Story 6)**: Displays a loading spinner while fetching progress data from `/api/student/progress`, a clear user-friendly error banner explaining progress data could not be loaded when API requests fail, and a "🔄 Retry" button inside the error banner to re-attempt fetching and hide the banner upon success.
+- **Word Difficulty Detection (Story 7)**: Automatically analyzes book text and detects potentially difficult or complex words for rural school learners using frequency lists and NLP heuristics.
+- **Automatic Highlighting (Story 7)**: Automatically highlights detected difficult words in the text reader with visual indicators so students can easily identify terms for lookup.
+- **Explanation Suggestions (Story 7)**: Displays a list of suggested words for explanation relevant to rural learners directly above the reader text and inside the AI Reading Assistant panel.
+- **Instant Clickable Explanation (Story 7)**: Allows students to click any highlighted word or suggestion chip to immediately trigger the AI explanation widget with definitions and local translations.
 
 ## Technologies Used
 - **Frontend**: React, Vite, Service Worker API, Cache API, Vanilla CSS
@@ -38,10 +42,39 @@ GyanGanga is an offline-capable digital library and reading application designed
   - `POST /api/books/:id/borrow` (or `POST /api/borrow/:id`) - Borrow an available book.
   - `POST /api/books/:id/return` (or `POST /api/return/:id`) - Return a borrowed book.
   - `GET/POST /api/ai/clarify` - AI word/phrase lookup and explanation.
+  - `POST /api/nlp/difficult-words` - Perform NLP difficulty analysis on text and return detected difficult words (Story 7).
   - `GET /api/dashboard/progress` - Fetch student reading progress records with filtering (`class`, `book`, `date`, `search`).
   - `GET /api/student/progress` (or `/api/progress`) - Retrieve student reading progress records with book completion rates and last activity dates (Story 6).
   - `GET /api/dashboard/stats` - Retrieve aggregate reading summary statistics.
   - `GET /api/dashboard/filters` - Fetch available filter metadata options (classes, books, dates).
+
+## Story 7: Automatic Word Difficulty Detection & Suggestions
+
+### Overview
+Story 7 adds automatic word difficulty detection using basic NLP techniques and frequency lists to identify challenging vocabulary for rural school learners. Flagged words are automatically highlighted in the book reader, and explanation suggestions are displayed for instant click-to-explain interactions.
+
+### Key Features Implemented in Story 7
+1. **NLP Word Difficulty Detection**:
+   - Integrates word frequency lists (distinguishing basic common words from rare/academic words).
+   - Applies NLP heuristic rules (word length, syllable counting, domain technical terms in Science, Math, History, Literature, and Hindi).
+2. **Automatic Visual Highlighting**:
+   - Automatically detects and highlights flagged words in the text reader with soft amber background accents and distinct borders.
+   - Includes a toggle switch (`⚡ Highlighting: ON / OFF`) allowing students to turn difficulty highlights on or off.
+3. **Explanation Suggestions Bar & Widget Integration**:
+   - Displays a "💡 Suggested Words for Explanation" bar above the book reader text.
+   - Embeds clickable suggestion chips inside the AI Reading Assistant panel.
+4. **Clickable Highlights & Instant Clarification**:
+   - Clicking any highlighted word in the text OR any suggestion chip triggers the AI clarification widget instantly with definitions, context, and Hindi translation.
+
+### Frontend & Backend Changes
+- **Frontend**:
+  - Added `difficultyDetector.js` NLP utility module.
+  - Updated `App.jsx` and `renderInteractiveText` to automatically detect and style difficult words.
+  - Updated `AiAssistantWidget.jsx` to render clickable suggested word chips.
+  - Added CSS styles for highlighted difficult words and suggestion bars in `index.css`.
+  - Added bilingual i18n support for Story 7 UI elements.
+- **Backend**:
+  - Added `POST /api/nlp/difficult-words` endpoint in `server.js` for server-side NLP difficulty analysis.
 
 ## How to Run Frontend and Backend
 
@@ -157,3 +190,11 @@ GyanGanga is an offline-capable digital library and reading application designed
     - **Loading Spinner**: Verify that a loading spinner (`Loading student reading progress data...`) is displayed while fetching progress.
     - **Error Banner**: Stop the backend server or simulate network failure. Verify that a clear, user-friendly error banner appears on API failure (`Unable to load student progress. Please check your connection or try again.`).
     - **Retry Button**: Click the functional **🔄 Retry** button inside the error banner to call the Progress API again. If the request succeeds (e.g., after restarting the server), verify that the error banner is automatically removed and the student progress data is displayed.
+27. **Automatic Word Difficulty Highlighting (Story 7)**:
+    - Open any book in the reader modal.
+    - Verify that complex terms (e.g. `photosynthesis`, `chlorophyll`, `satyagraha`, `democracy`, `equation`, `asteroid`, `himalayas`, `परछाईं`) are automatically highlighted with soft amber indicators.
+28. **Explanation Suggestions & Click-to-Explain (Story 7)**:
+    - Verify that a "💡 Suggested Words for Explanation" bar appears above the reader text and inside the AI assistant panel.
+    - Click any highlighted word in text or suggestion chip to verify that the AI assistant opens and displays definitions, context, and local translations instantly.
+29. **Highlight Toggle (Story 7)**:
+    - Click `⚡ Highlighting: ON/OFF` to toggle automatic difficulty highlighting on and off.

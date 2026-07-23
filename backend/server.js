@@ -407,6 +407,36 @@ app.all('/api/ai/clarify', (req, res) => {
   });
 });
 
+// API: Analyze text and return difficult words (Story 7 backend NLP support)
+app.post('/api/nlp/difficult-words', (req, res) => {
+  const { text } = req.body;
+  if (!text) {
+    return res.status(400).json({ error: 'No text provided for NLP difficulty analysis' });
+  }
+  
+  const commonWords = new Set(['the', 'be', 'to', 'of', 'and', 'a', 'in', 'that', 'have', 'it', 'for', 'not', 'on', 'with', 'he', 'as', 'you', 'do', 'at', 'this', 'but', 'his', 'by', 'from', 'they', 'we', 'say', 'her', 'she', 'or', 'an', 'will', 'my', 'one', 'all', 'would', 'there', 'their', 'what', 'so', 'up', 'out', 'if', 'about', 'who', 'get', 'which', 'go', 'me', 'when', 'make', 'can', 'like', 'time', 'no', 'just', 'him', 'know', 'take', 'people', 'into', 'year', 'your', 'good', 'some', 'could', 'them', 'see', 'other', 'than', 'then', 'now', 'look', 'only', 'come', 'its', 'over', 'think', 'also', 'back', 'after', 'use', 'two', 'how', 'our', 'work', 'first', 'well', 'way', 'even', 'new', 'want', 'because', 'any', 'these', 'give', 'day', 'most', 'us', 'is', 'are', 'was', 'were', 'been', 'has', 'had']);
+  const knownDifficult = new Set(['photosynthesis', 'chlorophyll', 'satyagraha', 'ahimsa', 'democracy', 'equation', 'algebra', 'asteroid', 'oxygen', 'himalayas', 'glucose', 'evaporate', 'evaporation', 'condensation', 'precipitation', 'atmosphere', 'monasteries', 'pilgrimage', 'monals', 'leopards', 'orbit', 'dwarf', 'mercury', 'venus', 'jupiter', 'saturn', 'uranus', 'neptune', 'pluto', 'advocated', 'organism', 'synthesize', 'pigment', 'carbon', 'dioxide', 'revolt', 'independence', 'mobilizing', 'perennial', 'calculating', 'ingredients', 'tributaries', 'glaciers', 'biodiversity', 'ecosystem', 'भासुरक', 'परछाईं', 'बुद्धि']);
+
+  const words = text.split(/\s+/);
+  const difficultMap = new Map();
+
+  words.forEach(w => {
+    const clean = w.trim().replace(/[.,/#!$%^&*;:{}=\-_`~()?"'।]/g, "");
+    const lower = clean.toLowerCase();
+    if (lower.length >= 4) {
+      const isDifficult = knownDifficult.has(lower) || (!commonWords.has(lower) && lower.length >= 7);
+      if (isDifficult && !difficultMap.has(lower)) {
+        difficultMap.set(lower, { word: clean, lowerWord: lower });
+      }
+    }
+  });
+
+  res.json({
+    totalDifficultWords: difficultMap.size,
+    difficultWords: Array.from(difficultMap.values()).map(item => item.word)
+  });
+});
+
 // Helper for filtering student progress records
 function filterStudentProgressRecords(allRecords, filters = {}) {
   const { class: className, book, date, search } = filters;

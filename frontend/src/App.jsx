@@ -4,12 +4,16 @@ import CacheManager from './CacheManager';
 import TeacherDashboard from './TeacherDashboard';
 import StudentProgress from './StudentProgress';
 import { isBookCached } from './offlineCache';
+import { isWordDifficult, getSuggestedDifficultWords } from './difficultyDetector';
 
 // Local language translations dictionary (English & Hindi)
 const i18n = {
   en: {
     appTitle: 'GyanGanga',
     appSubtitle: 'Rural School Digital Library',
+    suggestedWordsLabel: '💡 Suggested Words for Explanation:',
+    difficultWordsHighlightToggle: '✨ Highlighting Difficult Words',
+    difficultWordTooltip: 'Auto-detected difficult word - tap for AI explanation',
     browseTab: '📚 Browse Digital Books',
     cacheTab: '💾 Offline & Cache',
     progressTab: '📈 Student Progress',
@@ -86,6 +90,9 @@ const i18n = {
   hi: {
     appTitle: 'ज्ञानगंगा',
     appSubtitle: 'ग्रामीण विद्यालय डिजिटल पुस्तकालय',
+    suggestedWordsLabel: '💡 व्याख्या के लिए सुझाए गए कठिन शब्द:',
+    difficultWordsHighlightToggle: '✨ कठिन शब्द हाइलाइटिंग',
+    difficultWordTooltip: 'स्वतः पहचाना गया कठिन शब्द - AI व्याख्या के लिए टैप करें',
     browseTab: '📚 डिजिटल पुस्तकें देखें',
     cacheTab: '💾 ऑफ़लाइन एवं कैश',
     progressTab: '📈 छात्र प्रगति',
@@ -205,6 +212,7 @@ function App() {
   const [aiWord, setAiWord] = useState('');
   const [aiResult, setAiResult] = useState(null);
   const [aiLoading, setAiLoading] = useState(false);
+  const [highlightDifficultWords, setHighlightDifficultWords] = useState(true);
 
   // Detect text highlighted by user in the reader
   const handleTextSelection = () => {
@@ -569,7 +577,7 @@ function App() {
   };
 
   // Interactive reading text parser
-  const renderInteractiveText = (text) => {
+  const renderInteractiveText = (text, bookLang = 'English') => {
     if (!text) return null;
     const paragraphs = text.split('\n');
     return paragraphs.map((para, pIdx) => {
@@ -582,16 +590,19 @@ function App() {
               return word;
             }
             // Strip punctuation for lookup purposes
-            const cleanWord = word.replace(/[.,/#!$%^&*;:{}=\-_`~()?"'।]/g, "");
+            const cleanWord = word.replace(/[.,/#!$%^&*;:{}=\-_`~()?"'|“”‘’–—\[\]\\]/g, "");
             if (cleanWord.length === 0) {
               return word;
             }
+            
+            const isDiff = highlightDifficultWords && isWordDifficult(cleanWord, bookLang);
+
             return (
               <span 
                 key={wIdx} 
-                className="interactive-word"
+                className={`interactive-word ${isDiff ? 'difficult-word' : ''}`}
                 onClick={() => handleWordClarification(cleanWord)}
-                title="Tap to explain with AI assistant"
+                title={isDiff ? t('difficultWordTooltip') : "Tap to explain with AI assistant"}
               >
                 {word}
               </span>
@@ -1085,27 +1096,65 @@ function App() {
               </div>
             </div>
             <div className="modal-body">
-              <div className="reader-container">
-                {/* Book Text Reader Panel */}
-                <div 
-                  className="reader-text-area"
-                  onMouseUp={handleTextSelection}
-                  onKeyUp={handleTextSelection}
-                >
-                  {renderInteractiveText(selectedBook.content)}
-                </div>
+              {/* Story 7: Suggested Words & Difficult Word Highlighting Bar */}
+              {(() => {
+                const suggestedWords = selectedBook ? getSuggestedDifficultWords(selectedBook.content, 10, selectedBook.language) : [];
+                return (
+                  <>
+                    {suggestedWords.length > 0 && (
+                      <div className="suggested-words-bar">
+                        <div className="suggested-words-header">
+                          <span className="suggested-words-title">
+                            {t('suggestedWordsLabel')}
+                          </span>
+                          <button 
+                            className={`btn-secondary btn-toggle-highlight ${highlightDifficultWords ? 'active' : ''}`}
+                            onClick={() => setHighlightDifficultWords(prev => !prev)}
+                            title="Toggle automatic difficulty highlighting in text"
+                          >
+                            {highlightDifficultWords ? '⚡ Highlighting: ON' : '⚡ Highlighting: OFF'}
+                          </button>
+                        </div>
+                        <div className="suggested-words-chips">
+                          {suggestedWords.map((item, sIdx) => (
+                            <button
+                              key={sIdx}
+                              className="suggested-chip"
+                              onClick={() => handleWordClarification(item.displayWord)}
+                              title={`Click for instant explanation of "${item.displayWord}"`}
+                            >
+                              ✨ {item.displayWord}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    )}
 
-                {/* Story 3: AI Assistant Widget */}
-                <AiAssistantWidget 
-                  highlightedText={highlightedText}
-                  aiWord={aiWord}
-                  setAiWord={setAiWord}
-                  onExplainRequest={handleWordClarification}
-                  aiLoading={aiLoading}
-                  aiResult={aiResult}
-                  t={t}
-                />
-              </div>
+                    <div className="reader-container">
+                      {/* Book Text Reader Panel */}
+                      <div 
+                        className="reader-text-area"
+                        onMouseUp={handleTextSelection}
+                        onKeyUp={handleTextSelection}
+                      >
+                        {renderInteractiveText(selectedBook.content, selectedBook.language)}
+                      </div>
+
+                      {/* Story 3 & 7: AI Assistant Widget with Suggested Words */}
+                      <AiAssistantWidget 
+                        highlightedText={highlightedText}
+                        aiWord={aiWord}
+                        setAiWord={setAiWord}
+                        onExplainRequest={handleWordClarification}
+                        aiLoading={aiLoading}
+                        aiResult={aiResult}
+                        suggestedWords={suggestedWords}
+                        t={t}
+                      />
+                    </div>
+                  </>
+                );
+              })()}
             </div>
           </div>
         </div>
