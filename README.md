@@ -25,6 +25,9 @@ GyanGanga is an offline-capable digital library and reading application designed
 - **Student Progress Summaries & Reports (Story 5)**: Lists all students with detailed progress summaries including pages read, completion percentages, total reading time, last active dates, and status badges.
 - **Multi-Criteria Filtering (Story 5)**: Allows filtering student reading records dynamically by class, book title, date, or searching by student name/ID.
 - **Aggregate Statistics Display (Story 5)**: Computes and displays real-time aggregate statistics, prominently featuring Average Pages Read per student, Total Monitored Students, Total Pages Read, and Average Completion Rate.
+- **Student Reading Progress Component (Story 6)**: React component displaying a student's reading progress, including books read, pages completed, and last activity.
+- **Progress Bars & Activity Dates (Story 6)**: Renders a user-friendly progress bar for each book showing page completion percentage along with the last activity date (`Last Activity: YYYY-MM-DD`).
+- **Loading Spinner, Error Banner & Retry Functionality (Story 6)**: Displays a loading spinner while fetching progress data from `/api/student/progress`, a clear user-friendly error banner explaining progress data could not be loaded when API requests fail, and a "🔄 Retry" button inside the error banner to re-attempt fetching and hide the banner upon success.
 
 ## Technologies Used
 - **Frontend**: React, Vite, Service Worker API, Cache API, Vanilla CSS
@@ -36,6 +39,7 @@ GyanGanga is an offline-capable digital library and reading application designed
   - `POST /api/books/:id/return` (or `POST /api/return/:id`) - Return a borrowed book.
   - `GET/POST /api/ai/clarify` - AI word/phrase lookup and explanation.
   - `GET /api/dashboard/progress` - Fetch student reading progress records with filtering (`class`, `book`, `date`, `search`).
+  - `GET /api/student/progress` (or `/api/progress`) - Retrieve student reading progress records with book completion rates and last activity dates (Story 6).
   - `GET /api/dashboard/stats` - Retrieve aggregate reading summary statistics.
   - `GET /api/dashboard/filters` - Fetch available filter metadata options (classes, books, dates).
 
@@ -141,3 +145,15 @@ GyanGanga is an offline-capable digital library and reading application designed
 22. **Reset Filters Action (Story 5)**:
     - Click **🔄 Reset Filters**.
     - Confirm all filter controls reset to `All` and all student reading records are re-displayed.
+23. **Student Reading Progress Tab (Story 6)**:
+    - Click the **📈 Student Progress** (or **📈 छात्र प्रगति**) tab.
+    - Confirm the student progress component loads and fetches reading progress records from the API (`/api/student/progress`).
+24. **Progress Bars & Completion Metrics (Story 6)**:
+    - Verify that each book card displays a list of books read with visual progress bars indicating completion percentage (`%`).
+    - Confirm that the number of pages completed (`X / Y pages completed`) and completion status (`✓ Completed` / `⏳ In Progress`) are clearly shown.
+25. **Last Activity Date Verification (Story 6)**:
+    - Verify that each book card prominently displays the **Last Activity** date (`📅 Last Activity: YYYY-MM-DD`).
+26. **Loading Spinner, Error Banner & Retry Functionality (Story 6)**:
+    - **Loading Spinner**: Verify that a loading spinner (`Loading student reading progress data...`) is displayed while fetching progress.
+    - **Error Banner**: Stop the backend server or simulate network failure. Verify that a clear, user-friendly error banner appears on API failure (`Unable to load student progress. Please check your connection or try again.`).
+    - **Retry Button**: Click the functional **🔄 Retry** button inside the error banner to call the Progress API again. If the request succeeds (e.g., after restarting the server), verify that the error banner is automatically removed and the student progress data is displayed.

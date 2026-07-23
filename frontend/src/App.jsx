@@ -2,6 +2,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import AiAssistantWidget from './AiAssistantWidget';
 import CacheManager from './CacheManager';
 import TeacherDashboard from './TeacherDashboard';
+import StudentProgress from './StudentProgress';
 import { isBookCached } from './offlineCache';
 
 // Local language translations dictionary (English & Hindi)
@@ -11,6 +12,7 @@ const i18n = {
     appSubtitle: 'Rural School Digital Library',
     browseTab: '📚 Browse Digital Books',
     cacheTab: '💾 Offline & Cache',
+    progressTab: '📈 Student Progress',
     dashboardTab: '📊 Teacher Dashboard',
     manageTab: '✏️ Manage Collection (Teachers)',
     searchPlaceholder: 'Search books, authors, description...',
@@ -86,6 +88,7 @@ const i18n = {
     appSubtitle: 'ग्रामीण विद्यालय डिजिटल पुस्तकालय',
     browseTab: '📚 डिजिटल पुस्तकें देखें',
     cacheTab: '💾 ऑफ़लाइन एवं कैश',
+    progressTab: '📈 छात्र प्रगति',
     dashboardTab: '📊 शिक्षक डैशबोर्ड',
     manageTab: '✏️ संग्रह प्रबंधन (शिक्षक)',
     searchPlaceholder: 'पुस्तकें, लेखक, विवरण खोजें...',
@@ -721,6 +724,12 @@ function App() {
             {t('cacheTab')}
           </button>
           <button 
+            className={`tab-btn ${activeTab === 'progress' ? 'active' : ''}`}
+            onClick={() => { setActiveTab('progress'); setFormSuccess(''); setBorrowMessage(null); }}
+          >
+            {t('progressTab')}
+          </button>
+          <button 
             className={`tab-btn ${activeTab === 'dashboard' ? 'active' : ''}`}
             onClick={() => { setActiveTab('dashboard'); setFormSuccess(''); setBorrowMessage(null); }}
           >
@@ -876,6 +885,15 @@ function App() {
           t={t}
           isOnline={isOnline}
           uiLang={uiLang}
+        />
+      )}
+
+      {/* Student Progress Tab content (Story 6) */}
+      {activeTab === 'progress' && (
+        <StudentProgress 
+          t={t}
+          uiLang={uiLang}
+          isOnline={isOnline}
         />
       )}
 

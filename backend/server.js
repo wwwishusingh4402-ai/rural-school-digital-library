@@ -451,6 +451,30 @@ app.get('/api/dashboard/progress', async (req, res) => {
   }
 });
 
+// API: Get student reading progress for Story 6
+app.get('/api/student/progress', async (req, res) => {
+  try {
+    const allRecords = await getStudentProgressFromStorage();
+    const filteredRecords = filterStudentProgressRecords(allRecords, req.query);
+    res.json(filteredRecords);
+  } catch (error) {
+    console.error('Error fetching student progress:', error);
+    res.status(500).json({ error: 'Failed to retrieve student reading progress' });
+  }
+});
+
+app.get('/api/progress', async (req, res) => {
+  try {
+    const allRecords = await getStudentProgressFromStorage();
+    const filteredRecords = filterStudentProgressRecords(allRecords, req.query);
+    res.json(filteredRecords);
+  } catch (error) {
+    console.error('Error fetching progress:', error);
+    res.status(500).json({ error: 'Failed to retrieve student reading progress' });
+  }
+});
+
+
 // API: Get summary statistics for teacher dashboard
 app.get('/api/dashboard/stats', async (req, res) => {
   try {
