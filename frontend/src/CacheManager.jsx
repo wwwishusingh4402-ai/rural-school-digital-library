@@ -190,6 +190,19 @@ function CacheManager({ books, setSelectedBook, t, isOnline, uiLang }) {
             </span>
           </div>
         </div>
+
+        <div className="storage-card">
+          <div className="storage-card-icon">⚡</div>
+          <div className="storage-card-details">
+            <span className="storage-card-label">{uiLang === 'hi' ? 'लोकप्रिय ऑटो-कैश' : 'Popular Auto-Cache'}</span>
+            <span className="storage-card-value-badge online">
+              {uiLang === 'hi' ? 'सक्रिय (शीर्ष पुस्तकें)' : 'Active (Top Books)'}
+            </span>
+            <span className="storage-card-subtext">
+              {uiLang === 'hi' ? 'उपयोग सांख्यिकी आधार पर ऑटो-कैशिंग' : 'Auto-caches top books within quota'}
+            </span>
+          </div>
+        </div>
       </div>
 
       {/* Storage Progress Bar */}
@@ -254,6 +267,14 @@ function CacheManager({ books, setSelectedBook, t, isOnline, uiLang }) {
                     <div className="cached-book-meta">
                       <span className="cached-category-pill">{book.category}</span>
                       <span className="cached-date-pill">🕒 {downloadDate}</span>
+                      {book.isAutoCached && (
+                        <span className="cached-category-pill" style={{ backgroundColor: 'rgba(99, 102, 241, 0.15)', color: 'var(--primary)', borderColor: 'rgba(99, 102, 241, 0.3)' }}>
+                          🤖 {uiLang === 'hi' ? 'स्वतः कैश' : 'Auto-Cached'}
+                        </span>
+                      )}
+                      <span className="cached-date-pill" style={{ color: 'var(--text-secondary)' }}>
+                        🔥 {uiLang === 'hi' ? `उधार: ${book.borrowedCount || 0} | पढ़ा: ${book.readCount || 0}` : `Borrowed: ${book.borrowedCount || 0} | Read: ${book.readCount || 0}`}
+                      </span>
                     </div>
                   </div>
 
@@ -344,6 +365,9 @@ function CacheManager({ books, setSelectedBook, t, isOnline, uiLang }) {
                     <div className="available-meta-tags">
                       <span className="cached-category-pill">{book.category}</span>
                       <span className="cached-date-pill">💾 ~{estSize}</span>
+                      <span className="cached-date-pill" style={{ color: 'var(--text-secondary)' }}>
+                        🔥 {uiLang === 'hi' ? `उधार: ${book.borrowedCount || 0} | पढ़ा: ${book.readCount || 0}` : `Borrowed: ${book.borrowedCount || 0} | Read: ${book.readCount || 0}`}
+                      </span>
                     </div>
                   </div>
 

@@ -3,7 +3,7 @@ import AiAssistantWidget from './AiAssistantWidget';
 import CacheManager from './CacheManager';
 import TeacherDashboard from './TeacherDashboard';
 import StudentProgress from './StudentProgress';
-import { isBookCached } from './offlineCache';
+import { isBookCached, autoCachePopularBooks } from './offlineCache';
 import { isWordDifficult, getSuggestedDifficultWords } from './difficultyDetector';
 
 // Local language translations dictionary (English & Hindi)
@@ -339,6 +339,15 @@ function App() {
     };
   }, [fetchBooks]);
 
+  // Background Auto-Cache for Popular Books based on usage statistics (Story 8)
+  useEffect(() => {
+    if (isOnline && books.length > 0) {
+      autoCachePopularBooks(3).catch(err => {
+        console.warn('[Story 8] Background auto-cache warning:', err);
+      });
+    }
+  }, [isOnline, books.length]);
+
   // Update Cache Age display text every few seconds
   useEffect(() => {
     if (!cacheTimestamp) return;
@@ -468,6 +477,30 @@ function App() {
       setBorrowMessage({ type: 'danger', text: 'Error returning book.' });
     } finally {
       setBorrowingId(null);
+    }
+  };
+
+  // Open Book Reader & Track Read Popularity Count (Story 8)
+  const handleOpenBook = async (book) => {
+    if (!book) return;
+    setSelectedBook(book);
+    const bookId = book._id || book.id;
+
+    if (isOnline) {
+      try {
+        const response = await fetch(`/api/books/${bookId}/read`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' }
+        });
+        if (response.ok) {
+          const data = await response.json();
+          if (data.book) {
+            setBooks(prev => prev.map(b => (b._id === bookId || b.id === bookId) ? data.book : b));
+          }
+        }
+      } catch (err) {
+        console.warn('Failed to record read count:', err);
+      }
     }
   };
 
@@ -850,7 +883,7 @@ function App() {
                       <p className="book-desc">{book.description}</p>
                       
                       <div className="book-footer" style={{ gap: '8px' }}>
-                        <button className="btn-primary" onClick={() => setSelectedBook(book)}>
+                        <button className="btn-primary" onClick={() => handleOpenBook(book)}>
                           {t('readOffline')}
                         </button>
 

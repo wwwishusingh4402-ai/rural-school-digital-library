@@ -184,3 +184,99 @@ export async function calculateStorageUsage() {
     systemEstimate
   };
 }
+
+/**
+ * Auto-cache popular books based on usage statistics without exceeding local storage quota.
+ * Task (2): Select and cache top N popular books locally.
+ * Task (3): Check available space before caching, evict least popular cached books if needed.
+ */
+export async function autoCachePopularBooks(topN = 3) {
+  try {
+    let popularBooks = [];
+    try {
+      const response = await fetch(`/api/books/popular?limit=${topN}`);
+      if (response.ok) {
+        popularBooks = await response.json();
+      }
+    } catch (e) {
+      console.warn('Could not fetch popular books API for auto-caching:', e);
+    }
+
+    if (!popularBooks || popularBooks.length === 0) {
+      return getCachedBooks();
+    }
+
+    const topBooks = popularBooks.slice(0, topN);
+
+    // Determine storage quota cap (e.g., max 10MB cap or 80% of estimate quota)
+    let maxStorageQuotaBytes = 10 * 1024 * 1024; 
+    if (navigator.storage && navigator.storage.estimate) {
+      try {
+        const estimate = await navigator.storage.estimate();
+        if (estimate.quota) {
+          maxStorageQuotaBytes = Math.min(estimate.quota * 0.8, 25 * 1024 * 1024);
+        }
+      } catch (e) {
+        console.warn('Storage estimate failed during auto-cache:', e);
+      }
+    }
+
+    let currentCached = getCachedBooks();
+
+    for (const book of topBooks) {
+      const bookId = book._id || book.id;
+      const alreadyCached = currentCached.some(b => (b._id === bookId || b.id === bookId));
+      if (alreadyCached) continue;
+
+      const bookSize = calculateBookSize(book);
+      let currentTotalBytes = currentCached.reduce((sum, b) => sum + (b.sizeBytes || calculateBookSize(b)), 0);
+
+      // Task (3): Quota management & eviction of least popular cached books
+      while (currentTotalBytes + bookSize > maxStorageQuotaBytes && currentCached.length > 0) {
+        let leastPopularIdx = -1;
+        let lowestScore = Infinity;
+
+        currentCached.forEach((cb, idx) => {
+          const score = (cb.popularityScore !== undefined)
+            ? cb.popularityScore
+            : ((cb.borrowedCount || 0) + (cb.readCount || 0));
+          if (score < lowestScore) {
+            lowestScore = score;
+            leastPopularIdx = idx;
+          }
+        });
+
+        const newBookScore = (book.popularityScore !== undefined)
+          ? book.popularityScore
+          : ((book.borrowedCount || 0) + (book.readCount || 0));
+
+        if (leastPopularIdx !== -1 && lowestScore < newBookScore) {
+          const evictedBook = currentCached[leastPopularIdx];
+          console.log(`[AutoCache] Evicting least popular cached book "${evictedBook.title}" (Score: ${lowestScore}) to free space for popular book "${book.title}" (Score: ${newBookScore})`);
+          currentCached = await deleteCachedBook(evictedBook._id || evictedBook.id);
+          currentTotalBytes = currentCached.reduce((sum, b) => sum + (b.sizeBytes || calculateBookSize(b)), 0);
+        } else {
+          console.warn(`[AutoCache] Cannot cache popular book "${book.title}" - would exceed storage quota.`);
+          break;
+        }
+      }
+
+      currentTotalBytes = currentCached.reduce((sum, b) => sum + (b.sizeBytes || calculateBookSize(b)), 0);
+      if (currentTotalBytes + bookSize <= maxStorageQuotaBytes) {
+        const cachedEntry = {
+          ...book,
+          isAutoCached: true,
+          autoCachedAt: new Date().toISOString()
+        };
+        currentCached = await downloadBook(cachedEntry);
+        console.log(`[AutoCache] Automatically cached popular book: "${book.title}" (Score: ${(book.borrowedCount || 0) + (book.readCount || 0)})`);
+      }
+    }
+
+    return currentCached;
+  } catch (err) {
+    console.error('Error in autoCachePopularBooks:', err);
+    return getCachedBooks();
+  }
+}
+

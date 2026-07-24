@@ -8,7 +8,8 @@
     "language": "English",
     "coverImage": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=400&q=80",
     "content": "Our Solar System consists of a central star called the Sun, and all the objects that travel around it. These objects include eight planets: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, and Neptune. Mercury is the closest planet to the Sun. It is very hot during the day and freezing cold at night. Venus is the brightest object in our night sky after the Moon, and it has thick clouds of acid. Earth is our home, the only planet known to harbor life and liquid water. Mars is known as the Red Planet because of its iron-rich soil. Jupiter is the largest planet, famous for its Great Red Spot, a giant storm. Saturn has beautiful rings made of ice and rock. Uranus tilts on its side as it orbits, and Neptune is a windy, blue ice giant. Beyond these planets are dwarf planets like Pluto, and millions of asteroids and comets.",
-    "borrowedCount": 16,
+    "borrowedCount": 18,
+    "readCount": 30,
     "available": true
   },
   {
@@ -20,7 +21,8 @@
     "language": "Hindi",
     "coverImage": "https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=400&q=80",
     "content": "एक वन में भासुरक नाम का एक सिंह रहता था। वह प्रतिदिन बहुत से वन्य पशुओं का वध करता था। तब वन के सब पशु मिलकर उसके पास गए और बोले, 'स्वामी! आप रोज़ इतने पशुओं को क्यों मारते हैं? हम स्वयं रोज़ आपके भोजन के लिए एक पशु भेज दिया करेंगे।' सिंह मान गया। एक दिन एक चालाक खरगोश की बारी आई। वह जानबूझकर देर से पहुँचा। सिंह ने क्रोध में पूछा, 'देर क्यों की?' खरगोश ने कहा, 'रास्ते में मुझे दूसरा सिंह मिल गया था। वह स्वयं को वन का राजा कह रहा था।' क्रोधित सिंह ने कहा, 'मुझे उसके पास ले चलो!' खरगोश सिंह को एक गहरे कुएँ के पास ले गया और कहा, 'वह इसी में रहता है।' सिंह ने कुएँ में अपनी परछाईं देखी और उसे दूसरा सिंह समझकर कुएँ में कूद गया और डूबकर मर गया। सीख: बुद्धि बल से श्रेष्ठ होती है।",
-    "borrowedCount": 45,
+    "borrowedCount": 46,
+    "readCount": 60,
     "available": true
   },
   {
@@ -32,7 +34,8 @@
     "language": "English",
     "coverImage": "https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=400&q=80",
     "content": "Mathematics is not just about memorizing formulas; it is a way of thinking! Let's explore a simple puzzle. Imagine you have a basket of apples. If you double the number of apples and add 5, you get 25. How many apples did you start with? Let's solve this step by step. First, write down the equation: 2 * x + 5 = 25. Next, subtract 5 from both sides of the equation: 2 * x = 20. Finally, divide both sides by 2: x = 10. You started with 10 apples! Mathematics helps us solve real-life puzzles every day, from calculating change at a shop to measuring ingredients for cooking.",
-    "borrowedCount": 9,
+    "borrowedCount": 10,
+    "readCount": 15,
     "available": true
   },
   {
@@ -44,8 +47,9 @@
     "language": "English",
     "coverImage": "https://images.unsplash.com/photo-1463936575829-25148e1db1b8?auto=format&fit=crop&w=400&q=80",
     "content": "Plants are amazing living organisms. Unlike animals, they make their own food through a process called photosynthesis. To do this, plants need three main things: sunlight, carbon dioxide from the air, and water from the soil. Inside plant leaves, there is a green pigment called chlorophyll. Chlorophyll captures sunlight and uses its energy to convert water and carbon dioxide into glucose, which is food for the plant, and oxygen. The plant releases oxygen into the air, which humans and animals breathe. Without plants, life on Earth would not exist. Trees also help by holding soil together with their roots, preventing landslides and floods.",
-    "borrowedCount": 30,
-    "available": true
+    "borrowedCount": 32,
+    "readCount": 42,
+    "available": false
   },
   {
     "_id": "60c72b2f9b1d8b22dc8f4105",
@@ -57,6 +61,7 @@
     "coverImage": "https://images.unsplash.com/photo-1599849594747-d88d2f537f0d?auto=format&fit=crop&w=400&q=80",
     "content": "India's struggle for independence was a long and inspiring movement. For nearly two centuries, India was ruled by the British Empire. The fight for freedom saw many phases. It began with the Revolt of 1857, also known as the First War of Independence. Later, leaders like Mahatma Gandhi introduced non-violent protests, such as the Satyagraha and the Salt March. Gandhi advocated for truth and non-violence (Ahimsa), mobilizing millions of ordinary citizens. Other great leaders like Netaji Subhas Chandra Bose, Bhagat Singh, Sardar Vallabhbhai Patel, and Jawaharlal Nehru contributed in diverse ways. Finally, on August 15, 1947, India became a free nation, starting its journey as the world's largest democracy.",
     "borrowedCount": 19,
+    "readCount": 28,
     "available": true
   },
   {
@@ -68,7 +73,8 @@
     "language": "English",
     "coverImage": "https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=600",
     "content": "Water is always moving around the Earth. The Sun heats water in rivers, lakes, and oceans, causing it to evaporate. The water vapor rises into the sky, cools, and forms clouds. When the clouds become heavy, rain falls back to the ground. This process is called the water cycle. It helps provide fresh water for plants, animals, and people.",
-    "borrowedCount": 4,
+    "borrowedCount": 8,
+    "readCount": 9,
     "available": true
   },
   {
@@ -81,6 +87,7 @@
     "coverImage": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600",
     "content": "The Himalayas are the highest mountain range on Earth. They stretch across five countries: India, Nepal, Bhutan, China, and Pakistan. Mount Everest, the world's tallest mountain, is part of the Himalayas.\n\nThe Himalayas are often called the \"Water Tower of Asia\" because many important rivers, such as the Ganga, Brahmaputra, and Indus, begin there. These rivers provide water to millions of people.\n\nThe region is home to many plants and animals, including snow leopards, red pandas, and Himalayan monals. Many people visit the Himalayas for trekking, mountain climbing, and to enjoy the beautiful scenery.\n\nThe Himalayas also have great cultural and historical importance. Many ancient temples, monasteries, and pilgrimage sites are located in these mountains.",
     "borrowedCount": 0,
+    "readCount": 4,
     "available": false
   }
 ]

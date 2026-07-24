@@ -38,6 +38,7 @@ const bookSchema = new mongoose.Schema({
   coverImage: { type: String },
   content: { type: String, required: true },
   borrowedCount: { type: Number, default: 0 },
+  readCount: { type: Number, default: 0 },
   available: { type: Boolean, default: true }
 }, { timestamps: true });
 
@@ -114,6 +115,7 @@ async function saveBookToStorage(bookData) {
       _id: new mongoose.Types.ObjectId().toString(),
       ...bookData,
       borrowedCount: 0,
+      readCount: 0,
       available: true
     };
     books.push(newBook);
@@ -352,6 +354,83 @@ app.post('/api/books/:id/return', async (req, res) => {
 // Alias for /api/return/:id
 app.post('/api/return/:id', async (req, res) => {
   req.url = `/api/books/${req.params.id}/return`;
+  app._router.handle(req, res);
+});
+
+// API: Increment book read counter (Story 8: track popularity)
+app.post('/api/books/:id/read', async (req, res) => {
+  const { id } = req.params;
+  try {
+    if (isUsingMongoDB) {
+      if (!mongoose.Types.ObjectId.isValid(id)) {
+        return res.status(400).json({ error: 'Invalid book ID format' });
+      }
+      const book = await Book.findById(id);
+      if (!book) {
+        return res.status(404).json({ error: 'Book not found' });
+      }
+      book.readCount = (book.readCount || 0) + 1;
+      await book.save();
+      return res.json({ message: 'Read count updated successfully', book });
+    } else {
+      const books = await getBooksFromStorage();
+      const bookIndex = books.findIndex(b => b._id === id || b.id === id);
+      if (bookIndex === -1) {
+        return res.status(404).json({ error: 'Book not found' });
+      }
+      const book = books[bookIndex];
+      book.readCount = (book.readCount || 0) + 1;
+      books[bookIndex] = book;
+      fs.writeFileSync(booksFilePath, JSON.stringify(books, null, 2), 'utf8');
+      return res.json({ message: 'Read count updated successfully', book });
+    }
+  } catch (error) {
+    console.error('Read count error:', error);
+    res.status(500).json({ error: 'Failed to update read count' });
+  }
+});
+
+// Alias for /api/read/:id
+app.post('/api/read/:id', async (req, res) => {
+  req.url = `/api/books/${req.params.id}/read`;
+  app._router.handle(req, res);
+});
+
+// API: Expose popularity API endpoint (Story 8: popular books based on borrow/read counts)
+app.get('/api/books/popular', async (req, res) => {
+  try {
+    const books = await getBooksFromStorage();
+    const limit = req.query.limit || req.query.top ? parseInt(req.query.limit || req.query.top, 10) : null;
+    
+    // Calculate popularity score (borrowedCount + readCount) and sort descending
+    const sortedBooks = books.map(b => {
+      const bObj = b.toObject ? b.toObject() : { ...b };
+      const borrowed = bObj.borrowedCount || 0;
+      const read = bObj.readCount || 0;
+      return {
+        ...bObj,
+        borrowedCount: borrowed,
+        readCount: read,
+        popularityScore: borrowed + read
+      };
+    }).sort((a, b) => b.popularityScore - a.popularityScore);
+
+    const result = limit ? sortedBooks.slice(0, limit) : sortedBooks;
+    res.json(result);
+  } catch (error) {
+    console.error('Popularity API error:', error);
+    res.status(500).json({ error: 'Failed to retrieve popular books' });
+  }
+});
+
+// Aliases for popularity endpoint
+app.get('/api/popularity', async (req, res) => {
+  req.url = '/api/books/popular';
+  app._router.handle(req, res);
+});
+
+app.get('/api/books/popularity', async (req, res) => {
+  req.url = '/api/books/popular';
   app._router.handle(req, res);
 });
 

@@ -32,6 +32,8 @@ GyanGanga is an offline-capable digital library and reading application designed
 - **Automatic Highlighting (Story 7)**: Automatically highlights detected difficult words in the text reader with visual indicators so students can easily identify terms for lookup.
 - **Explanation Suggestions (Story 7)**: Displays a list of suggested words for explanation relevant to rural learners directly above the reader text and inside the AI Reading Assistant panel.
 - **Instant Clickable Explanation (Story 7)**: Allows students to click any highlighted word or suggestion chip to immediately trigger the AI explanation widget with definitions and local translations.
+- **Automatic Popular Books Caching (Story 8)**: Automatically collects book usage statistics (`borrowedCount` & `readCount`), selects top N popular books, and caches them locally in the background for offline access.
+- **Storage Quota & Eviction Management (Story 8)**: Checks available local device storage quota before auto-caching, automatically evicting least popular cached books if space is needed for higher-popularity books.
 
 ## Technologies Used
 - **Frontend**: React, Vite, Service Worker API, Cache API, Vanilla CSS
@@ -47,6 +49,8 @@ GyanGanga is an offline-capable digital library and reading application designed
   - `GET /api/student/progress` (or `/api/progress`) - Retrieve student reading progress records with book completion rates and last activity dates (Story 6).
   - `GET /api/dashboard/stats` - Retrieve aggregate reading summary statistics.
   - `GET /api/dashboard/filters` - Fetch available filter metadata options (classes, books, dates).
+  - `POST /api/books/:id/read` (or `/api/read/:id`) - Increment book read popularity counter (Story 8).
+  - `GET /api/books/popular` (or `/api/popularity`) - Retrieve top popular books sorted by usage statistics (`borrowedCount + readCount`) (Story 8).
 
 ## Story 7: Automatic Word Difficulty Detection & Suggestions
 
@@ -198,3 +202,34 @@ Story 7 adds automatic word difficulty detection using basic NLP techniques and 
     - Click any highlighted word in text or suggestion chip to verify that the AI assistant opens and displays definitions, context, and local translations instantly.
 29. **Highlight Toggle (Story 7)**:
     - Click `⚡ Highlighting: ON/OFF` to toggle automatic difficulty highlighting on and off.
+30. **Automatic Popular Book Caching (Story 8)**:
+    - Launch the app or restore connection online.
+    - Confirm the background worker automatically determines top popular books based on borrow and read counts (`borrowedCount + readCount`) and downloads them for offline use.
+31. **Popularity API Endpoint Verification (Story 8)**:
+    - Send a request to `GET /api/books/popular`.
+    - Confirm that books are returned sorted descending by popularity score (`popularityScore = borrowedCount + readCount`).
+32. **Read Counter Tracking (Story 8)**:
+    - Open any book in the reader modal (`Read Offline`).
+    - Confirm a `POST /api/books/:id/read` request is dispatched, incrementing the book's read counter and updating usage statistics in real-time.
+33. **Storage Quota & Least Popular Book Eviction (Story 8)**:
+    - Open the **💾 Offline & Cache** tab.
+    - Confirm that total storage usage and popular auto-caching status are displayed.
+    - Verify that when local storage quota limit is approached, the least popular cached books are automatically evicted to make room for higher-popularity titles without exceeding device limits.
+
+## Story 8: Automatic Popular Books Offline Caching & Storage Quota Management
+
+### Overview
+Story 8 introduces automatic background caching of popular digital books based on usage statistics (borrow and read counts). The application automatically identifies top popular books, downloads them for offline use, and manages local device storage limits by evicting the least popular cached items when space is tight.
+
+### Key Features Implemented in Story 8
+1. **Book Popularity Tracking**:
+   - Collects and updates both `borrowedCount` and `readCount` statistics in MongoDB and local JSON storage.
+   - Dispatches automatic read counter updates (`POST /api/books/:id/read`) whenever a student opens a book to read.
+   - Exposes `GET /api/books/popular` API endpoint returning books sorted by combined popularity score (`borrowedCount + readCount`).
+2. **Automatic Background Popular Caching**:
+   - Automatically selects and downloads top N popular books for local offline access.
+   - Operates asynchronously in the background when the app is online without blocking user interactions.
+3. **Storage Quota Management & Eviction**:
+   - Checks available local device storage quota using `navigator.storage.estimate()`.
+   - Prevents auto-caching from exceeding device storage limits.
+   - Evicts least popular cached books (titles with the lowest popularity score) if additional storage space is required to cache higher-popularity books.
