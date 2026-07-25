@@ -11,12 +11,15 @@ const PORT = process.env.PORT || 5000;
 app.use(cors());
 app.use(express.json());
 
+const multer = require('multer');
+
 // Path to mock books file
 const booksFilePath = path.join(__dirname, 'data', 'books.json');
 const studentProgressFilePath = path.join(__dirname, 'data', 'student_progress.json');
 
 // Connect to MongoDB if MONGO_URI is present, otherwise fallback to mock JSON
 let isUsingMongoDB = false;
+let gfsBucket = null;
 const mongoURI = process.env.MONGO_URI || 'mongodb://localhost:27017/rural_library';
 
 mongoose.connect(mongoURI)
@@ -27,6 +30,17 @@ mongoose.connect(mongoURI)
   .catch((err) => {
     console.warn('MongoDB connection failed. Falling back to local JSON database.', err.message);
   });
+
+mongoose.connection.on('open', () => {
+  try {
+    gfsBucket = new mongoose.mongo.GridFSBucket(mongoose.connection.db, {
+      bucketName: 'uploads'
+    });
+    console.log('GridFS Bucket initialized successfully.');
+  } catch (err) {
+    console.error('GridFS Bucket initialization error:', err.message);
+  }
+});
 
 // Book Schema
 const bookSchema = new mongoose.Schema({
@@ -39,7 +53,12 @@ const bookSchema = new mongoose.Schema({
   content: { type: String, required: true },
   borrowedCount: { type: Number, default: 0 },
   readCount: { type: Number, default: 0 },
-  available: { type: Boolean, default: true }
+  available: { type: Boolean, default: true },
+  fileId: { type: String },
+  fileName: { type: String },
+  fileType: { type: String },
+  fileSize: { type: Number },
+  fileUrl: { type: String }
 }, { timestamps: true });
 
 const Book = mongoose.model('Book', bookSchema);
@@ -270,6 +289,170 @@ app.post('/api/books', async (req, res) => {
     res.status(500).json({ error: 'Failed to save book' });
   }
 });
+
+// Story 9: Configure Multer memory storage and file type validation
+const uploadStorage = multer.memoryStorage();
+const upload = multer({
+  storage: uploadStorage,
+  limits: {
+    fileSize: 50 * 1024 * 1024 // 50MB file size limit
+  },
+  fileFilter: (req, file, cb) => {
+    const fileName = file.originalname.toLowerCase();
+    const mimeType = file.mimetype;
+
+    const isPdf = fileName.endsWith('.pdf') || mimeType === 'application/pdf';
+    const isEpub = fileName.endsWith('.epub') || mimeType === 'application/epub+zip' || mimeType === 'application/x-mobipocket-ebook';
+
+    if (isPdf || isEpub) {
+      cb(null, true);
+    } else {
+      cb(new Error('Invalid file type. Only PDF (.pdf) and EPUB (.epub) files are allowed.'), false);
+    }
+  }
+});
+
+// Story 9 API: Express endpoint to receive and store PDF/EPUB files in MongoDB/GridFS
+const handleFileUpload = (req, res) => {
+  upload.single('file')(req, res, async (err) => {
+    if (err) {
+      if (err instanceof multer.MulterError) {
+        if (err.code === 'LIMIT_FILE_SIZE') {
+          return res.status(400).json({ error: 'File size exceeds limit. Maximum allowed size is 50MB.' });
+        }
+        return res.status(400).json({ error: `Upload error: ${err.message}` });
+      }
+      return res.status(400).json({ error: err.message || 'File upload failed.' });
+    }
+
+    if (!req.file) {
+      return res.status(400).json({ error: 'Please select a PDF or EPUB file to upload.' });
+    }
+
+    const { title, author, language, category, description } = req.body;
+
+    if (!title || !author || !language) {
+      return res.status(400).json({ error: 'Metadata fields (title, author, language) are required.' });
+    }
+
+    const fileExt = path.extname(req.file.originalname).toLowerCase();
+    const isPdf = fileExt === '.pdf' || req.file.mimetype === 'application/pdf';
+
+    try {
+      let savedFileId = null;
+      let savedFileUrl = '';
+
+      if (isUsingMongoDB && mongoose.connection.readyState === 1) {
+        if (!gfsBucket) {
+          gfsBucket = new mongoose.mongo.GridFSBucket(mongoose.connection.db, {
+            bucketName: 'uploads'
+          });
+        }
+
+        const uploadStream = gfsBucket.openUploadStream(req.file.originalname, {
+          contentType: req.file.mimetype,
+          metadata: {
+            title: title.trim(),
+            author: author.trim(),
+            language: language.trim(),
+            category: category ? category.trim() : 'General',
+            description: description ? description.trim() : ''
+          }
+        });
+
+        await new Promise((resolve, reject) => {
+          uploadStream.on('finish', () => resolve());
+          uploadStream.on('error', (error) => reject(error));
+          uploadStream.end(req.file.buffer);
+        });
+
+        savedFileId = uploadStream.id.toString();
+        savedFileUrl = `/api/books/file/${savedFileId}`;
+      } else {
+        const uploadsDir = path.join(__dirname, 'data', 'uploads');
+        if (!fs.existsSync(uploadsDir)) {
+          fs.mkdirSync(uploadsDir, { recursive: true });
+        }
+        const safeName = `${Date.now()}-${req.file.originalname.replace(/[^a-zA-Z0-9.-]/g, '_')}`;
+        const filePath = path.join(uploadsDir, safeName);
+        fs.writeFileSync(filePath, req.file.buffer);
+
+        savedFileId = safeName;
+        savedFileUrl = `/api/books/file/${safeName}`;
+      }
+
+      const bookData = {
+        title: title.trim(),
+        author: author.trim(),
+        language: language.trim(),
+        category: category ? category.trim() : 'General',
+        description: description ? description.trim() : `Digital resource: ${title.trim()}`,
+        coverImage: isPdf
+          ? 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=400&q=80'
+          : 'https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=400&q=80',
+        content: `[Digital Resource: ${title.trim()}]\n\nAuthor: ${author.trim()}\nLanguage: ${language.trim()}\nFile Format: ${fileExt.toUpperCase()}\nFile Size: ${(req.file.size / (1024 * 1024)).toFixed(2)} MB\n\nDigital File URL: ${savedFileUrl}\n\nDescription:\n${description || 'Educational resource uploaded for digital library.'}`,
+        fileId: savedFileId,
+        fileName: req.file.originalname,
+        fileType: fileExt,
+        fileSize: req.file.size,
+        fileUrl: savedFileUrl
+      };
+
+      const newBook = await saveBookToStorage(bookData);
+
+      res.status(201).json({
+        message: 'Digital book and file uploaded successfully!',
+        book: newBook
+      });
+    } catch (saveError) {
+      console.error('Error saving uploaded file:', saveError);
+      res.status(500).json({ error: 'Failed to process and store uploaded file.' });
+    }
+  });
+};
+
+app.post('/api/books/upload', handleFileUpload);
+app.post('/api/upload', handleFileUpload);
+
+// Story 9 API: Download / Retrieve uploaded file from GridFS or local storage
+const handleFileRetrieval = async (req, res) => {
+  const { id } = req.params;
+  try {
+    if (isUsingMongoDB && mongoose.connection.readyState === 1 && mongoose.Types.ObjectId.isValid(id)) {
+      if (!gfsBucket) {
+        gfsBucket = new mongoose.mongo.GridFSBucket(mongoose.connection.db, {
+          bucketName: 'uploads'
+        });
+      }
+
+      const files = await gfsBucket.find({ _id: new mongoose.Types.ObjectId(id) }).toArray();
+      if (!files || files.length === 0) {
+        return res.status(404).json({ error: 'File not found in GridFS' });
+      }
+
+      const fileDoc = files[0];
+      res.set('Content-Type', fileDoc.contentType || 'application/octet-stream');
+      res.set('Content-Disposition', `inline; filename="${fileDoc.filename}"`);
+
+      const downloadStream = gfsBucket.openDownloadStream(new mongoose.Types.ObjectId(id));
+      downloadStream.pipe(res);
+    } else {
+      const filePath = path.join(__dirname, 'data', 'uploads', id);
+      if (fs.existsSync(filePath)) {
+        res.sendFile(filePath);
+      } else {
+        res.status(404).json({ error: 'File not found' });
+      }
+    }
+  } catch (error) {
+    console.error('Error retrieving file:', error);
+    res.status(500).json({ error: 'Failed to retrieve requested file' });
+  }
+};
+
+app.get('/api/books/file/:id', handleFileRetrieval);
+app.get('/api/files/:id', handleFileRetrieval);
+
 
 // API: Borrow a book
 app.post('/api/books/:id/borrow', async (req, res) => {

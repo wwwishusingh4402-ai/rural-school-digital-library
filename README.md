@@ -34,6 +34,7 @@ GyanGanga is an offline-capable digital library and reading application designed
 - **Instant Clickable Explanation (Story 7)**: Allows students to click any highlighted word or suggestion chip to immediately trigger the AI explanation widget with definitions and local translations.
 - **Automatic Popular Books Caching (Story 8)**: Automatically collects book usage statistics (`borrowedCount` & `readCount`), selects top N popular books, and caches them locally in the background for offline access.
 - **Storage Quota & Eviction Management (Story 8)**: Checks available local device storage quota before auto-caching, automatically evicting least popular cached books if space is needed for higher-popularity books.
+- **Digital Resource Upload Form (Story 9)**: Web form for teachers and librarians to upload PDF/EPUB books and educational resources into the library catalog with required metadata (title, author, language), MongoDB/GridFS file storage, file validation, real-time upload progress, loading indicator, and success/error status messages.
 
 ## Technologies Used
 - **Frontend**: React, Vite, Service Worker API, Cache API, Vanilla CSS
@@ -51,6 +52,9 @@ GyanGanga is an offline-capable digital library and reading application designed
   - `GET /api/dashboard/filters` - Fetch available filter metadata options (classes, books, dates).
   - `POST /api/books/:id/read` (or `/api/read/:id`) - Increment book read popularity counter (Story 8).
   - `GET /api/books/popular` (or `/api/popularity`) - Retrieve top popular books sorted by usage statistics (`borrowedCount + readCount`) (Story 8).
+  - `POST /api/books/upload` (or `/api/upload`) - Upload PDF/EPUB file and metadata into MongoDB/GridFS storage (Story 9).
+  - `GET /api/books/file/:id` (or `/api/files/:id`) - Retrieve and download uploaded file resource from GridFS or local storage (Story 9).
+
 
 ## Story 7: Automatic Word Difficulty Detection & Suggestions
 
@@ -215,6 +219,19 @@ Story 7 adds automatic word difficulty detection using basic NLP techniques and 
     - Open the **💾 Offline & Cache** tab.
     - Confirm that total storage usage and popular auto-caching status are displayed.
     - Verify that when local storage quota limit is approached, the least popular cached books are automatically evicted to make room for higher-popularity titles without exceeding device limits.
+34. **Upload Digital Resource Web Form (Story 9)**:
+    - Open the app and navigate to the **✏️ Manage Collection (Teachers)** tab.
+    - Confirm the **Upload Digital Books & Educational Resources** form is displayed with file dropzone and metadata fields.
+35. **PDF / EPUB File Selection & Type Validation (Story 9)**:
+    - Select a non-PDF/EPUB file (e.g. .png or .txt). Confirm an error message appears: `"Invalid file format! Only PDF (.pdf) and EPUB (.epub) files are allowed."`
+    - Select a valid `.pdf` or `.epub` file. Confirm file details (name, size, format badge) appear inside the dropzone.
+36. **Metadata Input & Submission (Story 9)**:
+    - Enter required metadata: **Book Title**, **Author**, and **Language** (e.g. Title: "Wonders of Astronomy", Author: "Dr. Carl Sagan", Language: "English").
+    - Click **Upload Digital Resource to Library**.
+37. **Upload Progress Bar & Status Messages (Story 9)**:
+    - Verify real-time progress percentage (0% - 100%) and button loading spinner during upload.
+    - Upon completion, confirm a success notification banner appears: `"✅ "Wonders of Astronomy" (PDF) successfully uploaded to the library catalog!"`
+    - Switch to **📚 Browse Digital Books** tab and verify the uploaded digital book appears in the catalog.
 
 ## Story 8: Automatic Popular Books Offline Caching & Storage Quota Management
 
@@ -233,3 +250,27 @@ Story 8 introduces automatic background caching of popular digital books based o
    - Checks available local device storage quota using `navigator.storage.estimate()`.
    - Prevents auto-caching from exceeding device storage limits.
    - Evicts least popular cached books (titles with the lowest popularity score) if additional storage space is required to cache higher-popularity books.
+
+## Story 9: Digital Resource Upload Form & GridFS File Storage
+
+### Overview
+Story 9 provides teachers and librarians with a web form to upload new digital books and educational resources (PDF and EPUB formats) into the digital library catalog. The feature stores uploaded files in MongoDB GridFS (with local file fallback), enforces file type and size validations, validates required metadata (title, author, language), and displays real-time upload progress and success/error status messages.
+
+### Key Features Implemented in Story 9
+1. **React Upload Web Form**:
+   - Integrated inside the **✏️ Manage Collection (Teachers)** tab.
+   - Includes drag & drop zone and file selector supporting PDF (`.pdf`) and EPUB (`.epub`) files.
+   - Includes input fields for mandatory metadata: **Title**, **Author**, and **Language**, plus optional **Category** and **Description**.
+2. **Express File Upload API & MongoDB/GridFS Storage**:
+   - Implemented `POST /api/books/upload` (and `POST /api/upload`) using `multer` for multipart form data.
+   - Stores file binary data directly into MongoDB GridFS bucket (`uploads`) when connected, or falls back to local storage directory.
+   - Saves corresponding book entry to the library collection database so the resource immediately appears in the catalog.
+   - Implemented `GET /api/books/file/:id` (and `GET /api/files/:id`) to download/retrieve uploaded resources.
+3. **File Type & Size Validation**:
+   - Validates file format: Only PDF (`.pdf`) and EPUB (`.epub`) files are accepted.
+   - Enforces a 50MB maximum file size limit.
+   - Displays clear error notifications if an invalid file format or oversized file is selected.
+4. **Real-Time Upload Progress & Status Feedback**:
+   - Tracks upload percentage (0% to 100%) using `XMLHttpRequest` upload progress events.
+   - Displays animated progress bar track and button loading spinner (`⏳ Uploading... (45%)`).
+   - Shows clear success notification banners on completed uploads and error banners on network or validation failures.

@@ -1891,4 +1891,123 @@ button:disabled {
   background-color: var(--primary-glow);
 }
 
+/* Story 9: Upload Form & Dropzone Styling */
+.upload-form-card {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-md);
+  margin-bottom: 30px;
+}
+
+.upload-header {
+  margin-bottom: 20px;
+}
+
+.upload-header h2 {
+  font-size: 1.35rem;
+  margin-bottom: 4px;
+  color: var(--text-primary);
+}
+
+.upload-subtitle {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.file-dropzone {
+  border: 2px dashed var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 24px 16px;
+  text-align: center;
+  background-color: var(--bg-tertiary);
+  transition: all 0.2s ease;
+  cursor: pointer;
+  margin-top: 6px;
+}
+
+.file-dropzone:hover,
+.file-dropzone.drag-active {
+  border-color: var(--primary);
+  background-color: var(--primary-glow);
+}
+
+.file-dropzone.has-file {
+  border-style: solid;
+  border-color: var(--primary);
+  background-color: var(--bg-secondary);
+}
+
+.dropzone-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.dropzone-icon {
+  font-size: 2.2rem;
+}
+
+.dropzone-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.92rem;
+}
+
+.dropzone-hint {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.selected-file-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 12px;
+  background-color: var(--bg-tertiary);
+  border-radius: var(--radius-sm);
+}
+
+.file-icon-badge {
+  background-color: var(--primary);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.8rem;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+}
+
+.file-details {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  flex: 1;
+  overflow: hidden;
+}
+
+.file-name {
+  font-weight: 600;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.file-size {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.remove-file-btn {
+  padding: 4px 10px;
+  font-size: 0.78rem;
+}
+
+
 

@@ -3,6 +3,7 @@ import AiAssistantWidget from './AiAssistantWidget';
 import CacheManager from './CacheManager';
 import TeacherDashboard from './TeacherDashboard';
 import StudentProgress from './StudentProgress';
+import UploadForm from './UploadForm';
 import { isBookCached, autoCachePopularBooks } from './offlineCache';
 import { isWordDifficult, getSuggestedDifficultWords } from './difficultyDetector';
 
@@ -951,132 +952,142 @@ function App() {
       )}
 
       {/* Teacher / Collection Management Tab content */}
+      {/* Teacher / Collection Management Tab content (Story 9) */}
       {activeTab === 'manage' && (
-        <section className="empty-state" style={{ textAlign: 'left', maxWidth: '800px', margin: '0 auto 40px auto' }}>
-          <h2 style={{ marginBottom: '10px' }}>Librarian Desk</h2>
-          <p style={{ marginBottom: '20px' }}>
-            Add and manage books in the digital library collection. Added items are automatically cached for student reading during active connection periods.
-          </p>
+        <section style={{ maxWidth: '850px', margin: '0 auto 40px auto' }}>
+          <UploadForm 
+            onUploadSuccess={() => fetchBooks(true)}
+            isOnline={isOnline}
+            t={t}
+            uiLang={uiLang}
+          />
 
-          {!isOnline && (
-            <div className="notification-banner warning" style={{ marginBottom: '20px' }}>
-              <span>⚠️ <strong>Collection management is locked:</strong> You are offline. Please restore your internet connection to add books to the database.</span>
-            </div>
-          )}
+          <details style={{ backgroundColor: 'var(--bg-secondary)', border: '1px solid var(--border-color)', borderRadius: 'var(--radius-lg)', padding: '20px', marginTop: '24px' }}>
+            <summary style={{ fontWeight: '600', cursor: 'pointer', fontSize: '0.95rem', color: 'var(--text-secondary)' }}>
+              📝 {uiLang === 'hi' ? 'वैकल्पिक: पाठ्य सामग्री के साथ मैन्युअल पुस्तक जोड़ें' : 'Alternative: Add Book with Manual Text Content'}
+            </summary>
+            <div style={{ marginTop: '16px' }}>
+              {!isOnline && (
+                <div className="notification-banner warning" style={{ marginBottom: '20px' }}>
+                  <span>⚠️ <strong>Collection management is locked:</strong> You are offline. Please restore your internet connection to add books to the database.</span>
+                </div>
+              )}
 
-          {formSuccess && (
-            <div className="notification-banner success" style={{ marginBottom: '20px' }}>
-              <span>✅ {formSuccess}</span>
-            </div>
-          )}
+              {formSuccess && (
+                <div className="notification-banner success" style={{ marginBottom: '20px' }}>
+                  <span>✅ {formSuccess}</span>
+                </div>
+              )}
 
-          <form onSubmit={handleAddBook}>
-            <div className="form-grid">
-              <div className="form-group">
-                <label htmlFor="title">Book Title *</label>
-                <input 
-                  type="text" 
-                  id="title" 
-                  name="title" 
-                  placeholder="e.g. Life Under the Oceans" 
-                  value={newBook.title}
-                  onChange={handleInputChange}
-                  disabled={!isOnline}
-                  required 
-                />
-              </div>
-              <div className="form-group">
-                <label htmlFor="author">Author *</label>
-                <input 
-                  type="text" 
-                  id="author" 
-                  name="author" 
-                  placeholder="e.g. Dr. Robert Ballard" 
-                  value={newBook.author}
-                  onChange={handleInputChange}
-                  disabled={!isOnline}
-                  required 
-                />
-              </div>
-              <div className="form-group">
-                <label htmlFor="category">Category *</label>
-                <select 
-                  id="category" 
-                  name="category" 
-                  value={newBook.category}
-                  onChange={handleInputChange}
-                  disabled={!isOnline}
-                >
-                  <option value="Science">Science & Nature</option>
-                  <option value="Literature">Literature & Stories</option>
-                  <option value="Mathematics">Mathematics & Puzzles</option>
-                  <option value="History">History & Geography</option>
-                  <option value="General">General Knowledge</option>
-                </select>
-              </div>
-              <div className="form-group">
-                <label htmlFor="language">Language *</label>
-                <select 
-                  id="language" 
-                  name="language" 
-                  value={newBook.language}
-                  onChange={handleInputChange}
-                  disabled={!isOnline}
-                >
-                  <option value="English">English</option>
-                  <option value="Hindi">Hindi (हिंदी)</option>
-                  <option value="Bilingual">Bilingual</option>
-                </select>
-              </div>
-              <div className="form-group full-width">
-                <label htmlFor="coverImage">Cover Image URL</label>
-                <input 
-                  type="url" 
-                  id="coverImage" 
-                  name="coverImage" 
-                  placeholder="https://images.unsplash.com/..." 
-                  value={newBook.coverImage}
-                  onChange={handleInputChange}
-                  disabled={!isOnline}
-                />
-              </div>
-              <div className="form-group full-width">
-                <label htmlFor="description">Short Description *</label>
-                <textarea 
-                  id="description" 
-                  name="description" 
-                  placeholder="Describe what the book is about, summaries, target age..." 
-                  value={newBook.description}
-                  onChange={handleInputChange}
-                  disabled={!isOnline}
-                  required
-                ></textarea>
-              </div>
-              <div className="form-group full-width">
-                <label htmlFor="content">Book Text / Chapter Content *</label>
-                <textarea 
-                  id="content" 
-                  name="content" 
-                  placeholder="Paste the book pages, content, or chapters here. Words will be interactive for student lookups." 
-                  value={newBook.content}
-                  onChange={handleInputChange}
-                  disabled={!isOnline}
-                  style={{ height: '180px' }}
-                  required
-                ></textarea>
-              </div>
+              <form onSubmit={handleAddBook}>
+                <div className="form-grid">
+                  <div className="form-group">
+                    <label htmlFor="title">Book Title *</label>
+                    <input 
+                      type="text" 
+                      id="title" 
+                      name="title" 
+                      placeholder="e.g. Life Under the Oceans" 
+                      value={newBook.title}
+                      onChange={handleInputChange}
+                      disabled={!isOnline}
+                      required 
+                    />
+                  </div>
+                  <div className="form-group">
+                    <label htmlFor="author">Author *</label>
+                    <input 
+                      type="text" 
+                      id="author" 
+                      name="author" 
+                      placeholder="e.g. Dr. Robert Ballard" 
+                      value={newBook.author}
+                      onChange={handleInputChange}
+                      disabled={!isOnline}
+                      required 
+                    />
+                  </div>
+                  <div className="form-group">
+                    <label htmlFor="category">Category *</label>
+                    <select 
+                      id="category" 
+                      name="category" 
+                      value={newBook.category}
+                      onChange={handleInputChange}
+                      disabled={!isOnline}
+                    >
+                      <option value="Science">Science & Nature</option>
+                      <option value="Literature">Literature & Stories</option>
+                      <option value="Mathematics">Mathematics & Puzzles</option>
+                      <option value="History">History & Geography</option>
+                      <option value="General">General Knowledge</option>
+                    </select>
+                  </div>
+                  <div className="form-group">
+                    <label htmlFor="language">Language *</label>
+                    <select 
+                      id="language" 
+                      name="language" 
+                      value={newBook.language}
+                      onChange={handleInputChange}
+                      disabled={!isOnline}
+                    >
+                      <option value="English">English</option>
+                      <option value="Hindi">Hindi (हिंदी)</option>
+                      <option value="Bilingual">Bilingual</option>
+                    </select>
+                  </div>
+                  <div className="form-group full-width">
+                    <label htmlFor="coverImage">Cover Image URL</label>
+                    <input 
+                      type="url" 
+                      id="coverImage" 
+                      name="coverImage" 
+                      placeholder="https://images.unsplash.com/..." 
+                      value={newBook.coverImage}
+                      onChange={handleInputChange}
+                      disabled={!isOnline}
+                    />
+                  </div>
+                  <div className="form-group full-width">
+                    <label htmlFor="description">Short Description *</label>
+                    <textarea 
+                      id="description" 
+                      name="description" 
+                      placeholder="Describe what the book is about, summaries, target age..." 
+                      value={newBook.description}
+                      onChange={handleInputChange}
+                      disabled={!isOnline}
+                      required
+                    ></textarea>
+                  </div>
+                  <div className="form-group full-width">
+                    <label htmlFor="content">Book Text / Chapter Content *</label>
+                    <textarea 
+                      id="content" 
+                      name="content" 
+                      placeholder="Paste the book pages, content, or chapters here. Words will be interactive for student lookups." 
+                      value={newBook.content}
+                      onChange={handleInputChange}
+                      disabled={!isOnline}
+                      style={{ height: '180px' }}
+                      required
+                    ></textarea>
+                  </div>
+                </div>
+                
+                <div className="form-actions">
+                  <button 
+                    type="submit" 
+                    className="btn-primary" 
+                    disabled={!isOnline}
+                  >
+                    📥 Add Book to Catalog
+                  </button>
+                </div>
+              </form>
             </div>
-            
-            <div className="form-actions">
-              <button 
-                type="submit" 
-                className="btn-primary" 
-                disabled={!isOnline}
-              >
-                📥 Add Book to Catalog
-              </button>
-            </div>
-          </form>
+          </details>
         </section>
       )}
 

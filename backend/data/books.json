@@ -8,8 +8,8 @@
     "language": "English",
     "coverImage": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=400&q=80",
     "content": "Our Solar System consists of a central star called the Sun, and all the objects that travel around it. These objects include eight planets: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, and Neptune. Mercury is the closest planet to the Sun. It is very hot during the day and freezing cold at night. Venus is the brightest object in our night sky after the Moon, and it has thick clouds of acid. Earth is our home, the only planet known to harbor life and liquid water. Mars is known as the Red Planet because of its iron-rich soil. Jupiter is the largest planet, famous for its Great Red Spot, a giant storm. Saturn has beautiful rings made of ice and rock. Uranus tilts on its side as it orbits, and Neptune is a windy, blue ice giant. Beyond these planets are dwarf planets like Pluto, and millions of asteroids and comets.",
-    "borrowedCount": 18,
-    "readCount": 30,
+    "borrowedCount": 19,
+    "readCount": 31,
     "available": true
   },
   {
@@ -61,7 +61,7 @@
     "coverImage": "https://images.unsplash.com/photo-1599849594747-d88d2f537f0d?auto=format&fit=crop&w=400&q=80",
     "content": "India's struggle for independence was a long and inspiring movement. For nearly two centuries, India was ruled by the British Empire. The fight for freedom saw many phases. It began with the Revolt of 1857, also known as the First War of Independence. Later, leaders like Mahatma Gandhi introduced non-violent protests, such as the Satyagraha and the Salt March. Gandhi advocated for truth and non-violence (Ahimsa), mobilizing millions of ordinary citizens. Other great leaders like Netaji Subhas Chandra Bose, Bhagat Singh, Sardar Vallabhbhai Patel, and Jawaharlal Nehru contributed in diverse ways. Finally, on August 15, 1947, India became a free nation, starting its journey as the world's largest democracy.",
     "borrowedCount": 19,
-    "readCount": 28,
+    "readCount": 29,
     "available": true
   },
   {
@@ -89,5 +89,41 @@
     "borrowedCount": 0,
     "readCount": 4,
     "available": false
+  },
+  {
+    "_id": "6a64d92c164848da4985fb11",
+    "title": "GyanGanga Rural School Digital Library",
+    "author": "Ishu Singh",
+    "language": "English",
+    "category": "Science",
+    "description": "A digital learning resource about water conservation for rural school students.",
+    "coverImage": "https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=400&q=80",
+    "content": "[Digital Resource: GyanGanga Rural School Digital Library]\n\nAuthor: Ishu Singh\nLanguage: English\nFile Format: .PDF\nFile Size: 0.05 MB\n\nDigital File URL: /api/books/file/1784994092342-GyanGanga_Rural_School_Digital_Library.pdf\n\nDescription:\nA digital learning resource about water conservation for rural school students.",
+    "fileId": "1784994092342-GyanGanga_Rural_School_Digital_Library.pdf",
+    "fileName": "GyanGanga Rural School Digital Library.pdf",
+    "fileType": ".pdf",
+    "fileSize": 56131,
+    "fileUrl": "/api/books/file/1784994092342-GyanGanga_Rural_School_Digital_Library.pdf",
+    "borrowedCount": 1,
+    "readCount": 3,
+    "available": true
+  },
+  {
+    "_id": "6a64e7a3164848da4985fb12",
+    "title": "Healthy Eating",
+    "author": "Ritik Kumar",
+    "language": "English",
+    "category": "General",
+    "description": "A simple guide about healthy eating for students.",
+    "coverImage": "https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=400&q=80",
+    "content": "[Digital Resource: Healthy Eating]\n\nAuthor: Ritik Kumar\nLanguage: English\nFile Format: .PDF\nFile Size: 0.05 MB\n\nDigital File URL: /api/books/file/1784997795298-Healthy_Eating.pdf\n\nDescription:\nA simple guide about healthy eating for students.",
+    "fileId": "1784997795298-Healthy_Eating.pdf",
+    "fileName": "Healthy Eating.pdf",
+    "fileType": ".pdf",
+    "fileSize": 54389,
+    "fileUrl": "/api/books/file/1784997795298-Healthy_Eating.pdf",
+    "borrowedCount": 0,
+    "readCount": 0,
+    "available": true
   }
 ]
