@@ -7,6 +7,8 @@ function UploadForm({ onUploadSuccess, isOnline, t, uiLang }) {
   const [language, setLanguage] = useState('English');
   const [category, setCategory] = useState('General');
   const [description, setDescription] = useState('');
+  const [allowedGrades, setAllowedGrades] = useState('All');
+  const [allowedGroups, setAllowedGroups] = useState('All');
   
   const [uploading, setUploading] = useState(false);
   const [uploadProgress, setUploadProgress] = useState(0);
@@ -128,6 +130,8 @@ function UploadForm({ onUploadSuccess, isOnline, t, uiLang }) {
     formData.append('language', language);
     formData.append('category', category);
     formData.append('description', description.trim() || `Digital book: ${title.trim()}`);
+    formData.append('allowedGrades', allowedGrades);
+    formData.append('allowedGroups', allowedGroups);
 
     const xhr = new XMLHttpRequest();
     xhr.open('POST', '/api/books/upload', true);
@@ -345,6 +349,52 @@ function UploadForm({ onUploadSuccess, isOnline, t, uiLang }) {
               <option value="Literature">Literature & Stories</option>
               <option value="Mathematics">Mathematics & Puzzles</option>
               <option value="History">History & Geography</option>
+            </select>
+          </div>
+
+          <div className="form-group">
+            <label htmlFor="upload-allowed-grades">
+              🎓 {uiLang === 'hi' ? 'अनुमत कक्षा (Grade Access)' : 'Allowed Grade Access'}
+            </label>
+            <select 
+              id="upload-allowed-grades" 
+              value={allowedGrades}
+              onChange={(e) => setAllowedGrades(e.target.value)}
+              disabled={uploading || !isOnline}
+            >
+              <option value="All">{uiLang === 'hi' ? 'सभी कक्षाएं (All Grades)' : 'All Grades (Public)'}</option>
+              <option value="Grade 1">Grade 1</option>
+              <option value="Grade 2">Grade 2</option>
+              <option value="Grade 3">Grade 3</option>
+              <option value="Grade 4">Grade 4</option>
+              <option value="Grade 5">Grade 5</option>
+              <option value="Grade 6">Grade 6</option>
+              <option value="Grade 7">Grade 7</option>
+              <option value="Grade 8">Grade 8</option>
+              <option value="Grade 9">Grade 9</option>
+              <option value="Grade 10">Grade 10</option>
+              <option value="Grade 11">Grade 11</option>
+              <option value="Grade 12">Grade 12</option>
+            </select>
+          </div>
+
+          <div className="form-group">
+            <label htmlFor="upload-allowed-groups">
+              👥 {uiLang === 'hi' ? 'अनुमत समूह (Group Access)' : 'Allowed Group Access'}
+            </label>
+            <select 
+              id="upload-allowed-groups" 
+              value={allowedGroups}
+              onChange={(e) => setAllowedGroups(e.target.value)}
+              disabled={uploading || !isOnline}
+            >
+              <option value="All">{uiLang === 'hi' ? 'सभी समूह (All Groups)' : 'All Groups (Public)'}</option>
+              <option value="Science Club">Science Club</option>
+              <option value="Advanced Readers">Advanced Readers</option>
+              <option value="Beginner Readers">Beginner Readers</option>
+              <option value="Group A">Group A</option>
+              <option value="Group B">Group B</option>
+              <option value="Group C">Group C</option>
             </select>
           </div>
 

@@ -35,13 +35,18 @@ GyanGanga is an offline-capable digital library and reading application designed
 - **Automatic Popular Books Caching (Story 8)**: Automatically collects book usage statistics (`borrowedCount` & `readCount`), selects top N popular books, and caches them locally in the background for offline access.
 - **Storage Quota & Eviction Management (Story 8)**: Checks available local device storage quota before auto-caching, automatically evicting least popular cached books if space is needed for higher-popularity books.
 - **Digital Resource Upload Form (Story 9)**: Web form for teachers and librarians to upload PDF/EPUB books and educational resources into the library catalog with required metadata (title, author, language), MongoDB/GridFS file storage, file validation, real-time upload progress, loading indicator, and success/error status messages.
+- **Grade & Group Access Permissions (Story 10)**: Interface for teachers and librarians to configure grade-level (`Grade 1` through `Grade 12`) and group-level (`Science Club`, `Advanced Readers`, `Group A`, etc.) access permissions for each book/resource.
+- **Backend Permission Enforcement (Story 10)**: Stores permissions in MongoDB and local JSON schema, enforcing grade/group access rules on resource retrieval API endpoints (`GET /api/books`, `GET /api/books/:id`, `GET /api/books/file/:id`), returning `403 Forbidden` for unauthorized attempts.
+- **Unauthorized Access Restriction (Story 10)**: Prevents unauthorized student users from viewing, borrowing, or reading restricted digital books and resources.
 
 ## Technologies Used
 - **Frontend**: React, Vite, Service Worker API, Cache API, Vanilla CSS
 - **Backend**: Node.js, Express, MongoDB (with local JSON file fallback)
 - **API Endpoints**:
-  - `GET /api/books` - Retrieve all books in catalog.
-  - `POST /api/books` - Add a new book (Teacher / Librarian).
+  - `GET /api/books` - Retrieve all books in catalog (supports grade/group permission filtering for students).
+  - `GET /api/books/:id` - Retrieve single book details with permission enforcement (Story 10).
+  - `POST /api/books` - Add a new book (Teacher / Librarian) with optional permission fields.
+  - `POST /api/books/:id/permissions` (or `PUT /api/books/:id/permissions`) - Set/update grade and group access permissions for a book (Story 10).
   - `POST /api/books/:id/borrow` (or `POST /api/borrow/:id`) - Borrow an available book.
   - `POST /api/books/:id/return` (or `POST /api/return/:id`) - Return a borrowed book.
   - `GET/POST /api/ai/clarify` - AI word/phrase lookup and explanation.
@@ -52,8 +57,8 @@ GyanGanga is an offline-capable digital library and reading application designed
   - `GET /api/dashboard/filters` - Fetch available filter metadata options (classes, books, dates).
   - `POST /api/books/:id/read` (or `/api/read/:id`) - Increment book read popularity counter (Story 8).
   - `GET /api/books/popular` (or `/api/popularity`) - Retrieve top popular books sorted by usage statistics (`borrowedCount + readCount`) (Story 8).
-  - `POST /api/books/upload` (or `/api/upload`) - Upload PDF/EPUB file and metadata into MongoDB/GridFS storage (Story 9).
-  - `GET /api/books/file/:id` (or `/api/files/:id`) - Retrieve and download uploaded file resource from GridFS or local storage (Story 9).
+  - `POST /api/books/upload` (or `/api/upload`) - Upload PDF/EPUB file and metadata into MongoDB/GridFS storage with grade/group permission options (Story 9 & 10).
+  - `GET /api/books/file/:id` (or `/api/files/:id`) - Retrieve and download uploaded file resource with permission enforcement (Story 9 & 10).
 
 
 ## Story 7: Automatic Word Difficulty Detection & Suggestions
@@ -232,6 +237,12 @@ Story 7 adds automatic word difficulty detection using basic NLP techniques and 
     - Verify real-time progress percentage (0% - 100%) and button loading spinner during upload.
     - Upon completion, confirm a success notification banner appears: `"✅ "Wonders of Astronomy" (PDF) successfully uploaded to the library catalog!"`
     - Switch to **📚 Browse Digital Books** tab and verify the uploaded digital book appears in the catalog.
+38. **Manage Access Permissions UI (Story 10)**:
+    - Switch role to **👨‍🏫 Teacher / Librarian**. Click **🔒 Permissions** on any book card (or assign allowed grades/groups during resource upload/create).
+    - Select specific allowed grades (e.g. `Grade 5`, `Grade 6`) and groups (e.g. `Science Club`), then click **Save Permissions**.
+39. **Student Access Restriction & Enforcement (Story 10)**:
+    - Switch role to **👨‍🎓 Student**, select `Grade 1` and `All Groups`.
+    - Unauthorized users cannot view restricted resources because restricted books are automatically hidden based on the selected grade and group.
 
 ## Story 8: Automatic Popular Books Offline Caching & Storage Quota Management
 
@@ -274,3 +285,21 @@ Story 9 provides teachers and librarians with a web form to upload new digital b
    - Tracks upload percentage (0% to 100%) using `XMLHttpRequest` upload progress events.
    - Displays animated progress bar track and button loading spinner (`⏳ Uploading... (45%)`).
    - Shows clear success notification banners on completed uploads and error banners on network or validation failures.
+
+## Story 10: Grade & Group Resource Access Permission Controls
+
+### Overview
+Story 10 equips teachers and librarians with access permission controls to restrict digital books and educational resources by grade levels (`Grade 1` through `Grade 12`) or student groups (`Science Club`, `Advanced Readers`, `Group A`, etc.). Permissions are saved to the backend database and enforced on all resource retrieval endpoints so unauthorized students cannot view, borrow, or read restricted materials.
+
+### Key Features Implemented in Story 10
+1. **Permissions Assignment UI (`PermissionsModal.jsx` & `UploadForm.jsx`)**:
+   - **Manage Permissions Modal**: Accessible from any book card for teachers and librarians via the `🔒 Permissions` action button. Includes multi-select grade and group controls and instant backend sync.
+   - **Upload & Add Form Dropdowns**: Enables teachers/librarians to assign allowed grade levels and student groups when adding or uploading new digital resources.
+   - **Visual Access Badges**: Displays clean access badges on book cards (e.g. `🌐 All Grades & Groups` or `🔒 Grade 5, Grade 6 | Science Club`).
+2. **Backend Permission Logic & Storage (`backend/server.js`)**:
+   - **Resource Schema Modification**: Updated `bookSchema` and fallback JSON data structures to include `allowedGrades` and `allowedGroups` arrays (defaulting to `['All']`).
+   - **Update Permissions API**: Implemented `POST /api/books/:id/permissions` and `PUT /api/books/:id/permissions` endpoints to update access controls.
+   - **Enforcement on Resource Retrieval**: Enforces grade/group permissions on `GET /api/books`, `GET /api/books/:id`, and file retrieval endpoints (`GET /api/books/file/:id`), returning `403 Forbidden` for unauthorized requests.
+3. **Student Access Restriction & Filtering**:
+   - **Role & Grade/Group Switcher Bar**: Provides user controls to switch between **Teacher/Librarian** mode and **Student** mode with grade and group selectors.
+   - **Client-Side Filtering & Access Enforcement**: Unauthorized users cannot view restricted resources because restricted books are automatically hidden based on the selected grade and group.

@@ -58,7 +58,9 @@ const bookSchema = new mongoose.Schema({
   fileName: { type: String },
   fileType: { type: String },
   fileSize: { type: Number },
-  fileUrl: { type: String }
+  fileUrl: { type: String },
+  allowedGrades: { type: [String], default: ['All'] },
+  allowedGroups: { type: [String], default: ['All'] }
 }, { timestamps: true });
 
 const Book = mongoose.model('Book', bookSchema);
@@ -123,10 +125,46 @@ async function getBooksFromStorage() {
   }
 }
 
+// Helper to parse permission array values
+function parseArray(val) {
+  if (!val) return ['All'];
+  if (Array.isArray(val)) return val.length > 0 ? val : ['All'];
+  if (typeof val === 'string') {
+    try {
+      const parsed = JSON.parse(val);
+      if (Array.isArray(parsed)) return parsed.length > 0 ? parsed : ['All'];
+    } catch (e) {}
+    const split = val.split(',').map(s => s.trim()).filter(Boolean);
+    return split.length > 0 ? split : ['All'];
+  }
+  return ['All'];
+}
+
+// Helper to check if a user has access to a book based on grade, group, and role
+function checkBookAccess(book, userGrade, userGroup, userRole) {
+  if (userRole === 'teacher' || userRole === 'librarian') {
+    return true;
+  }
+  const grades = Array.isArray(book.allowedGrades) && book.allowedGrades.length > 0 ? book.allowedGrades : ['All'];
+  const groups = Array.isArray(book.allowedGroups) && book.allowedGroups.length > 0 ? book.allowedGroups : ['All'];
+
+  const gradeMatches = !userGrade || userGrade === 'All' || grades.includes('All') || grades.includes(userGrade);
+  const groupMatches = !userGroup || userGroup === 'All' || groups.includes('All') || groups.includes(userGroup);
+
+  return gradeMatches && groupMatches;
+}
+
 // Helper to save book (to DB or File)
 async function saveBookToStorage(bookData) {
+  const allowedGrades = parseArray(bookData.allowedGrades);
+  const allowedGroups = parseArray(bookData.allowedGroups);
+
   if (isUsingMongoDB) {
-    const newBook = new Book(bookData);
+    const newBook = new Book({
+      ...bookData,
+      allowedGrades,
+      allowedGroups
+    });
     return await newBook.save();
   } else {
     const books = await getBooksFromStorage();
@@ -135,7 +173,9 @@ async function saveBookToStorage(bookData) {
       ...bookData,
       borrowedCount: 0,
       readCount: 0,
-      available: true
+      available: true,
+      allowedGrades,
+      allowedGroups
     };
     books.push(newBook);
     fs.writeFileSync(booksFilePath, JSON.stringify(books, null, 2), 'utf8');
@@ -264,25 +304,141 @@ const nlpDictionary = {
   }
 };
 
-// API: Get books
+// API: Get books (with optional grade/group permission filtering for students)
 app.get('/api/books', async (req, res) => {
   try {
     const books = await getBooksFromStorage();
-    res.json(books);
+    const { userGrade, grade, userGroup, group, userRole, role } = req.query;
+    const currentGrade = userGrade || grade;
+    const currentGroup = userGroup || group;
+    const currentRole = userRole || role;
+
+    if (currentRole === 'teacher' || currentRole === 'librarian' || (!currentGrade && !currentGroup)) {
+      return res.json(books);
+    }
+
+    const filteredBooks = books.filter(b => checkBookAccess(b, currentGrade, currentGroup, currentRole));
+    res.json(filteredBooks);
   } catch (error) {
     res.status(500).json({ error: 'Failed to retrieve books' });
   }
 });
 
+// API: Expose popularity API endpoint (Story 8: popular books based on borrow/read counts)
+app.get('/api/books/popular', async (req, res) => {
+  try {
+    const books = await getBooksFromStorage();
+    const limit = req.query.limit || req.query.top ? parseInt(req.query.limit || req.query.top, 10) : null;
+    
+    // Calculate popularity score (borrowedCount + readCount) and sort descending
+    const sortedBooks = books.map(b => {
+      const bObj = b.toObject ? b.toObject() : { ...b };
+      const borrowed = bObj.borrowedCount || 0;
+      const read = bObj.readCount || 0;
+      return {
+        ...bObj,
+        borrowedCount: borrowed,
+        readCount: read,
+        popularityScore: borrowed + read
+      };
+    }).sort((a, b) => b.popularityScore - a.popularityScore);
+
+    const result = limit ? sortedBooks.slice(0, limit) : sortedBooks;
+    res.json(result);
+  } catch (error) {
+    console.error('Popularity API error:', error);
+    res.status(500).json({ error: 'Failed to retrieve popular books' });
+  }
+});
+
+// Aliases for popularity endpoint
+app.get('/api/popularity', async (req, res) => {
+  req.url = '/api/books/popular';
+  app._router.handle(req, res);
+});
+
+app.get('/api/books/popularity', async (req, res) => {
+  req.url = '/api/books/popular';
+  app._router.handle(req, res);
+});
+
+// API: Get single book by ID (with permission enforcement)
+app.get('/api/books/:id', async (req, res) => {
+  const { id } = req.params;
+  const { userGrade, grade, userGroup, group, userRole, role } = req.query;
+  const currentGrade = userGrade || grade;
+  const currentGroup = userGroup || group;
+  const currentRole = userRole || role;
+
+  try {
+    const books = await getBooksFromStorage();
+    const book = books.find(b => (b._id && b._id.toString() === id) || (b.id && b.id.toString() === id));
+    if (!book) {
+      return res.status(404).json({ error: 'Book not found' });
+    }
+
+    if (!checkBookAccess(book, currentGrade, currentGroup, currentRole)) {
+      return res.status(403).json({ error: 'Access denied: You do not have permission to view this restricted resource.' });
+    }
+
+    res.json(book);
+  } catch (error) {
+    res.status(500).json({ error: 'Failed to retrieve book' });
+  }
+});
+
+// API: Set / Update Access Permissions for a Book (Story 10)
+const handleUpdatePermissions = async (req, res) => {
+  const { id } = req.params;
+  const { allowedGrades, allowedGroups } = req.body;
+
+  const parsedGrades = parseArray(allowedGrades);
+  const parsedGroups = parseArray(allowedGroups);
+
+  try {
+    if (isUsingMongoDB) {
+      if (!mongoose.Types.ObjectId.isValid(id)) {
+        return res.status(400).json({ error: 'Invalid book ID format' });
+      }
+      const book = await Book.findById(id);
+      if (!book) {
+        return res.status(404).json({ error: 'Book not found' });
+      }
+      book.allowedGrades = parsedGrades;
+      book.allowedGroups = parsedGroups;
+      await book.save();
+      return res.json({ message: 'Permissions updated successfully', book });
+    } else {
+      const books = await getBooksFromStorage();
+      const bookIndex = books.findIndex(b => (b._id && b._id.toString() === id) || (b.id && b.id.toString() === id));
+      if (bookIndex === -1) {
+        return res.status(404).json({ error: 'Book not found' });
+      }
+      const book = books[bookIndex];
+      book.allowedGrades = parsedGrades;
+      book.allowedGroups = parsedGroups;
+      books[bookIndex] = book;
+      fs.writeFileSync(booksFilePath, JSON.stringify(books, null, 2), 'utf8');
+      return res.json({ message: 'Permissions updated successfully', book });
+    }
+  } catch (error) {
+    console.error('Update permissions error:', error);
+    res.status(500).json({ error: 'Failed to update book permissions' });
+  }
+};
+
+app.post('/api/books/:id/permissions', handleUpdatePermissions);
+app.put('/api/books/:id/permissions', handleUpdatePermissions);
+
 // API: Add a new book (Teacher / Librarian collection management)
 app.post('/api/books', async (req, res) => {
-  const { title, author, category, description, language, coverImage, content } = req.body;
+  const { title, author, category, description, language, coverImage, content, allowedGrades, allowedGroups } = req.body;
   if (!title || !author || !category || !description || !language || !content) {
     return res.status(400).json({ error: 'Missing required fields' });
   }
   try {
     const newBook = await saveBookToStorage({
-      title, author, category, description, language, coverImage, content
+      title, author, category, description, language, coverImage, content, allowedGrades, allowedGroups
     });
     res.status(201).json(newBook);
   } catch (error) {
@@ -329,7 +485,7 @@ const handleFileUpload = (req, res) => {
       return res.status(400).json({ error: 'Please select a PDF or EPUB file to upload.' });
     }
 
-    const { title, author, language, category, description } = req.body;
+    const { title, author, language, category, description, allowedGrades, allowedGroups } = req.body;
 
     if (!title || !author || !language) {
       return res.status(400).json({ error: 'Metadata fields (title, author, language) are required.' });
@@ -395,7 +551,9 @@ const handleFileUpload = (req, res) => {
         fileName: req.file.originalname,
         fileType: fileExt,
         fileSize: req.file.size,
-        fileUrl: savedFileUrl
+        fileUrl: savedFileUrl,
+        allowedGrades: parseArray(allowedGrades),
+        allowedGroups: parseArray(allowedGroups)
       };
 
       const newBook = await saveBookToStorage(bookData);
@@ -414,10 +572,22 @@ const handleFileUpload = (req, res) => {
 app.post('/api/books/upload', handleFileUpload);
 app.post('/api/upload', handleFileUpload);
 
-// Story 9 API: Download / Retrieve uploaded file from GridFS or local storage
+// Story 9 API: Download / Retrieve uploaded file from GridFS or local storage (Story 10 permission check)
 const handleFileRetrieval = async (req, res) => {
   const { id } = req.params;
+  const userGrade = req.query.userGrade || req.query.grade || req.headers['x-user-grade'];
+  const userGroup = req.query.userGroup || req.query.group || req.headers['x-user-group'];
+  const userRole = req.query.userRole || req.query.role || req.headers['x-user-role'];
+
   try {
+    if (userGrade || userGroup) {
+      const books = await getBooksFromStorage();
+      const book = books.find(b => b.fileId === id || (b._id && b._id.toString() === id) || (b.id && b.id.toString() === id));
+      if (book && !checkBookAccess(book, userGrade, userGroup, userRole)) {
+        return res.status(403).json({ error: 'Access denied: You do not have permission to view this restricted digital resource.' });
+      }
+    }
+
     if (isUsingMongoDB && mongoose.connection.readyState === 1 && mongoose.Types.ObjectId.isValid(id)) {
       if (!gfsBucket) {
         gfsBucket = new mongoose.mongo.GridFSBucket(mongoose.connection.db, {
@@ -576,44 +746,6 @@ app.post('/api/books/:id/read', async (req, res) => {
 // Alias for /api/read/:id
 app.post('/api/read/:id', async (req, res) => {
   req.url = `/api/books/${req.params.id}/read`;
-  app._router.handle(req, res);
-});
-
-// API: Expose popularity API endpoint (Story 8: popular books based on borrow/read counts)
-app.get('/api/books/popular', async (req, res) => {
-  try {
-    const books = await getBooksFromStorage();
-    const limit = req.query.limit || req.query.top ? parseInt(req.query.limit || req.query.top, 10) : null;
-    
-    // Calculate popularity score (borrowedCount + readCount) and sort descending
-    const sortedBooks = books.map(b => {
-      const bObj = b.toObject ? b.toObject() : { ...b };
-      const borrowed = bObj.borrowedCount || 0;
-      const read = bObj.readCount || 0;
-      return {
-        ...bObj,
-        borrowedCount: borrowed,
-        readCount: read,
-        popularityScore: borrowed + read
-      };
-    }).sort((a, b) => b.popularityScore - a.popularityScore);
-
-    const result = limit ? sortedBooks.slice(0, limit) : sortedBooks;
-    res.json(result);
-  } catch (error) {
-    console.error('Popularity API error:', error);
-    res.status(500).json({ error: 'Failed to retrieve popular books' });
-  }
-});
-
-// Aliases for popularity endpoint
-app.get('/api/popularity', async (req, res) => {
-  req.url = '/api/books/popular';
-  app._router.handle(req, res);
-});
-
-app.get('/api/books/popularity', async (req, res) => {
-  req.url = '/api/books/popular';
   app._router.handle(req, res);
 });
 

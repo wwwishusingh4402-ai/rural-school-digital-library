@@ -4,6 +4,7 @@ import CacheManager from './CacheManager';
 import TeacherDashboard from './TeacherDashboard';
 import StudentProgress from './StudentProgress';
 import UploadForm from './UploadForm';
+import PermissionsModal from './PermissionsModal';
 import { isBookCached, autoCachePopularBooks } from './offlineCache';
 import { isWordDifficult, getSuggestedDifficultWords } from './difficultyDetector';
 
@@ -227,6 +228,25 @@ function App() {
     }
   };
 
+  // Story 10 Permission & Role States
+  const [userRole, setUserRole] = useState('teacher'); // 'student' or 'teacher'
+  const [userGrade, setUserGrade] = useState('All');
+  const [userGroup, setUserGroup] = useState('All');
+  const [permissionsBook, setPermissionsBook] = useState(null);
+
+  // Helper: Check if active user grade/group can access a book
+  const canUserAccessBook = useCallback((book, role = userRole, grade = userGrade, group = userGroup) => {
+    if (!book) return false;
+    if (role === 'teacher' || role === 'librarian') return true;
+    const grades = Array.isArray(book.allowedGrades) && book.allowedGrades.length > 0 ? book.allowedGrades : ['All'];
+    const groups = Array.isArray(book.allowedGroups) && book.allowedGroups.length > 0 ? book.allowedGroups : ['All'];
+
+    const gradeMatch = !grade || grade === 'All' || grades.includes('All') || grades.includes(grade);
+    const groupMatch = !group || group === 'All' || groups.includes('All') || groups.includes(group);
+
+    return gradeMatch && groupMatch;
+  }, [userRole, userGrade, userGroup]);
+
   // New Book Form State
   const [formSuccess, setFormSuccess] = useState('');
   const [newBook, setNewBook] = useState({
@@ -236,7 +256,9 @@ function App() {
     description: '',
     language: 'English',
     coverImage: '',
-    content: ''
+    content: '',
+    allowedGrades: 'All',
+    allowedGroups: 'All'
   });
 
   // Initialize Theme
@@ -272,10 +294,20 @@ function App() {
     }
     
     try {
-      // If manual sync is requested and online, append a query parameter to bypass cache check
-      const url = isManualSync && isOnline
-        ? `/api/books?_sync=${Date.now()}`
-        : '/api/books';
+      const params = new URLSearchParams();
+      if (isManualSync && isOnline) {
+        params.append('_sync', Date.now());
+      }
+      if (userRole === 'student') {
+        if (userGrade && userGrade !== 'All') params.append('userGrade', userGrade);
+        if (userGroup && userGroup !== 'All') params.append('userGroup', userGroup);
+        params.append('userRole', 'student');
+      } else {
+        params.append('userRole', 'teacher');
+      }
+
+      const queryString = params.toString();
+      const url = queryString ? `/api/books?${queryString}` : '/api/books';
 
       const response = await fetch(url);
       
@@ -311,7 +343,7 @@ function App() {
     } finally {
       setLoading(false);
     }
-  }, [isOnline]);
+  }, [isOnline, userRole, userGrade, userGroup]);
 
   // Connection listeners
   useEffect(() => {
@@ -376,6 +408,14 @@ function App() {
   // Borrow Book Handler
   const handleBorrowBook = async (book) => {
     if (!book) return;
+    if (!canUserAccessBook(book)) {
+      const restMsg = uiLang === 'hi'
+        ? '⛔ पहुँच प्रतिबंधित: यह पुस्तक आपकी चुनी गई कक्षा/समूह के लिए उपलब्ध नहीं है।'
+        : '⛔ Access Restricted: This resource is restricted for your selected grade/group.';
+      setBorrowMessage({ type: 'danger', text: restMsg });
+      alert(restMsg);
+      return;
+    }
     const bookId = book._id || book.id;
 
     // Handle offline borrowing check
@@ -484,6 +524,14 @@ function App() {
   // Open Book Reader & Track Read Popularity Count (Story 8)
   const handleOpenBook = async (book) => {
     if (!book) return;
+    if (!canUserAccessBook(book)) {
+      const restMsg = uiLang === 'hi'
+        ? '⛔ पहुँच प्रतिबंधित: यह पुस्तक आपकी चुनी गई कक्षा/समूह के लिए उपलब्ध नहीं है।'
+        : '⛔ Access Restricted: This resource is restricted for your selected grade/group.';
+      setBorrowMessage({ type: 'danger', text: restMsg });
+      alert(restMsg);
+      return;
+    }
     setSelectedBook(book);
     const bookId = book._id || book.id;
 
@@ -655,7 +703,10 @@ function App() {
     
     const matchesCategory = selectedCategory === 'All' || book.category === selectedCategory;
 
-    return matchesSearch && matchesCategory;
+    // Story 10 Permission Enforcement
+    const matchesPermission = canUserAccessBook(book, userRole, userGrade, userGroup);
+
+    return matchesSearch && matchesCategory && matchesPermission;
   });
 
   // Extract unique categories for filtering
@@ -752,6 +803,97 @@ function App() {
           </button>
         )}
       </section>
+
+      {/* Story 10: User Role & Access Permission Bar */}
+      <div className="user-permission-bar" style={{
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        flexWrap: 'wrap',
+        gap: '12px',
+        backgroundColor: 'var(--bg-secondary)',
+        border: '1px solid var(--border-color)',
+        borderRadius: 'var(--radius-md)',
+        padding: '12px 18px',
+        margin: '16px 0 20px 0',
+        boxShadow: 'var(--shadow-sm)'
+      }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+          <span style={{ fontWeight: '600', fontSize: '0.9rem', color: 'var(--text-secondary)' }}>
+            👤 {uiLang === 'hi' ? 'भूमिका (Role):' : 'Active Role:'}
+          </span>
+          <button
+            className="btn-secondary"
+            onClick={() => setUserRole('teacher')}
+            style={{
+              padding: '4px 12px',
+              fontSize: '0.85rem',
+              borderRadius: 'var(--radius-full)',
+              backgroundColor: userRole === 'teacher' ? 'var(--primary)' : 'var(--bg-tertiary)',
+              color: userRole === 'teacher' ? '#ffffff' : 'var(--text-secondary)',
+              borderColor: userRole === 'teacher' ? 'var(--primary)' : 'var(--border-color)',
+              fontWeight: '600',
+              cursor: 'pointer'
+            }}
+          >
+            👨‍🏫 {uiLang === 'hi' ? 'शिक्षक / लाइब्रेरियन' : 'Teacher / Librarian'}
+          </button>
+          <button
+            className="btn-secondary"
+            onClick={() => setUserRole('student')}
+            style={{
+              padding: '4px 12px',
+              fontSize: '0.85rem',
+              borderRadius: 'var(--radius-full)',
+              backgroundColor: userRole === 'student' ? 'var(--primary)' : 'var(--bg-tertiary)',
+              color: userRole === 'student' ? '#ffffff' : 'var(--text-secondary)',
+              borderColor: userRole === 'student' ? 'var(--primary)' : 'var(--border-color)',
+              fontWeight: '600',
+              cursor: 'pointer'
+            }}
+          >
+            👨‍🎓 {uiLang === 'hi' ? 'विद्यार्थी (Student)' : 'Student'}
+          </button>
+        </div>
+
+        {userRole === 'student' ? (
+          <div style={{ display: 'flex', alignItems: 'center', gap: '14px', flexWrap: 'wrap' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <span style={{ fontSize: '0.85rem', fontWeight: '600', color: 'var(--text-secondary)' }}>🎓 {uiLang === 'hi' ? 'कक्षा:' : 'Grade:'}</span>
+              <select
+                className="category-select"
+                value={userGrade}
+                onChange={(e) => setUserGrade(e.target.value)}
+                style={{ padding: '4px 10px', fontSize: '0.85rem', borderRadius: 'var(--radius-sm)' }}
+              >
+                <option value="All">{uiLang === 'hi' ? 'सभी कक्षाएं (All)' : 'All Grades'}</option>
+                {['Grade 1','Grade 2','Grade 3','Grade 4','Grade 5','Grade 6','Grade 7','Grade 8','Grade 9','Grade 10','Grade 11','Grade 12'].map(g => (
+                  <option key={g} value={g}>{g}</option>
+                ))}
+              </select>
+            </div>
+
+            <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <span style={{ fontSize: '0.85rem', fontWeight: '600', color: 'var(--text-secondary)' }}>👥 {uiLang === 'hi' ? 'समूह:' : 'Group:'}</span>
+              <select
+                className="category-select"
+                value={userGroup}
+                onChange={(e) => setUserGroup(e.target.value)}
+                style={{ padding: '4px 10px', fontSize: '0.85rem', borderRadius: 'var(--radius-sm)' }}
+              >
+                <option value="All">{uiLang === 'hi' ? 'सभी समूह (All)' : 'All Groups'}</option>
+                {['Science Club', 'Advanced Readers', 'Beginner Readers', 'Group A', 'Group B', 'Group C'].map(g => (
+                  <option key={g} value={g}>{g}</option>
+                ))}
+              </select>
+            </div>
+          </div>
+        ) : (
+          <span style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>
+            🔒 {uiLang === 'hi' ? 'शिक्षक मोड: अनुमतियां सेट करें और सभी संसाधनों तक पहुँचें' : 'Teacher Mode: Full library access & permission management controls'}
+          </span>
+        )}
+      </div>
 
       {/* Tab Selectors */}
       <div className="controls-row">
@@ -882,8 +1024,33 @@ function App() {
                         </span>
                       </div>
                       <p className="book-desc">{book.description}</p>
+
+                      {/* Story 10 Access Permission Badges */}
+                      <div style={{ marginTop: '6px', marginBottom: '8px', fontSize: '0.75rem' }}>
+                        {(() => {
+                          const grades = Array.isArray(book.allowedGrades) && book.allowedGrades.length > 0 ? book.allowedGrades : ['All'];
+                          const groups = Array.isArray(book.allowedGroups) && book.allowedGroups.length > 0 ? book.allowedGroups : ['All'];
+                          const isRestricted = !grades.includes('All') || !groups.includes('All');
+
+                          return (
+                            <span style={{
+                              display: 'inline-block',
+                              padding: '2px 8px',
+                              borderRadius: 'var(--radius-sm)',
+                              backgroundColor: isRestricted ? 'var(--warning-bg)' : 'var(--bg-tertiary)',
+                              color: isRestricted ? 'var(--warning)' : 'var(--text-muted)',
+                              border: `1px solid ${isRestricted ? 'var(--warning-border)' : 'var(--border-color)'}`,
+                              fontWeight: '500'
+                            }}>
+                              {isRestricted
+                                ? `🔒 ${grades.join(', ')} | ${groups.join(', ')}`
+                                : `🌐 ${uiLang === 'hi' ? 'सभी कक्षाएं और समूह' : 'All Grades & Groups'}`}
+                            </span>
+                          );
+                        })()}
+                      </div>
                       
-                      <div className="book-footer" style={{ gap: '8px' }}>
+                      <div className="book-footer" style={{ gap: '8px', flexWrap: 'wrap' }}>
                         <button className="btn-primary" onClick={() => handleOpenBook(book)}>
                           {t('readOffline')}
                         </button>
@@ -910,6 +1077,18 @@ function App() {
                               : !book.available
                               ? t('unavailableBtn')
                               : t('borrowBtn')}
+                          </button>
+                        )}
+
+                        {/* Story 10 Manage Permissions Button (Teachers/Librarians) */}
+                        {userRole === 'teacher' && (
+                          <button
+                            className="btn-secondary"
+                            onClick={() => setPermissionsBook(book)}
+                            title="Set access permissions for grade or group"
+                            style={{ padding: '6px 10px', fontSize: '0.8rem' }}
+                          >
+                            🔒 {uiLang === 'hi' ? 'अनुमतियां' : 'Permissions'}
                           </button>
                         )}
                       </div>
@@ -1035,6 +1214,48 @@ function App() {
                       <option value="English">English</option>
                       <option value="Hindi">Hindi (हिंदी)</option>
                       <option value="Bilingual">Bilingual</option>
+                    </select>
+                  </div>
+                  <div className="form-group">
+                    <label htmlFor="allowedGrades">Allowed Grade Access</label>
+                    <select
+                      id="allowedGrades"
+                      name="allowedGrades"
+                      value={newBook.allowedGrades || 'All'}
+                      onChange={handleInputChange}
+                      disabled={!isOnline}
+                    >
+                      <option value="All">All Grades (Public)</option>
+                      <option value="Grade 1">Grade 1</option>
+                      <option value="Grade 2">Grade 2</option>
+                      <option value="Grade 3">Grade 3</option>
+                      <option value="Grade 4">Grade 4</option>
+                      <option value="Grade 5">Grade 5</option>
+                      <option value="Grade 6">Grade 6</option>
+                      <option value="Grade 7">Grade 7</option>
+                      <option value="Grade 8">Grade 8</option>
+                      <option value="Grade 9">Grade 9</option>
+                      <option value="Grade 10">Grade 10</option>
+                      <option value="Grade 11">Grade 11</option>
+                      <option value="Grade 12">Grade 12</option>
+                    </select>
+                  </div>
+                  <div className="form-group">
+                    <label htmlFor="allowedGroups">Allowed Group Access</label>
+                    <select
+                      id="allowedGroups"
+                      name="allowedGroups"
+                      value={newBook.allowedGroups || 'All'}
+                      onChange={handleInputChange}
+                      disabled={!isOnline}
+                    >
+                      <option value="All">All Groups (Public)</option>
+                      <option value="Science Club">Science Club</option>
+                      <option value="Advanced Readers">Advanced Readers</option>
+                      <option value="Beginner Readers">Beginner Readers</option>
+                      <option value="Group A">Group A</option>
+                      <option value="Group B">Group B</option>
+                      <option value="Group C">Group C</option>
                     </select>
                   </div>
                   <div className="form-group full-width">
@@ -1202,6 +1423,20 @@ function App() {
             </div>
           </div>
         </div>
+      )}
+
+      {/* Story 10: Access Permissions Modal */}
+      {permissionsBook && (
+        <PermissionsModal
+          book={permissionsBook}
+          onClose={() => setPermissionsBook(null)}
+          onPermissionsSaved={(updatedBook) => {
+            setBooks(prev => prev.map(b => (b._id === updatedBook._id || b.id === updatedBook.id) ? updatedBook : b));
+            fetchBooks(true);
+          }}
+          isOnline={isOnline}
+          uiLang={uiLang}
+        />
       )}
 
       {/* App Footer */}
