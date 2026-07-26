@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reading Progress Update Mechanism | Rural School Digital Library</title>
+    <meta name="description" content="Real-time reading progress update mechanism with offline queuing and automatic cloud synchronization on reconnect.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700&family=Fira+Code:wght@500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="story2-styles.css">
+    <link rel="stylesheet" href="story3-styles.css">
+    <link rel="stylesheet" href="story4-styles.css">
+    <link rel="stylesheet" href="story5-styles.css">
+    <link rel="stylesheet" href="story6-styles.css">
+    <link rel="stylesheet" href="story7-styles.css">
+    <link rel="stylesheet" href="story8-styles.css">
+    <link rel="stylesheet" href="story9-styles.css">
+</head>
+<body>
+    <!-- Top Navigation Bar -->
+    <header class="top-nav">
+        <div class="nav-container">
+            <div class="brand-group">
+                <div class="brand-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                        <path d="M12 6v6"></path>
+                        <path d="M9 9h6"></path>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-title">ज्ञानगंगा Digital Lib</span>
+                    <span class="brand-subtitle">Rural School Resource Management System</span>
+                </div>
+            </div>
+
+            <!-- Module Navigation Tabs -->
+            <nav class="module-nav-tabs">
+                <a href="index.html" class="module-tab">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                    <span>Story 1: Edit & Delete</span>
+                </a>
+                <a href="story2.html" class="module-tab">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                    <span>Story 2: Organization</span>
+                </a>
+                <a href="story3.html" class="module-tab">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+                    <span>Story 3: Offline Reader</span>
+                </a>
+                <a href="story4.html" class="module-tab">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                    <span>Story 4: AI Feedback</span>
+                </a>
+                <a href="story5.html" class="module-tab">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                    <span>Story 5: Express API</span>
+                </a>
+                <a href="story6.html" class="module-tab">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><polyline points="10 12 13 15 18 10"></polyline></svg>
+                    <span>Story 6: Offline List</span>
+                </a>
+                <a href="story7.html" class="module-tab">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    <span>Story 7: Book Browsing</span>
+                </a>
+                <a href="story8.html" class="module-tab">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                    <span>Story 8: Data Model</span>
+                </a>
+                <a href="story9.html" class="module-tab active">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6"></path><path d="M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path></svg>
+                    <span>Story 9: Progress Sync</span>
+                </a>
+            </nav>
+
+            <div class="nav-actions">
+                <div class="status-indicator online" id="syncStatusBadge" title="Real-Time Cloud Sync Status">
+                    <span class="status-dot"></span>
+                    <span class="status-text" id="syncStatusText">Cloud Sync: Active</span>
+                </div>
+
+                <button class="theme-toggle-btn" id="themeToggle" title="Toggle Theme" aria-label="Toggle dark/light theme">
+                    <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                    <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+
+                <div class="user-profile">
+                    <div class="avatar">AS</div>
+                    <div class="user-info">
+                        <span class="user-name">Anita Sharma</span>
+                        <span class="user-role">Head Librarian / Teacher</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="main-layout">
+        <!-- Dashboard Header & Sync Controls -->
+        <section class="dashboard-header story9-header">
+            <div class="header-content">
+                <div class="title-area">
+                    <div class="badge story-badge story9-badge">Story 9: Progress Sync Mechanism</div>
+                    <h1>Real-Time Progress Update & Offline Sync</h1>
+                    <p class="subtitle">Detects reading activity on page turn, calculates reading percentage, auto-sends background API updates to MongoDB, and flushes offline updates automatically when internet is restored.</p>
+                </div>
+                <div class="action-area">
+                    <button class="btn btn-outline" id="toggleNetworkSimulatorBtn">
+                        <span>🌐 Network Mode: ONLINE</span>
+                    </button>
+                    <button class="btn btn-primary" id="flushQueueBtn">
+                        <span>⚡ Flush Offline Queue</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Stats Bar -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon icon-green">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                    </div>
+                    <div class="stat-data">
+                        <span class="stat-value" id="statSyncStatus">ONLINE</span>
+                        <span class="stat-label">Network Sync Mode</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon icon-amber">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6"></path><path d="M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path></svg>
+                    </div>
+                    <div class="stat-data">
+                        <span class="stat-value" id="statQueueCount">0 Pending</span>
+                        <span class="stat-label">Offline Queued Updates</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon icon-blue">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                    </div>
+                    <div class="stat-data">
+                        <span class="stat-value" id="statSyncCount">0</span>
+                        <span class="stat-label">Cloud Sync Transmissions</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon icon-purple">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                    </div>
+                    <div class="stat-data">
+                        <span class="stat-value" id="statReadingSpeed">Auto-Tracked</span>
+                        <span class="stat-label">Activity Detection</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Live Reading Simulator Canvas & Sync Transmission Inspector -->
+        <section class="nlp-workbench-grid" style="grid-template-columns: 1fr 440px;">
+            <!-- Left: Interactive Page Flip Reading Canvas -->
+            <div class="workbench-card">
+                <div class="panel-header">
+                    <h3>📖 Interactive Live Reading Page Turner</h3>
+                    <span class="panel-subtitle">Turn pages to trigger real-time progress update API calls</span>
+                </div>
+
+                <div class="book-selection-bar" style="margin-bottom: 12px;">
+                    <label for="trackBookSelect" style="font-size:0.82rem; font-weight:700; color:var(--text-muted);">Current Active Book:</label>
+                    <select id="trackBookSelect" style="margin-top: 4px;">
+                        <option value="book_001" data-title="Solar Water Purifier for Villages" data-total="5">Solar Water Purifier for Villages (5 pages)</option>
+                        <option value="book_002" data-title="Vedic Mathematics & Calculation Shortcuts" data-total="10">Vedic Mathematics Shortcuts (10 pages)</option>
+                        <option value="book_003" data-title="Panchatantra Animal Stories" data-total="12">Panchatantra Animal Stories (12 pages)</option>
+                    </select>
+                </div>
+
+                <!-- Page Reading Viewer Box -->
+                <div class="reading-canvas-box">
+                    <div class="canvas-header">
+                        <span id="canvasBookTitle">Solar Water Purifier for Villages</span>
+                        <span class="badge format-badge" id="canvasPageBadge">Page 1 of 5</span>
+                    </div>
+
+                    <div class="canvas-content" id="canvasTextContent">
+                        <p>Solar water distillation uses pure sunlight energy to evaporate clean water from dirty village pond water, leaving mud and bacteria behind...</p>
+                    </div>
+
+                    <!-- Dynamic Progress Bar -->
+                    <div class="progress-bar-wrap" style="height: 10px; margin-top: 16px;">
+                        <div class="progress-bar-fill" id="canvasProgressFill" style="width: 20%;"></div>
+                    </div>
+                </div>
+
+                <!-- Controls Bar -->
+                <div class="reader-control-buttons" style="display:flex; align-items:center; justify-content:space-between; margin-top: 16px;">
+                    <button class="btn btn-outline" id="btnPagePrev" disabled>
+                        <span>◄ Previous Page</span>
+                    </button>
+
+                    <div style="text-align:center;">
+                        <strong id="canvasPctText" style="font-size:1.1rem; color:var(--primary-600);">20% Complete</strong>
+                        <div style="font-size:0.75rem; color:var(--text-muted);" id="lastSyncTimeText">Last synced: Just now</div>
+                    </div>
+
+                    <button class="btn btn-primary" id="btnPageNext">
+                        <span>Next Page ►</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right: Real-time API Sync Payload Inspector -->
+            <div class="workbench-card response-inspector-card">
+                <div class="panel-header">
+                    <h3>⚡ Real-Time API Sync Payload</h3>
+                    <div class="http-badge" id="syncPayloadBadge">Auto-Synced (200 OK)</div>
+                </div>
+
+                <div class="response-body-wrap">
+                    <div class="json-code-box">
+                        <div class="code-header">
+                            <span>Background Progress Sync Payload (POST /api/v1/progress/update)</span>
+                            <button class="btn-text" id="copySyncJsonBtn">Copy JSON</button>
+                        </div>
+                        <pre class="json-code-viewer" id="syncJsonViewer"><code>// Real-time progress payload will appear here on page flip...</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Queued Offline Updates Audit Log -->
+        <section class="activity-log-section" style="margin-top: 24px;">
+            <div class="section-header">
+                <div class="section-title">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6"></path><path d="M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path></svg>
+                    <span>Queued Offline Progress Sync Queue</span>
+                </div>
+            </div>
+
+            <div class="books-table-container">
+                <table class="books-table">
+                    <thead>
+                        <tr>
+                            <th>Book Title</th>
+                            <th>Student ID</th>
+                            <th>Page Position</th>
+                            <th>Calculated %</th>
+                            <th>Sync Status</th>
+                            <th>Timestamp</th>
+                            <th class="text-right">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="syncQueueTableBody">
+                        <!-- Dynamic queue rows -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- TOAST NOTIFICATION CONTAINER -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- JavaScript Service & App Scripts -->
+    <script src="story8-api.js"></script>
+    <script src="story9-sync-engine.js"></script>
+    <script src="story9-app.js"></script>
+</body>
+</html>
