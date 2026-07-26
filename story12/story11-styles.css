@@ -1,0 +1,50 @@
+/* ==========================================================================
+   STORY 11: ENHANCED NLP EXPLANATION API & CACHING STYLES
+   ========================================================================== */
+
+.story11-badge {
+    background-color: #f0fdf4;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+}
+
+.cache-hit-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px;
+    background-color: #ecfdf5;
+    color: #047857;
+    border: 1px solid #a7f3d0;
+    border-radius: var(--radius-full);
+    font-size: 0.8rem;
+    font-weight: 800;
+}
+
+.cache-miss-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px;
+    background-color: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+    border-radius: var(--radius-full);
+    font-size: 0.8rem;
+    font-weight: 800;
+}
+
+.rate-limit-bar {
+    width: 100%;
+    height: 8px;
+    background-color: var(--bg-surface-hover);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-top: 6px;
+}
+
+.rate-limit-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #10b981, #f59e0b);
+    transition: width 0.3s ease;
+}
