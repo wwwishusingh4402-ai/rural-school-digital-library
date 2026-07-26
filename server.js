@@ -1,6 +1,6 @@
 /**
  * RURAL SCHOOL DIGITAL LIBRARY - BACKEND API SERVER
- * Express.js Backend with Hugging Face Transformers & Mongoose Student Progress Data Model
+ * Express.js Backend with Hugging Face Transformers & Mongoose Student Progress Data Model Integration
  */
 
 const express = require('express');
@@ -57,7 +57,8 @@ app.get('/api/v1/health', (req, res) => {
         status: 'ONLINE',
         modules: [
             'Story 5 - NLP Explanation API Endpoint',
-            'Story 8 - Student Reading Progress Mongoose Data Model'
+            'Story 8 - Student Reading Progress Mongoose Data Model',
+            'Story 10 - Reading Progress Data Model Integration & Analytics'
         ],
         huggingFaceModel: 'google/flan-t5-base',
         mongooseConnected: isMongoConnected,
@@ -173,12 +174,11 @@ function generateHuggingFaceNlpExplanation(text, language, gradeLevel, context) 
 }
 
 // ==========================================================================
-// STORY 8: STUDENT READING PROGRESS MONGOOSE API ENDPOINTS
+// STORY 8 & 10: MONGOOSE STUDENT READING PROGRESS INTEGRATION ENDPOINTS
 // ==========================================================================
 
 /**
  * POST /api/v1/progress/update
- * Body: { studentId, studentName, bookId, bookTitle, currentPage, totalPages, newBookmarkNote }
  */
 app.post('/api/v1/progress/update', async (req, res) => {
     try {
@@ -208,7 +208,6 @@ app.post('/api/v1/progress/update', async (req, res) => {
         let progressRecord;
 
         if (isMongoConnected) {
-            // Mongoose Database Query
             progressRecord = await StudentProgress.findOne({ studentId, bookId });
 
             if (!progressRecord) {
@@ -239,7 +238,6 @@ app.post('/api/v1/progress/update', async (req, res) => {
             progressRecord.readingHistory.push({ pageReached: calcPage, sessionDurationMinutes: 10 });
             await progressRecord.save();
         } else {
-            // In-Memory Fallback Engine
             let idx = inMemoryProgressStore.findIndex(p => p.studentId === studentId && p.bookId === bookId);
             if (idx === -1) {
                 progressRecord = {
@@ -290,6 +288,139 @@ app.post('/api/v1/progress/update', async (req, res) => {
 });
 
 /**
+ * STORY 10: POST /api/v1/progress/sync-full
+ * Full Mongoose Data Model Sync Endpoint
+ */
+app.post('/api/v1/progress/sync-full', async (req, res) => {
+    const startTime = Date.now();
+    try {
+        const { studentId, studentName, bookId, bookTitle, currentPage, totalPages, bookmarks = [], readingHistory = [] } = req.body;
+
+        if (!studentId || !bookId || !bookTitle) {
+            return res.status(400).json({
+                success: false,
+                error: 'VALIDATION_ERROR',
+                message: 'Fields "studentId", "bookId", and "bookTitle" are required for full Mongoose sync.'
+            });
+        }
+
+        const calcPage = Math.max(1, parseInt(currentPage || 1, 10));
+        const calcTotal = Math.max(1, parseInt(totalPages || 10, 10));
+        const percentage = Math.min(100, Math.round((calcPage / calcTotal) * 100));
+
+        let doc;
+        if (isMongoConnected) {
+            doc = await StudentProgress.findOneAndUpdate(
+                { studentId, bookId },
+                {
+                    $set: {
+                        studentName: studentName || 'Student',
+                        bookTitle,
+                        currentPage: calcPage,
+                        totalPages: calcTotal,
+                        readingPercentage: percentage,
+                        completed: percentage >= 100,
+                        lastActivityTimestamp: new Date()
+                    },
+                    $addToSet: {
+                        bookmarks: { $each: bookmarks },
+                        readingHistory: { $each: readingHistory }
+                    }
+                },
+                { new: true, upsert: true, runValidators: true }
+            ).lean();
+        } else {
+            let idx = inMemoryProgressStore.findIndex(p => p.studentId === studentId && p.bookId === bookId);
+            doc = {
+                studentId,
+                studentName: studentName || 'Student',
+                bookId,
+                bookTitle,
+                currentPage: calcPage,
+                totalPages: calcTotal,
+                readingPercentage: percentage,
+                completed: percentage >= 100,
+                bookmarks,
+                readingHistory,
+                lastActivityTimestamp: new Date()
+            };
+            if (idx === -1) inMemoryProgressStore.push(doc);
+            else inMemoryProgressStore[idx] = doc;
+        }
+
+        const queryLatencyMs = Date.now() - startTime;
+
+        return res.status(200).json({
+            success: true,
+            message: 'Mongoose StudentProgress Data Model synced cleanly.',
+            queryLatencyMs,
+            storageEngine: isMongoConnected ? 'MongoDB (Mongoose)' : 'In-Memory Fallback',
+            progress: doc
+        });
+
+    } catch (err) {
+        return res.status(500).json({ success: false, error: err.message });
+    }
+});
+
+/**
+ * STORY 10: GET /api/v1/progress/analytics
+ * Aggregated Class & School Reading Analytics Endpoint
+ */
+app.get('/api/v1/progress/analytics', async (req, res) => {
+    try {
+        let allRecords;
+        if (isMongoConnected) {
+            allRecords = await StudentProgress.find().lean();
+        } else {
+            allRecords = inMemoryProgressStore;
+        }
+
+        const totalTrackedStudents = new Set(allRecords.map(r => r.studentId)).size;
+        const totalSessions = allRecords.length;
+        const completedBooks = allRecords.filter(r => r.completed || r.readingPercentage >= 100).length;
+        const totalPagesRead = allRecords.reduce((acc, r) => acc + (r.currentPage || 0), 0);
+        const avgPercentage = totalSessions > 0 ? Math.round(allRecords.reduce((acc, r) => acc + (r.readingPercentage || 0), 0) / totalSessions) : 0;
+
+        return res.json({
+            success: true,
+            analytics: {
+                totalTrackedStudents,
+                totalSessions,
+                completedBooks,
+                totalPagesRead,
+                avgPercentage,
+                storageEngine: isMongoConnected ? 'MongoDB (Mongoose)' : 'In-Memory Fallback'
+            }
+        });
+    } catch (err) {
+        return res.status(500).json({ success: false, error: err.message });
+    }
+});
+
+/**
+ * STORY 10: DELETE /api/v1/progress/reset/:studentId/:bookId
+ */
+app.delete('/api/v1/progress/reset/:studentId/:bookId', async (req, res) => {
+    try {
+        const { studentId, bookId } = req.params;
+
+        if (isMongoConnected) {
+            await StudentProgress.deleteOne({ studentId, bookId });
+        } else {
+            inMemoryProgressStore = inMemoryProgressStore.filter(p => !(p.studentId === studentId && p.bookId === bookId));
+        }
+
+        return res.json({
+            success: true,
+            message: `Reading progress reset successfully for student ${studentId} on book ${bookId}.`
+        });
+    } catch (err) {
+        return res.status(500).json({ success: false, error: err.message });
+    }
+});
+
+/**
  * GET /api/v1/progress/:studentId/:bookId
  */
 app.get('/api/v1/progress/:studentId/:bookId', async (req, res) => {
@@ -298,7 +429,7 @@ app.get('/api/v1/progress/:studentId/:bookId', async (req, res) => {
 
         let record;
         if (isMongoConnected) {
-            record = await StudentProgress.findOne({ studentId, bookId });
+            record = await StudentProgress.findOne({ studentId, bookId }).lean();
         } else {
             record = inMemoryProgressStore.find(p => p.studentId === studentId && p.bookId === bookId);
         }
@@ -320,38 +451,13 @@ app.get('/api/v1/progress/:studentId/:bookId', async (req, res) => {
 });
 
 /**
- * GET /api/v1/progress/student/:studentId
- */
-app.get('/api/v1/progress/student/:studentId', async (req, res) => {
-    try {
-        const { studentId } = req.params;
-        let records;
-
-        if (isMongoConnected) {
-            records = await StudentProgress.find({ studentId }).sort({ lastActivityTimestamp: -1 });
-        } else {
-            records = inMemoryProgressStore.filter(p => p.studentId === studentId);
-        }
-
-        return res.json({
-            success: true,
-            studentId,
-            count: records.length,
-            records
-        });
-    } catch (error) {
-        return res.status(500).json({ success: false, error: error.message });
-    }
-});
-
-/**
  * GET /api/v1/progress/all
  */
 app.get('/api/v1/progress/all', async (req, res) => {
     try {
         let records;
         if (isMongoConnected) {
-            records = await StudentProgress.find().sort({ lastActivityTimestamp: -1 }).limit(50);
+            records = await StudentProgress.find().sort({ lastActivityTimestamp: -1 }).limit(50).lean();
         } else {
             records = inMemoryProgressStore;
         }
@@ -386,6 +492,7 @@ app.listen(PORT, () => {
     console.log(`   - GET  http://localhost:${PORT}/api/v1/health`);
     console.log(`   - POST http://localhost:${PORT}/api/v1/nlp/explain`);
     console.log(`   - POST http://localhost:${PORT}/api/v1/progress/update`);
-    console.log(`   - GET  http://localhost:${PORT}/api/v1/progress/all`);
+    console.log(`   - POST http://localhost:${PORT}/api/v1/progress/sync-full`);
+    console.log(`   - GET  http://localhost:${PORT}/api/v1/progress/analytics`);
     console.log(`=======================================================`);
 });

@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explanation Display & Feedback | Rural School Digital Library</title>
+    <meta name="description" content="AI concept explanation generator with student helpfulness ratings, star reviews, feedback comments, and database analytics for rural schools.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="story2-styles.css">
+    <link rel="stylesheet" href="story3-styles.css">
+    <link rel="stylesheet" href="story4-styles.css">
+</head>
+<body>
+    <!-- Top Navigation Bar -->
+    <header class="top-nav">
+        <div class="nav-container">
+            <div class="brand-group">
+                <div class="brand-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                        <path d="M12 6v6"></path>
+                        <path d="M9 9h6"></path>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-title">ज्ञानगंगा Digital Lib</span>
+                    <span class="brand-subtitle">Rural School Resource Management System</span>
+                </div>
+            </div>
+
+            <!-- Module Navigation Tabs -->
+            <nav class="module-nav-tabs">
+                <a href="index.html" class="module-tab">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                    <span>Story 1: Edit & Delete Catalog</span>
+                </a>
+                <a href="story2.html" class="module-tab">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                    <span>Story 2: Book Organization</span>
+                </a>
+                <a href="story3.html" class="module-tab">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 1 3-3h7z"></path></svg>
+                    <span>Story 3: Offline Reading Mode</span>
+                </a>
+                <a href="story4.html" class="module-tab active">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                    <span>Story 4: AI Help & Feedback</span>
+                </a>
+                <a href="story5.html" class="module-tab">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                    <span>Story 5: Express NLP API</span>
+                </a>
+                <a href="story6.html" class="module-tab">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><polyline points="10 12 13 15 18 10"></polyline></svg>
+                    <span>Story 6: Offline Book List</span>
+                </a>
+                <a href="story7.html" class="module-tab">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    <span>Story 7: Book Browsing</span>
+                </a>
+                <a href="story8.html" class="module-tab">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                    <span>Story 8: Data Model</span>
+                </a>
+                <a href="story9.html" class="module-tab">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6"></path><path d="M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path></svg>
+                    <span>Story 9: Progress Sync</span>
+                </a>
+                <a href="story10.html" class="module-tab">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                    <span>Story 10: Data Integration</span>
+                </a>
+            </nav>
+
+            <div class="nav-actions">
+                <div class="status-indicator online" title="AI Feedback Database: Connected">
+                    <span class="status-dot"></span>
+                    <span class="status-text">AI API: Online</span>
+                </div>
+
+                <button class="theme-toggle-btn" id="themeToggle" title="Toggle Theme" aria-label="Toggle dark/light theme">
+                    <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                    <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+
+                <div class="user-profile">
+                    <div class="avatar">AS</div>
+                    <div class="user-info">
+                        <span class="user-name">Anita Sharma</span>
+                        <span class="user-role">Head Librarian / Teacher</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="main-layout">
+        <!-- Dashboard Header & Feedback Metrics -->
+        <section class="dashboard-header story4-header">
+            <div class="header-content">
+                <div class="title-area">
+                    <div class="badge story-badge story4-badge">Story 4: Explanation Display & Feedback</div>
+                    <h1>AI Explanation & Student Feedback System</h1>
+                    <p class="subtitle">Provide instant, simplified AI concept explanations for rural students, collect helpfulness ratings and feedback, and store analytics for continuous improvement.</p>
+                </div>
+            </div>
+
+            <!-- Stats Bar -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon icon-purple">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                    </div>
+                    <div class="stat-data">
+                        <span class="stat-value" id="statRequests">128</span>
+                        <span class="stat-label">Explanations Generated</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon icon-green">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path></svg>
+                    </div>
+                    <div class="stat-data">
+                        <span class="stat-value" id="statHelpfulPercent">96%</span>
+                        <span class="stat-label">Rated Helpful</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon icon-amber">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                    </div>
+                    <div class="stat-data">
+                        <span class="stat-value" id="statAvgStars">4.8</span>
+                        <span class="stat-label">Average Star Review</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon icon-blue">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                    </div>
+                    <div class="stat-data">
+                        <span class="stat-value" id="statTotalFeedback">3</span>
+                        <span class="stat-label">Stored Feedback Entries</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI Explanation Request Sandbox & Display Layout -->
+        <section class="explanation-grid-layout">
+            <!-- Left Panel: Prompt Input Form -->
+            <div class="prompt-card">
+                <div class="panel-header">
+                    <h3>🤖 Ask AI for Concept Explanation</h3>
+                    <span class="panel-subtitle">Tailored for rural school grade levels</span>
+                </div>
+
+                <form id="aiPromptForm" class="prompt-form">
+                    <div class="form-group">
+                        <label for="promptInput">Student Question / Topic <span class="required">*</span></label>
+                        <textarea id="promptInput" rows="3" required placeholder="e.g. Why does solar water purification work in rural villages? Or enter any math/science concept..."></textarea>
+                    </div>
+
+                    <div class="sample-chips-label">Quick Sample Topics:</div>
+                    <div class="sample-prompt-chips">
+                        <button type="button" class="prompt-chip" onclick="fillSamplePrompt('Why does solar water purification work in rural villages?')">☀️ Solar Water Purifier</button>
+                        <button type="button" class="prompt-chip" onclick="fillSamplePrompt('What is Vedic Multiplication method for 2-digit numbers?')">📐 Vedic Math Shortcut</button>
+                        <button type="button" class="prompt-chip" onclick="fillSamplePrompt('Explain the moral lesson of Panchatantra Monkey and Crocodile story')">🐒 Panchatantra Moral</button>
+                        <button type="button" class="prompt-chip" onclick="fillSamplePrompt('Explain plant photosynthesis in simple steps for primary school')">🌱 Photosynthesis</button>
+                    </div>
+
+                    <div class="form-row" style="margin-top: 14px;">
+                        <div class="form-group">
+                            <label for="promptGrade">Target Grade Level</label>
+                            <select id="promptGrade">
+                                <option value="Primary (Class 1-5)">Primary (Class 1-5)</option>
+                                <option value="Middle (Class 6-8)">Middle (Class 6-8)</option>
+                                <option value="Secondary (Class 9-10)">Secondary (Class 9-10)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="promptLang">Explanation Language</label>
+                            <select id="promptLang">
+                                <option value="Bilingual">Bilingual (Hindi/Eng)</option>
+                                <option value="Hindi">Hindi (हिंदी)</option>
+                                <option value="English">English</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" id="generateAiBtn" style="width: 100%; margin-top: 16px;">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                        <span>✨ Generate AI Explanation</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Right Panel: Explanation Display Card & Feedback Form -->
+            <div class="explanation-display-card" id="explanationDisplayCard">
+                <!-- Initial State before generation -->
+                <div class="display-placeholder" id="displayPlaceholder">
+                    <div class="placeholder-icon">💡</div>
+                    <h3>AI Explanation Display</h3>
+                    <p>Enter a question on the left or select a sample topic to generate a simplified concept breakdown and submit feedback.</p>
+                </div>
+
+                <!-- Active Explanation Content -->
+                <div class="explanation-content-wrap" id="explanationContentWrap" style="display: none;">
+                    <div class="exp-header">
+                        <div class="exp-badge" id="expBadge">MIDDLE (CLASS 6-8)</div>
+                        <h2 class="exp-title" id="expTitle">Solar Water Purification</h2>
+                        <span class="exp-meta" id="expMeta">Generated for Rahul Kumar • Bilingual</span>
+                    </div>
+
+                    <div class="exp-body" id="expBody">
+                        <!-- Rendered Markdown Explanation -->
+                    </div>
+
+                    <div class="takeaways-box" id="takeawaysBox">
+                        <h4>📌 Key Student Takeaways</h4>
+                        <ul id="takeawaysList"></ul>
+                    </div>
+
+                    <div class="rural-context-box" id="ruralContextBox">
+                        <span>🌱 <strong>Rural Learning Context:</strong></span>
+                        <p id="ruralContextText"></p>
+                    </div>
+
+                    <!-- STORY 4 CORE FEATURE: RATING & FEEDBACK SUBMISSION -->
+                    <div class="feedback-form-section">
+                        <div class="feedback-header">
+                            <h4>Was this AI explanation helpful?</h4>
+                            <span class="feedback-subtitle">Your rating helps improve AI answers for village schools</span>
+                        </div>
+
+                        <div class="sentiment-actions">
+                            <button type="button" class="btn sentiment-btn btn-helpful" id="btnHelpful">
+                                <span>👍 Helpful</span>
+                            </button>
+                            <button type="button" class="btn sentiment-btn btn-not-helpful" id="btnNotHelpful">
+                                <span>👎 Not Helpful</span>
+                            </button>
+                        </div>
+
+                        <div class="star-rating-wrap">
+                            <label>Rate Clarity (1 to 5 Stars):</label>
+                            <div class="star-rating-picker" id="starPicker">
+                                <span class="star-icon active" data-star="1">★</span>
+                                <span class="star-icon active" data-star="2">★</span>
+                                <span class="star-icon active" data-star="3">★</span>
+                                <span class="star-icon active" data-star="4">★</span>
+                                <span class="star-icon active" data-star="5">★</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group" style="margin-top: 12px;">
+                            <label for="feedbackComments">Optional Student Feedback / Suggestions</label>
+                            <textarea id="feedbackComments" rows="2" placeholder="e.g. Easy to understand! Please add more diagram steps..."></textarea>
+                        </div>
+
+                        <div class="form-row" style="margin-top: 12px;">
+                            <div class="form-group">
+                                <label for="studentNameInput">Student / Teacher Name</label>
+                                <input type="text" id="studentNameInput" placeholder="e.g. Sunita Devi (Grade 7)">
+                            </div>
+                            <div style="display:flex; align-items:flex-end;">
+                                <button type="button" class="btn btn-primary" id="submitFeedbackBtn" style="width:100%;">
+                                    <span>Submit Feedback</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stored Student Feedback History Table & Database Audit Log -->
+        <section class="activity-log-section" style="margin-top: 28px;">
+            <div class="section-header">
+                <div class="section-title">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                    <span>Stored Student Feedback & Help History Database</span>
+                </div>
+            </div>
+
+            <div class="books-table-container">
+                <table class="books-table">
+                    <thead>
+                        <tr>
+                            <th>Student / Learner</th>
+                            <th>Question Prompt</th>
+                            <th>Helpfulness Rating</th>
+                            <th>Star Review</th>
+                            <th>Feedback Comment</th>
+                            <th>Date & Time</th>
+                            <th class="text-right">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="feedbackTableBody">
+                        <!-- Dynamic feedback entries inserted here -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- TOAST NOTIFICATION CONTAINER -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- JavaScript Service & App Scripts -->
+    <script src="story4-api.js"></script>
+    <script src="story4-app.js"></script>
+</body>
+</html>
