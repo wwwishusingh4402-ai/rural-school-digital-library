@@ -1,0 +1,61 @@
+/* ==========================================================================
+   STORY 6: OFFLINE BOOK LIST DISPLAY STYLES
+   ========================================================================== */
+
+.story6-badge {
+    background-color: var(--accent-teal-light);
+    color: var(--accent-teal);
+    border: 1px solid var(--accent-teal);
+}
+
+/* Offline Storage Gauge Bar */
+.storage-gauge-card {
+    background-color: var(--bg-surface-hover);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 16px 20px;
+    margin-bottom: 8px;
+}
+
+.storage-gauge-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+}
+
+.storage-gauge-header strong {
+    color: var(--primary-600);
+}
+
+.storage-progress {
+    height: 10px;
+}
+
+/* Offline Availability Badges */
+.offline-ready-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    background-color: var(--accent-teal-light);
+    color: var(--accent-teal);
+    border: 1px solid var(--accent-teal);
+    border-radius: var(--radius-full);
+    font-size: 0.78rem;
+    font-weight: 800;
+}
+
+.file-size-chip {
+    display: inline-block;
+    padding: 2px 8px;
+    background-color: var(--bg-surface-hover);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    font-family: monospace;
+}
