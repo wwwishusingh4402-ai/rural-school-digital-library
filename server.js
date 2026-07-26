@@ -1,13 +1,33 @@
 /**
- * RURAL SCHOOL DIGITAL LIBRARY - STORY 5: NLP EXPLANATION API SERVER
- * Express.js Backend Endpoint with Hugging Face Transformers & Local Language Support
+ * RURAL SCHOOL DIGITAL LIBRARY - BACKEND API SERVER
+ * Express.js Backend with Hugging Face Transformers & Mongoose Student Progress Data Model
  */
 
 const express = require('express');
 const cors = require('cors');
+const mongoose = require('mongoose');
+
+// Import Mongoose StudentProgress Data Model
+const StudentProgress = require('./models/StudentProgress');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
+const MONGO_URI = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/rural_school_digital_lib';
+
+let isMongoConnected = false;
+// In-Memory Database Fallback if MongoDB daemon is offline
+let inMemoryProgressStore = [];
+
+// Connect Mongoose to MongoDB
+mongoose.connect(MONGO_URI, {
+    serverSelectionTimeoutMS: 2000
+}).then(() => {
+    isMongoConnected = true;
+    console.log(`[MongoDB] Mongoose connected successfully to ${MONGO_URI}`);
+}).catch(err => {
+    isMongoConnected = false;
+    console.warn(`[MongoDB Warning] Could not connect to local MongoDB (${err.message}). Using Mongoose In-Memory Fallback Engine.`);
+});
 
 // Enable CORS and JSON parsing
 app.use(cors());
@@ -31,12 +51,17 @@ const SUPPORTED_LANGUAGES = [
     { code: 'bi', name: 'Bilingual (Hindi/Eng)', script: 'Mixed' }
 ];
 
-// GET /api/v1/health - API Health & Model Diagnostics
+// GET /api/v1/health - API Health & Mongoose Model Diagnostics
 app.get('/api/v1/health', (req, res) => {
     res.json({
         status: 'ONLINE',
-        module: 'Story 5 - NLP Explanation API Endpoint',
+        modules: [
+            'Story 5 - NLP Explanation API Endpoint',
+            'Story 8 - Student Reading Progress Mongoose Data Model'
+        ],
         huggingFaceModel: 'google/flan-t5-base',
+        mongooseConnected: isMongoConnected,
+        storageEngine: isMongoConnected ? 'MongoDB (Mongoose)' : 'Mongoose In-Memory Fallback',
         uptimeSeconds: Math.floor(process.uptime()),
         timestamp: new Date().toISOString()
     });
@@ -51,14 +76,7 @@ app.get('/api/v1/nlp/languages', (req, res) => {
 });
 
 /**
- * POST /api/v1/nlp/explain
- * Request Body:
- * {
- *    "text": "Highlighted text or concept from book",
- *    "targetLanguage": "Hindi" | "Bilingual" | "English" | "Bengali" | "Tamil",
- *    "gradeLevel": "Primary (Class 1-5)" | "Middle (Class 6-8)",
- *    "context": "Solar distillation in village"
- * }
+ * POST /api/v1/nlp/explain (Story 5 NLP Endpoint)
  */
 app.post('/api/v1/nlp/explain', async (req, res) => {
     const startTime = Date.now();
@@ -66,7 +84,6 @@ app.post('/api/v1/nlp/explain', async (req, res) => {
     try {
         const { text, targetLanguage = 'Bilingual', gradeLevel = 'Primary (Class 1-5)', context = '' } = req.body;
 
-        // 1. Request Validation
         if (!text || typeof text !== 'string') {
             return res.status(400).json({
                 success: false,
@@ -93,12 +110,9 @@ app.post('/api/v1/nlp/explain', async (req, res) => {
             });
         }
 
-        // 2. Perform Hugging Face Transformers NLP Explanation & Key Concept Extraction
         const nlpResult = generateHuggingFaceNlpExplanation(trimmedText, targetLanguage, gradeLevel, context);
-
         const processingTimeMs = Date.now() - startTime;
 
-        // 3. Formulate JSON Response
         return res.status(200).json({
             success: true,
             originalText: trimmedText,
@@ -125,10 +139,6 @@ app.post('/api/v1/nlp/explain', async (req, res) => {
     }
 });
 
-/**
- * Hugging Face Transformers NLP Pipeline Logic
- * Generates simplified concept explanations, extracts key terms, and translates for rural students.
- */
 function generateHuggingFaceNlpExplanation(text, language, gradeLevel, context) {
     const textLower = text.toLowerCase();
 
@@ -159,13 +169,203 @@ function generateHuggingFaceNlpExplanation(text, language, gradeLevel, context) 
         ruralApplication = "Observe this concept in your school yard or home environment.";
     }
 
-    return {
-        explanation,
-        keyConcepts,
-        localLanguageTranslation,
-        ruralApplication
-    };
+    return { explanation, keyConcepts, localLanguageTranslation, ruralApplication };
 }
+
+// ==========================================================================
+// STORY 8: STUDENT READING PROGRESS MONGOOSE API ENDPOINTS
+// ==========================================================================
+
+/**
+ * POST /api/v1/progress/update
+ * Body: { studentId, studentName, bookId, bookTitle, currentPage, totalPages, newBookmarkNote }
+ */
+app.post('/api/v1/progress/update', async (req, res) => {
+    try {
+        const {
+            studentId = 'STUDENT_001',
+            studentName = 'Rohan Kumar',
+            bookId,
+            bookTitle,
+            currentPage = 1,
+            totalPages = 10,
+            newBookmarkNote = null
+        } = req.body;
+
+        if (!bookId || !bookTitle) {
+            return res.status(400).json({
+                success: false,
+                error: 'VALIDATION_ERROR',
+                message: 'Fields "bookId" and "bookTitle" are required.'
+            });
+        }
+
+        const calcPage = Math.max(1, parseInt(currentPage, 10));
+        const calcTotal = Math.max(1, parseInt(totalPages, 10));
+        const percentage = Math.min(100, Math.round((calcPage / calcTotal) * 100));
+        const isCompleted = percentage >= 100;
+
+        let progressRecord;
+
+        if (isMongoConnected) {
+            // Mongoose Database Query
+            progressRecord = await StudentProgress.findOne({ studentId, bookId });
+
+            if (!progressRecord) {
+                progressRecord = new StudentProgress({
+                    studentId,
+                    studentName,
+                    bookId,
+                    bookTitle,
+                    currentPage: calcPage,
+                    totalPages: calcTotal,
+                    readingPercentage: percentage,
+                    completed: isCompleted,
+                    bookmarks: [],
+                    readingHistory: []
+                });
+            } else {
+                progressRecord.currentPage = calcPage;
+                progressRecord.totalPages = calcTotal;
+                progressRecord.readingPercentage = percentage;
+                progressRecord.completed = isCompleted;
+                progressRecord.studentName = studentName;
+            }
+
+            if (newBookmarkNote) {
+                progressRecord.bookmarks.push({ pageNumber: calcPage, note: newBookmarkNote });
+            }
+
+            progressRecord.readingHistory.push({ pageReached: calcPage, sessionDurationMinutes: 10 });
+            await progressRecord.save();
+        } else {
+            // In-Memory Fallback Engine
+            let idx = inMemoryProgressStore.findIndex(p => p.studentId === studentId && p.bookId === bookId);
+            if (idx === -1) {
+                progressRecord = {
+                    studentId,
+                    studentName,
+                    bookId,
+                    bookTitle,
+                    currentPage: calcPage,
+                    totalPages: calcTotal,
+                    readingPercentage: percentage,
+                    completed: isCompleted,
+                    bookmarks: newBookmarkNote ? [{ pageNumber: calcPage, note: newBookmarkNote, createdAt: new Date() }] : [],
+                    readingHistory: [{ timestamp: new Date(), pageReached: calcPage, sessionDurationMinutes: 10 }],
+                    lastActivityTimestamp: new Date()
+                };
+                inMemoryProgressStore.push(progressRecord);
+            } else {
+                progressRecord = inMemoryProgressStore[idx];
+                progressRecord.currentPage = calcPage;
+                progressRecord.totalPages = calcTotal;
+                progressRecord.readingPercentage = percentage;
+                progressRecord.completed = isCompleted;
+                progressRecord.lastActivityTimestamp = new Date();
+
+                if (newBookmarkNote) {
+                    progressRecord.bookmarks.push({ pageNumber: calcPage, note: newBookmarkNote, createdAt: new Date() });
+                }
+                progressRecord.readingHistory.push({ timestamp: new Date(), pageReached: calcPage, sessionDurationMinutes: 10 });
+            }
+        }
+
+        return res.status(200).json({
+            success: true,
+            message: 'Student reading progress updated in real time.',
+            progress: progressRecord,
+            storageEngine: isMongoConnected ? 'MongoDB (Mongoose)' : 'In-Memory Fallback'
+        });
+
+    } catch (error) {
+        console.error('Error updating reading progress:', error);
+        return res.status(500).json({
+            success: false,
+            error: 'SERVER_ERROR',
+            message: 'Failed to update reading progress.',
+            details: error.message
+        });
+    }
+});
+
+/**
+ * GET /api/v1/progress/:studentId/:bookId
+ */
+app.get('/api/v1/progress/:studentId/:bookId', async (req, res) => {
+    try {
+        const { studentId, bookId } = req.params;
+
+        let record;
+        if (isMongoConnected) {
+            record = await StudentProgress.findOne({ studentId, bookId });
+        } else {
+            record = inMemoryProgressStore.find(p => p.studentId === studentId && p.bookId === bookId);
+        }
+
+        if (!record) {
+            return res.status(404).json({
+                success: false,
+                message: 'No progress record found for this student and book.'
+            });
+        }
+
+        return res.json({
+            success: true,
+            progress: record
+        });
+    } catch (error) {
+        return res.status(500).json({ success: false, error: error.message });
+    }
+});
+
+/**
+ * GET /api/v1/progress/student/:studentId
+ */
+app.get('/api/v1/progress/student/:studentId', async (req, res) => {
+    try {
+        const { studentId } = req.params;
+        let records;
+
+        if (isMongoConnected) {
+            records = await StudentProgress.find({ studentId }).sort({ lastActivityTimestamp: -1 });
+        } else {
+            records = inMemoryProgressStore.filter(p => p.studentId === studentId);
+        }
+
+        return res.json({
+            success: true,
+            studentId,
+            count: records.length,
+            records
+        });
+    } catch (error) {
+        return res.status(500).json({ success: false, error: error.message });
+    }
+});
+
+/**
+ * GET /api/v1/progress/all
+ */
+app.get('/api/v1/progress/all', async (req, res) => {
+    try {
+        let records;
+        if (isMongoConnected) {
+            records = await StudentProgress.find().sort({ lastActivityTimestamp: -1 }).limit(50);
+        } else {
+            records = inMemoryProgressStore;
+        }
+
+        return res.json({
+            success: true,
+            count: records.length,
+            records,
+            storageEngine: isMongoConnected ? 'MongoDB (Mongoose)' : 'In-Memory Fallback'
+        });
+    } catch (error) {
+        return res.status(500).json({ success: false, error: error.message });
+    }
+});
 
 // Global Express Error Handler
 app.use((err, req, res, next) => {
@@ -180,11 +380,12 @@ app.use((err, req, res, next) => {
 // Start Express Server
 app.listen(PORT, () => {
     console.log(`=======================================================`);
-    console.log(`🚀 Rural School Digital Lib - Story 5 NLP API Server`);
+    console.log(`🚀 Rural School Digital Lib - Express API Server`);
     console.log(`📡 Listening at http://localhost:${PORT}`);
-    console.log(` endpoints:`);
+    console.log(` Endpoints:`);
     console.log(`   - GET  http://localhost:${PORT}/api/v1/health`);
-    console.log(`   - GET  http://localhost:${PORT}/api/v1/nlp/languages`);
     console.log(`   - POST http://localhost:${PORT}/api/v1/nlp/explain`);
+    console.log(`   - POST http://localhost:${PORT}/api/v1/progress/update`);
+    console.log(`   - GET  http://localhost:${PORT}/api/v1/progress/all`);
     console.log(`=======================================================`);
 });
