@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book List Browsing Screen | Rural School Digital Library</title>
+    <meta name="description" content="Browse, search, filter, and paginate digital books with local language support and low-bandwidth optimization.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="story2-styles.css">
+    <link rel="stylesheet" href="story3-styles.css">
+    <link rel="stylesheet" href="story4-styles.css">
+    <link rel="stylesheet" href="story5-styles.css">
+    <link rel="stylesheet" href="story6-styles.css">
+    <link rel="stylesheet" href="story7-styles.css">
+</head>
+<body>
+    <!-- Top Navigation Bar -->
+    <header class="top-nav">
+        <div class="nav-container">
+            <div class="brand-group">
+                <div class="brand-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                        <path d="M12 6v6"></path>
+                        <path d="M9 9h6"></path>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-title">ज्ञानगंगा Digital Lib</span>
+                    <span class="brand-subtitle" id="navSubtitle">Rural School Resource Management System</span>
+                </div>
+            </div>
+
+            <!-- Module Navigation Tabs -->
+            <nav class="module-nav-tabs">
+                <a href="index.html" class="module-tab">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                    <span>Story 1: Edit & Delete</span>
+                </a>
+                <a href="story2.html" class="module-tab">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                    <span>Story 2: Organization</span>
+                </a>
+                <a href="story3.html" class="module-tab">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 1 3-3h7z"></path></svg>
+                    <span>Story 3: Offline Reader</span>
+                </a>
+                <a href="story4.html" class="module-tab">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                    <span>Story 4: AI Feedback</span>
+                </a>
+                <a href="story5.html" class="module-tab">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                    <span>Story 5: Express API</span>
+                </a>
+                <a href="story6.html" class="module-tab">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><polyline points="10 12 13 15 18 10"></polyline></svg>
+                    <span>Story 6: Offline List</span>
+                </a>
+                <a href="story7.html" class="module-tab active">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    <span>Story 7: Book Browsing</span>
+                </a>
+            </nav>
+
+            <div class="nav-actions">
+                <!-- UI Language Switcher (Hindi <-> English) -->
+                <button class="btn btn-sm btn-outline lang-switcher-btn" id="uiLangToggleBtn" title="Switch Interface Language">
+                    <span id="uiLangText">🌐 English UI</span>
+                </button>
+
+                <button class="theme-toggle-btn" id="themeToggle" title="Toggle Theme" aria-label="Toggle dark/light theme">
+                    <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                    <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+
+                <div class="user-profile">
+                    <div class="avatar">AS</div>
+                    <div class="user-info">
+                        <span class="user-name">Anita Sharma</span>
+                        <span class="user-role">Head Librarian / Teacher</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="main-layout">
+        <!-- Dashboard Header & Low-Bandwidth Info -->
+        <section class="dashboard-header story7-header">
+            <div class="header-content">
+                <div class="title-area">
+                    <div class="badge story-badge story7-badge" id="story7Badge">Story 7: Book List Browsing Screen</div>
+                    <h1 id="browseHeading">Digital Book Browsing Screen</h1>
+                    <p class="subtitle" id="browseSub">Browse, search, filter, and discover library resources with pagination, local language support, and low-bandwidth caching optimization.</p>
+                </div>
+                <div class="bandwidth-chip">
+                    <span class="status-dot"></span>
+                    <span>⚡ Low-Bandwidth Mode Active (Lazy Loading & 2G/3G Cache)</span>
+                </div>
+            </div>
+
+            <!-- Stats Bar -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon icon-blue">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                    </div>
+                    <div class="stat-data">
+                        <span class="stat-value" id="browseStatTotal">0</span>
+                        <span class="stat-label" id="lblTotalBooks">Catalog Titles</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon icon-green">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </div>
+                    <div class="stat-data">
+                        <span class="stat-value" id="browseStatAvailable">0</span>
+                        <span class="stat-label" id="lblAvailableLoan">Available for Loan</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon icon-purple">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                    </div>
+                    <div class="stat-data">
+                        <span class="stat-value" id="browseStatPages">1</span>
+                        <span class="stat-label" id="lblTotalPages">Total Pages</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon icon-amber">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                    </div>
+                    <div class="stat-data">
+                        <span class="stat-value">Cache-First</span>
+                        <span class="stat-label" id="lblNetworkStrategy">Network Strategy</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Controls Toolbar (Search, Filter, Sort, Items Per Page, View Toggle) -->
+        <section class="controls-toolbar">
+            <div class="search-box">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="text" id="browseSearchInput" placeholder="Search by title, author, category, ISBN, or tags...">
+                <button class="clear-btn" id="browseClearSearchBtn" hidden>&times;</button>
+            </div>
+
+            <div class="filter-group">
+                <select id="browseCategoryFilter" aria-label="Filter Category">
+                    <option value="ALL">All Categories</option>
+                </select>
+
+                <select id="browseLanguageFilter" aria-label="Filter Language">
+                    <option value="ALL">All Languages</option>
+                    <option value="Hindi">Hindi (हिंदी)</option>
+                    <option value="English">English</option>
+                    <option value="Bilingual">Bilingual</option>
+                    <option value="Bengali">Bengali</option>
+                    <option value="Tamil">Tamil</option>
+                </select>
+
+                <select id="browseGradeFilter" aria-label="Filter Grade Level">
+                    <option value="ALL">All Grade Levels</option>
+                    <option value="Primary (Class 1-5)">Primary (Class 1-5)</option>
+                    <option value="Middle (Class 6-8)">Middle (Class 6-8)</option>
+                    <option value="Secondary (Class 9-10)">Secondary (Class 9-10)</option>
+                </select>
+
+                <select id="browseSortBy" aria-label="Sort Order">
+                    <option value="title-asc">Title: A to Z</option>
+                    <option value="title-desc">Title: Z to A</option>
+                    <option value="updated-desc">Recently Added</option>
+                    <option value="copies-desc">Most Copies Available</option>
+                </select>
+
+                <select id="browsePerPage" aria-label="Items per page">
+                    <option value="6">6 per page</option>
+                    <option value="12" selected>12 per page</option>
+                    <option value="24">24 per page</option>
+                </select>
+            </div>
+
+            <div class="view-toggle">
+                <button class="toggle-btn active" id="browseGridViewBtn" title="Grid View">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="14" width="7" height="7"></rect>
+                        <rect x="3" y="14" width="7" height="7"></rect>
+                    </svg>
+                </button>
+                <button class="toggle-btn" id="browseTableViewBtn" title="Table View">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="8" y1="6" x2="21" y2="6"></line>
+                        <line x1="8" y1="12" x2="21" y2="12"></line>
+                        <line x1="8" y1="18" x2="21" y2="18"></line>
+                        <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                        <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                        <line x1="3" y1="18" x2="3.01" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- Results Info & Active Filters -->
+        <section class="results-bar">
+            <div class="results-count" id="browseResultsRange">
+                Displaying <strong>0</strong> books
+            </div>
+            <div class="active-filters-chips" id="browseActiveFiltersContainer">
+                <!-- Filter pills populated via JS -->
+            </div>
+        </section>
+
+        <!-- Books Grid / Table Display -->
+        <section class="catalog-section">
+            <!-- Skeleton Loader State -->
+            <div class="skeleton-grid" id="browseSkeletonGrid" style="display: none;">
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+            </div>
+
+            <!-- Grid View -->
+            <div class="books-grid" id="browseBooksGrid">
+                <!-- Dynamic cards inserted here -->
+            </div>
+
+            <!-- Table View -->
+            <div class="books-table-container" id="browseBooksTableContainer" hidden>
+                <table class="books-table">
+                    <thead>
+                        <tr>
+                            <th>Book / Resource</th>
+                            <th>ISBN</th>
+                            <th>Category</th>
+                            <th>Language</th>
+                            <th>Grade Level</th>
+                            <th>Copies Status</th>
+                            <th class="text-right">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="browseBooksTableBody">
+                        <!-- Dynamic table rows inserted here -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Empty State -->
+            <div class="empty-state" id="browseEmptyState" hidden>
+                <div class="empty-icon">🔍</div>
+                <h3>No Matching Books Found</h3>
+                <p>Try adjusting your search criteria or resetting filters.</p>
+                <button class="btn btn-outline" id="browseResetFiltersBtn">Reset All Browsing Filters</button>
+            </div>
+        </section>
+
+        <!-- PAGINATION CONTROLS FOOTER (Story 7 Core) -->
+        <section class="pagination-section">
+            <button class="btn btn-outline" id="prevPageBtn" disabled>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                <span id="lblPrev">Previous</span>
+            </button>
+
+            <div class="page-numbers-group" id="pageNumbersGroup">
+                <!-- Page number buttons populated via JS -->
+            </div>
+
+            <button class="btn btn-primary" id="nextPageBtn">
+                <span id="lblNext">Next</span>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
+        </section>
+    </main>
+
+    <!-- BOOK DETAIL QUICK PREVIEW DRAWER -->
+    <div class="drawer-backdrop" id="previewDrawerBackdrop">
+        <div class="drawer-panel">
+            <div class="drawer-header">
+                <div>
+                    <h2 id="detailTitle">Book Title</h2>
+                    <span class="drawer-subtitle" id="detailAuthor">by Author</span>
+                </div>
+                <button class="close-modal-btn" id="closeDetailDrawerBtn">&times;</button>
+            </div>
+
+            <div class="drawer-body">
+                <div class="detail-cover-box">
+                    <img id="detailCover" src="" alt="Cover">
+                </div>
+
+                <div class="detail-meta-grid">
+                    <div><strong>Category:</strong> <span id="detailCategory">--</span></div>
+                    <div><strong>Language:</strong> <span id="detailLanguage">--</span></div>
+                    <div><strong>Grade Level:</strong> <span id="detailGrade">--</span></div>
+                    <div><strong>ISBN:</strong> <span id="detailIsbn">--</span></div>
+                    <div><strong>Copies Available:</strong> <span id="detailStock">--</span></div>
+                    <div><strong>Format:</strong> <span id="detailFormat">--</span></div>
+                </div>
+
+                <div class="detail-desc-box">
+                    <h4>Synopsis & Overview</h4>
+                    <p id="detailDesc">Book description...</p>
+                </div>
+            </div>
+
+            <div class="drawer-footer">
+                <button class="btn btn-secondary" id="closeDetailBtn">Close</button>
+                <button class="btn btn-primary" id="readDetailBtn">
+                    <span>📖 Open in Reader</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION CONTAINER -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- JavaScript Service & App Scripts -->
+    <script src="story3-cache-api.js"></script>
+    <script src="story3-app.js"></script>
+    <script src="story7-app.js"></script>
+</body>
+</html>
