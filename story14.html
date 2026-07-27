@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Story 14: Real-Time Book Search & Multi-Criteria Filtering Engine | Rural School Digital Library</title>
+    <meta name="description" content="Instant debounced search, active filter chips, multi-criteria filtering by category, language, author, publication year, popularity rating, and keyboard shortcuts.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700&family=Fira+Code:wght@500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="story2-styles.css">
+    <link rel="stylesheet" href="story3-styles.css">
+    <link rel="stylesheet" href="story4-styles.css">
+    <link rel="stylesheet" href="story5-styles.css">
+    <link rel="stylesheet" href="story6-styles.css">
+    <link rel="stylesheet" href="story7-styles.css">
+    <link rel="stylesheet" href="story8-styles.css">
+    <link rel="stylesheet" href="story9-styles.css">
+    <link rel="stylesheet" href="story10-styles.css">
+    <link rel="stylesheet" href="story11-styles.css">
+    <link rel="stylesheet" href="story12-styles.css">
+    <link rel="stylesheet" href="story13-styles.css">
+    <link rel="stylesheet" href="story14-styles.css">
+</head>
+<body>
+    <!-- Top Navigation Bar -->
+    <header class="top-nav">
+        <div class="nav-container">
+            <div class="brand-group">
+                <div class="brand-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                        <path d="M12 6v6"></path>
+                        <path d="M9 9h6"></path>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-title">ज्ञानगंगा Digital Lib</span>
+                    <span class="brand-subtitle">Rural School Resource Management System</span>
+                </div>
+            </div>
+
+            <!-- Module Navigation Tabs -->
+            <nav class="module-nav-tabs">
+                <a href="index.html" class="module-tab"><span>Story 1: Edit & Delete</span></a>
+                <a href="story2.html" class="module-tab"><span>Story 2: Organization</span></a>
+                <a href="story3.html" class="module-tab"><span>Story 3: Offline Reader</span></a>
+                <a href="story4.html" class="module-tab"><span>Story 4: AI Feedback</span></a>
+                <a href="story5.html" class="module-tab"><span>Story 5: Express API</span></a>
+                <a href="story6.html" class="module-tab"><span>Story 6: Offline List</span></a>
+                <a href="story7.html" class="module-tab"><span>Story 7: Book Browsing</span></a>
+                <a href="story8.html" class="module-tab"><span>Story 8: Data Model</span></a>
+                <a href="story9.html" class="module-tab"><span>Story 9: Progress Sync</span></a>
+                <a href="story10.html" class="module-tab"><span>Story 10: Data Integration</span></a>
+                <a href="story11.html" class="module-tab"><span>Story 11: Enhanced NLP</span></a>
+                <a href="story12.html" class="module-tab"><span>Story 12: Organization Pro</span></a>
+                <a href="story13.html" class="module-tab"><span>Story 13: Digital Library</span></a>
+                <a href="story14.html" class="module-tab active"><span>Story 14: Search & Filter</span></a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content" style="max-width: 1280px; margin: 2rem auto; padding: 0 1.5rem;">
+        <!-- Hero Section & Search Bar -->
+        <section class="s14-hero-section">
+            <h1 class="s14-hero-title" id="s14HeroTitle">🔍 Real-Time Book Search & Discovery</h1>
+            <p id="s14HeroDesc" style="font-size: 1.05rem; opacity: 0.9;">
+                Search across titles, authors, categories, publication years, and popularity ratings with live debounced filtering and instant filter chips.
+            </p>
+
+            <div class="s14-search-container">
+                <svg class="s14-search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <input type="text" id="s14SearchInput" class="s14-search-input" placeholder="Type book title, author, or keyword (e.g. Science, Ramanujan)..." autocomplete="off" />
+                <div id="s14SuggestionsBox" class="s14-suggestions-box"></div>
+            </div>
+        </section>
+
+        <!-- Active Filter Chips Bar -->
+        <section id="s14ChipsBar" class="s14-chips-bar" aria-label="Active Filter Chips">
+            <!-- Rendered by story14-app.js -->
+        </section>
+
+        <!-- Multi-Criteria Filters Panel -->
+        <section class="s14-filters-panel" aria-label="Multi-Criteria Filters">
+            <div class="s14-filter-field">
+                <label class="s14-filter-label" id="s14CatLabel">Category</label>
+                <select id="s14CategorySelect" class="s14-select-input">
+                    <option value="all">📚 All Categories</option>
+                    <option value="Science">🔬 Science</option>
+                    <option value="Mathematics">📐 Mathematics</option>
+                    <option value="Environmental">🌱 Environmental</option>
+                    <option value="Literature">📖 Literature</option>
+                    <option value="Language">🔤 Language</option>
+                    <option value="History">🏛️ History</option>
+                    <option value="Technology">💻 Technology</option>
+                    <option value="Agriculture">🌾 Agriculture</option>
+                    <option value="Biography">👤 Biography</option>
+                </select>
+            </div>
+
+            <div class="s14-filter-field">
+                <label class="s14-filter-label" id="s14LangLabel">Language</label>
+                <select id="s14LanguageSelect" class="s14-select-input">
+                    <option value="all">🌐 All Languages</option>
+                    <option value="hi">Hindi (हिंदी)</option>
+                    <option value="en">English</option>
+                    <option value="mr">Marathi (मराठी)</option>
+                    <option value="bn">Bengali (বাংলা)</option>
+                </select>
+            </div>
+
+            <div class="s14-filter-field">
+                <label class="s14-filter-label" id="s14RatingLabel">Minimum Rating</label>
+                <select id="s14RatingSelect" class="s14-select-input">
+                    <option value="0">⭐ Any Rating</option>
+                    <option value="4.5">⭐ 4.5 Stars & Above</option>
+                    <option value="4.8">⭐ 4.8 Stars & Above (Top Rated)</option>
+                </select>
+            </div>
+
+            <div class="s14-filter-field">
+                <label class="s14-filter-label" id="s14YearLabel">Publication Year</label>
+                <select id="s14YearSelect" class="s14-select-input">
+                    <option value="all">📅 Any Year</option>
+                    <option value="2020-2026">Recent (2020 - 2026)</option>
+                    <option value="2015-2019">Classic (2015 - 2019)</option>
+                </select>
+            </div>
+
+            <div class="s14-filter-field">
+                <label class="s14-filter-label" id="s14SortLabel">Sort Results By</label>
+                <select id="s14SortSelect" class="s14-select-input">
+                    <option value="relevance">🔥 Relevance</option>
+                    <option value="popularity">⭐ Top Popularity</option>
+                    <option value="year">📅 Publication Year (Newest)</option>
+                    <option value="title">🔤 Title (A-Z)</option>
+                </select>
+            </div>
+
+            <div class="s14-filter-field">
+                <label class="s14-filter-label">UI Language</label>
+                <select id="s14UiLangSelect" class="s14-select-input">
+                    <option value="en">🇺🇸 English</option>
+                    <option value="hi">🇮🇳 हिंदी</option>
+                    <option value="mr">🇮🇳 मराठी</option>
+                    <option value="bn">🇮🇳 বাংলা</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- Search Results Count -->
+        <div id="s14StatsBar" style="font-size: 1rem; font-weight: 700; color: var(--s14-text-main); margin-bottom: 1rem;"></div>
+
+        <!-- Books Grid Results Container -->
+        <section id="s14ResultsGrid" class="s13-books-grid" aria-label="Search Results Grid">
+            <!-- Rendered by story14-app.js -->
+        </section>
+    </main>
+
+    <script src="story14-app.js"></script>
+</body>
+</html>

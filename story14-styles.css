@@ -1,0 +1,194 @@
+/* STORY 14 STYLES: Advanced Book Search & Multi-Criteria Filtering Engine */
+
+:root {
+    --s14-primary: #0284c7;
+    --s14-primary-hover: #0369a1;
+    --s14-chip-bg: #e0f2fe;
+    --s14-chip-text: #0369a1;
+    --s14-bg-card: #ffffff;
+    --s14-border: #cbd5e1;
+    --s14-text-main: #0f172a;
+    --s14-text-muted: #64748b;
+    --s14-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="dark"] {
+    --s14-bg-card: #1e293b;
+    --s14-border: #334155;
+    --s14-text-main: #f8fafc;
+    --s14-text-muted: #94a3b8;
+    --s14-chip-bg: #0369a1;
+    --s14-chip-text: #e0f2fe;
+}
+
+.s14-hero-section {
+    background: linear-gradient(135deg, #0f172a 0%, #0369a1 100%);
+    color: #ffffff;
+    padding: 2.5rem 2rem;
+    border-radius: 16px;
+    margin-bottom: 2rem;
+    box-shadow: 0 10px 25px -5px rgba(2, 132, 199, 0.3);
+}
+
+.s14-search-container {
+    position: relative;
+    max-width: 720px;
+    margin-top: 1.5rem;
+}
+
+.s14-search-input {
+    width: 100%;
+    padding: 1rem 1.25rem 1rem 3.25rem;
+    font-size: 1.05rem;
+    border-radius: 12px;
+    border: 2px solid transparent;
+    background: #ffffff;
+    color: #0f172a;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    transition: all 0.2s ease;
+}
+
+.s14-search-input:focus {
+    outline: none;
+    border-color: #38bdf8;
+    box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.3);
+}
+
+.s14-search-icon {
+    position: absolute;
+    left: 1.1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #64748b;
+    width: 22px;
+    height: 22px;
+}
+
+/* Auto Suggestions Dropdown */
+.s14-suggestions-box {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    background: var(--s14-bg-card);
+    border: 1px solid var(--s14-border);
+    border-radius: 12px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
+    z-index: 100;
+    overflow: hidden;
+    display: none;
+}
+
+.s14-suggestions-box.active {
+    display: block;
+}
+
+.s14-suggestion-item {
+    padding: 0.85rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    border-bottom: 1px solid var(--s14-border);
+    color: var(--s14-text-main);
+    transition: background 0.15s ease;
+}
+
+.s14-suggestion-item:last-child {
+    border-bottom: none;
+}
+
+.s14-suggestion-item:hover, .s14-suggestion-item.focused {
+    background: rgba(2, 132, 199, 0.1);
+}
+
+/* Filter Chips Bar */
+.s14-chips-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    min-height: 38px;
+}
+
+.s14-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: var(--s14-chip-bg);
+    color: var(--s14-chip-text);
+    padding: 0.35rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    animation: s14-pop-in 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes s14-pop-in {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.s14-chip-remove {
+    cursor: pointer;
+    font-weight: 800;
+    opacity: 0.75;
+    transition: opacity 0.15s ease;
+}
+
+.s14-chip-remove:hover {
+    opacity: 1;
+}
+
+.s14-clear-all-btn {
+    background: none;
+    border: none;
+    color: #ef4444;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: underline;
+    margin-left: 0.5rem;
+}
+
+/* Multi-Criteria Filters Panel */
+.s14-filters-panel {
+    background: var(--s14-bg-card);
+    border: 1px solid var(--s14-border);
+    padding: 1.25rem;
+    border-radius: 12px;
+    margin-bottom: 2rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+    box-shadow: var(--s14-shadow);
+}
+
+.s14-filter-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.s14-filter-label {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--s14-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.s14-select-input {
+    padding: 0.65rem 0.85rem;
+    border: 1px solid var(--s14-border);
+    border-radius: 8px;
+    background: var(--s14-bg-card);
+    color: var(--s14-text-main);
+    font-size: 0.9rem;
+}
+
+.s14-star-rating {
+    color: #f59e0b;
+    font-weight: 700;
+}
