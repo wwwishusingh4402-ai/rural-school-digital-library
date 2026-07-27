@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Story 18: Offline Book List Display & Storage | Rural School Digital Library</title>
+    <meta name="description" content="Displays cached offline downloaded books from local storage, storage quota usage meter, instant offline search & sorting, and 1-click offline reader launch.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700&family=Fira+Code:wght@500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="story2-styles.css">
+    <link rel="stylesheet" href="story3-styles.css">
+    <link rel="stylesheet" href="story4-styles.css">
+    <link rel="stylesheet" href="story5-styles.css">
+    <link rel="stylesheet" href="story6-styles.css">
+    <link rel="stylesheet" href="story7-styles.css">
+    <link rel="stylesheet" href="story8-styles.css">
+    <link rel="stylesheet" href="story9-styles.css">
+    <link rel="stylesheet" href="story10-styles.css">
+    <link rel="stylesheet" href="story11-styles.css">
+    <link rel="stylesheet" href="story12-styles.css">
+    <link rel="stylesheet" href="story13-styles.css">
+    <link rel="stylesheet" href="story14-styles.css">
+    <link rel="stylesheet" href="story15-styles.css">
+    <link rel="stylesheet" href="story16-styles.css">
+    <link rel="stylesheet" href="story17-styles.css">
+    <link rel="stylesheet" href="story18-styles.css">
+</head>
+<body>
+    <!-- Top Navigation Bar -->
+    <header class="top-nav">
+        <div class="nav-container">
+            <div class="brand-group">
+                <div class="brand-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                        <path d="M12 6v6"></path>
+                        <path d="M9 9h6"></path>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-title">ज्ञानगंगा Digital Lib</span>
+                    <span class="brand-subtitle">Rural School Resource Management System</span>
+                </div>
+            </div>
+
+            <!-- Module Navigation Tabs -->
+            <nav class="module-nav-tabs">
+                <a href="index.html" class="module-tab"><span>Story 1: Edit & Delete</span></a>
+                <a href="story2.html" class="module-tab"><span>Story 2: Organization</span></a>
+                <a href="story3.html" class="module-tab"><span>Story 3: Offline Reader</span></a>
+                <a href="story4.html" class="module-tab"><span>Story 4: AI Feedback</span></a>
+                <a href="story5.html" class="module-tab"><span>Story 5: Express API</span></a>
+                <a href="story6.html" class="module-tab"><span>Story 6: Offline List</span></a>
+                <a href="story7.html" class="module-tab"><span>Story 7: Book Browsing</span></a>
+                <a href="story8.html" class="module-tab"><span>Story 8: Data Model</span></a>
+                <a href="story9.html" class="module-tab"><span>Story 9: Progress Sync</span></a>
+                <a href="story10.html" class="module-tab"><span>Story 10: Data Integration</span></a>
+                <a href="story11.html" class="module-tab"><span>Story 11: Enhanced NLP</span></a>
+                <a href="story12.html" class="module-tab"><span>Story 12: Organization Pro</span></a>
+                <a href="story13.html" class="module-tab"><span>Story 13: Digital Library</span></a>
+                <a href="story14.html" class="module-tab"><span>Story 14: Search & Filter</span></a>
+                <a href="story15.html" class="module-tab"><span>Story 15: Offline Reader Pro</span></a>
+                <a href="story16.html" class="module-tab"><span>Story 16: Catalog Manager</span></a>
+                <a href="story17.html" class="module-tab"><span>Story 17: Auto Progress Sync</span></a>
+                <a href="story18.html" class="module-tab active"><span>Story 18: Offline Catalog</span></a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content" style="max-width: 1280px; margin: 2rem auto; padding: 0 1.5rem;">
+        <!-- Hero Section -->
+        <section class="s18-hero-section">
+            <h1 style="font-size: 2.2rem; font-weight: 800; margin-bottom: 0.5rem;">
+                💾 Cached Offline Books Collection
+            </h1>
+            <p style="font-size: 1.05rem; opacity: 0.9;">
+                Browse, search, and launch locally stored digital books available for 100% offline reading without needing an internet connection.
+            </p>
+        </section>
+
+        <!-- Offline Storage Capacity Bar -->
+        <section class="s18-storage-bar">
+            <div>
+                <span class="s18-badge-offline-download">⚡ Device Storage Active</span>
+                <h3 id="s18OfflineCountText" style="font-size: 1.1rem; font-weight: 700; color: var(--s18-text-main); margin-top: 0.35rem;">
+                    3 Offline Books Available
+                </h3>
+            </div>
+
+            <div class="s18-meter-container">
+                <div style="display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 700; color: var(--s18-text-muted);">
+                    <span>Storage Used</span>
+                    <span id="s18UsedStorageText">14.5 MB used of 100 MB quota</span>
+                </div>
+                <div class="s18-meter-track">
+                    <div id="s18MeterFill" class="s18-meter-fill"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Controls & Search Panel -->
+        <section class="s13-controls-bar">
+            <div class="s13-search-box">
+                <svg class="s13-search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <input type="text" id="s18SearchInput" class="s13-search-input" placeholder="Search cached offline books by title or author..." />
+            </div>
+
+            <div class="s13-filter-group">
+                <select id="s18CategorySelect" class="s13-select">
+                    <option value="all">📚 All Categories</option>
+                    <option value="Science">🔬 Science</option>
+                    <option value="Mathematics">📐 Mathematics</option>
+                    <option value="Literature">📖 Literature</option>
+                </select>
+
+                <select id="s18SortSelect" class="s13-select">
+                    <option value="date">📅 Download Date (Newest)</option>
+                    <option value="size">💾 File Size (Largest)</option>
+                    <option value="title">🔤 Title (A-Z)</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- Offline Books Grid Container -->
+        <section id="s18OfflineGrid" class="s13-books-grid" aria-label="Offline Books Grid">
+            <!-- Rendered by story18-app.js -->
+        </section>
+    </main>
+
+    <script src="story18-app.js"></script>
+</body>
+</html>
