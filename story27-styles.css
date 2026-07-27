@@ -1,0 +1,37 @@
+/* STORY 27 STYLES: Hugging Face Production NLP Explanation API Service v4 */
+
+:root {
+    --s27-primary: #8b5cf6;
+    --s27-primary-hover: #7c3aed;
+    --s27-bg-card: #ffffff;
+    --s27-border: #ddd6fe;
+    --s27-text-main: #0f172a;
+    --s27-text-muted: #64748b;
+    --s27-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="dark"] {
+    --s27-bg-card: #1e293b;
+    --s27-border: #4c1d95;
+    --s27-text-main: #f8fafc;
+    --s27-text-muted: #94a3b8;
+}
+
+.s27-hero-section {
+    background: linear-gradient(135deg, #4c1d95 0%, #8b5cf6 100%);
+    color: #ffffff;
+    padding: 2.5rem 2rem;
+    border-radius: 16px;
+    margin-bottom: 2rem;
+    box-shadow: 0 10px 25px -5px rgba(139, 92, 246, 0.35);
+}
+
+.s27-api-badge {
+    background: rgba(139, 92, 246, 0.15);
+    color: #8b5cf6;
+    font-weight: 800;
+    font-family: 'Fira Code', monospace;
+    padding: 0.3rem 0.75rem;
+    border-radius: 6px;
+    font-size: 0.85rem;
+}
