@@ -754,6 +754,117 @@ app.post('/api/v1/nlp/explain-v3', nlpRateLimiter, async (req, res) => {
     }
 });
 
+// STORY 24 ENHANCEMENT: Student Book Requests & Upvoting Engine
+const STUDENT_REQUESTS_STORE = [
+    {
+        id: 'req_1',
+        title: 'अंतरिक्ष विज्ञान और कृत्रिम उपग्रह (Space Science)',
+        author: 'ISRO Educational Wing',
+        category: 'Science',
+        requestedBy: 'Amit Kumar',
+        studentGrade: 'Class 8',
+        reason: 'We want to learn about Chandrayaan and satellite communication for our science project.',
+        upvotes: 18,
+        status: 'Approved', // 'Pending' | 'Approved' | 'Procuring' | 'Available'
+        createdAt: '2026-07-24T10:30:00Z'
+    },
+    {
+        id: 'req_2',
+        title: 'Advanced Vedic Mathematics Tricks',
+        author: 'Swami Bharati Krishna Tirtha',
+        category: 'Mathematics',
+        requestedBy: 'Priya Sharma',
+        studentGrade: 'Class 9',
+        reason: 'Fast mental math calculations for competitive talent search exams.',
+        upvotes: 12,
+        status: 'Procuring',
+        createdAt: '2026-07-25T14:15:00Z'
+    },
+    {
+        id: 'req_3',
+        title: 'पर्यावरण संरक्षण और सौर ऊर्जा (Solar Energy)',
+        author: 'डाॅ. सुनीता नारायण',
+        category: 'Environmental',
+        requestedBy: 'Rahul Verma',
+        studentGrade: 'Class 6',
+        reason: 'Guide to building low-cost solar cookers for rural homes.',
+        upvotes: 8,
+        status: 'Pending',
+        createdAt: '2026-07-26T09:00:00Z'
+    }
+];
+
+app.get('/api/v1/requests', (req, res) => {
+    return res.status(200).json({
+        success: true,
+        count: STUDENT_REQUESTS_STORE.length,
+        requests: STUDENT_REQUESTS_STORE
+    });
+});
+
+app.post('/api/v1/requests/submit', (req, res) => {
+    try {
+        const { title, author = 'Unknown', category = 'General', requestedBy, studentGrade = 'Class 6-8', reason } = req.body;
+
+        if (!title || title.trim().length < 3) {
+            return res.status(400).json({ success: false, message: 'Book title must be at least 3 characters.' });
+        }
+
+        const newReq = {
+            id: 'req_' + Date.now(),
+            title: title.trim(),
+            author: author.trim(),
+            category,
+            requestedBy: (requestedBy || 'Student').trim(),
+            studentGrade,
+            reason: (reason || 'Requested for class reading and library addition.').trim(),
+            upvotes: 1,
+            status: 'Pending',
+            createdAt: new Date().toISOString()
+        };
+
+        STUDENT_REQUESTS_STORE.unshift(newReq);
+        console.log(`[Book Request Submitted] Title: "${newReq.title}" by ${newReq.requestedBy}`);
+
+        return res.status(201).json({ success: true, message: 'Book request submitted successfully!', request: newReq });
+    } catch (err) {
+        return res.status(500).json({ success: false, error: err.message });
+    }
+});
+
+app.post('/api/v1/requests/upvote', (req, res) => {
+    try {
+        const { requestId } = req.body;
+        const item = STUDENT_REQUESTS_STORE.find(r => r.id === requestId);
+
+        if (!item) {
+            return res.status(404).json({ success: false, message: 'Request not found.' });
+        }
+
+        item.upvotes += 1;
+        return res.status(200).json({ success: true, upvotes: item.upvotes, request: item });
+    } catch (err) {
+        return res.status(500).json({ success: false, error: err.message });
+    }
+});
+
+app.put('/api/v1/requests/status', (req, res) => {
+    try {
+        const { requestId, status } = req.body; // status: 'Pending' | 'Approved' | 'Procuring' | 'Available'
+        const item = STUDENT_REQUESTS_STORE.find(r => r.id === requestId);
+
+        if (!item) {
+            return res.status(404).json({ success: false, message: 'Request not found.' });
+        }
+
+        item.status = status;
+        console.log(`[Request Status Updated] ID: ${requestId} -> ${status}`);
+        return res.status(200).json({ success: true, request: item });
+    } catch (err) {
+        return res.status(500).json({ success: false, error: err.message });
+    }
+});
+
 // Start Express Server
 app.listen(PORT, () => {
     console.log(`=======================================================`);
@@ -761,7 +872,9 @@ app.listen(PORT, () => {
     console.log(`📡 Listening at http://localhost:${PORT}`);
     console.log(` Endpoints:`);
     console.log(`   - GET    http://localhost:${PORT}/api/v1/health`);
-    console.log(`   - POST   http://localhost:${PORT}/api/v1/nlp/explain-v3 (Story 21 Production NLP)`);
-    console.log(`   - GET    http://localhost:${PORT}/api/v1/dashboard/stats`);
+    console.log(`   - GET    http://localhost:${PORT}/api/v1/requests (Story 24 Book Requests)`);
+    console.log(`   - POST   http://localhost:${PORT}/api/v1/requests/submit`);
+    console.log(`   - POST   http://localhost:${PORT}/api/v1/requests/upvote`);
+    console.log(`   - PUT    http://localhost:${PORT}/api/v1/requests/status`);
     console.log(`=======================================================`);
 });
