@@ -609,6 +609,87 @@ app.delete('/api/v1/books/:id', (req, res) => {
     }
 });
 
+// STORY 20 ENHANCEMENT: Book Organization Dashboard & Admin Management APIs
+const LIBRARY_TAGS_STORE = ['Science', 'Mathematics', 'Environmental', 'Literature', 'Language', 'History', 'Technology', 'Agriculture', 'Biography'];
+
+app.get('/api/v1/dashboard/stats', (req, res) => {
+    try {
+        const totalBooks = ENHANCED_BOOKS_CATALOG.length;
+        const categoriesCount = new Set(ENHANCED_BOOKS_CATALOG.map(b => b.category)).size;
+        const languagesCount = new Set(ENHANCED_BOOKS_CATALOG.map(b => b.language)).size;
+
+        return res.status(200).json({
+            success: true,
+            stats: {
+                totalBooks,
+                categoriesCount,
+                languagesCount,
+                activeUsers: 1240,
+                offlineDownloads: 3850,
+                storageQuotaUsedMb: 14.5
+            },
+            tags: LIBRARY_TAGS_STORE
+        });
+    } catch (err) {
+        return res.status(500).json({ success: false, error: err.message });
+    }
+});
+
+app.post('/api/v1/books/create', (req, res) => {
+    try {
+        const { title, author, isbn = '978-81-7000-000-0', category = 'Science', language = 'hi', pageCount = 100, shortDesc = '', coverImage } = req.body;
+
+        if (!title || title.trim().length < 3) {
+            return res.status(400).json({ success: false, error: 'VALIDATION_ERROR', message: 'Book title must be at least 3 characters long.' });
+        }
+
+        const newBook = {
+            id: 'b_' + Date.now(),
+            title: title.trim(),
+            author: (author || 'Anonymous Author').trim(),
+            isbn: isbn.trim(),
+            category,
+            language,
+            pageCount: parseInt(pageCount, 10) || 100,
+            pubYear: new Date().getFullYear(),
+            popularity: 4.8,
+            coverImage: coverImage || 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=400&q=75',
+            shortDesc: shortDesc.trim() || 'Newly added digital resource for rural school libraries.',
+            createdAt: new Date().toISOString()
+        };
+
+        ENHANCED_BOOKS_CATALOG.unshift(newBook);
+        console.log(`[Book Created] ID: ${newBook.id} | Title: "${newBook.title}"`);
+
+        return res.status(201).json({
+            success: true,
+            message: `Book "${newBook.title}" added to catalog successfully.`,
+            book: newBook,
+            totalBooks: ENHANCED_BOOKS_CATALOG.length
+        });
+    } catch (err) {
+        return res.status(500).json({ success: false, error: err.message });
+    }
+});
+
+app.post('/api/v1/categories/manage', (req, res) => {
+    try {
+        const { action, tagName } = req.body; // action: 'add' | 'delete'
+        if (!tagName) return res.status(400).json({ success: false, message: 'Tag name required.' });
+
+        if (action === 'add' && !LIBRARY_TAGS_STORE.includes(tagName)) {
+            LIBRARY_TAGS_STORE.push(tagName);
+        } else if (action === 'delete') {
+            const idx = LIBRARY_TAGS_STORE.indexOf(tagName);
+            if (idx !== -1) LIBRARY_TAGS_STORE.splice(idx, 1);
+        }
+
+        return res.status(200).json({ success: true, tags: LIBRARY_TAGS_STORE });
+    } catch (err) {
+        return res.status(500).json({ success: false, error: err.message });
+    }
+});
+
 // Start Express Server
 app.listen(PORT, () => {
     console.log(`=======================================================`);
@@ -616,8 +697,9 @@ app.listen(PORT, () => {
     console.log(`📡 Listening at http://localhost:${PORT}`);
     console.log(` Endpoints:`);
     console.log(`   - GET    http://localhost:${PORT}/api/v1/health`);
-    console.log(`   - GET    http://localhost:${PORT}/api/v1/books`);
-    console.log(`   - PUT    http://localhost:${PORT}/api/v1/books/:id (Story 16 Edit)`);
-    console.log(`   - DELETE http://localhost:${PORT}/api/v1/books/:id (Story 16 Delete)`);
+    console.log(`   - GET    http://localhost:${PORT}/api/v1/dashboard/stats (Story 20 Stats)`);
+    console.log(`   - POST   http://localhost:${PORT}/api/v1/books/create (Story 20 Upload)`);
+    console.log(`   - PUT    http://localhost:${PORT}/api/v1/books/:id`);
+    console.log(`   - DELETE http://localhost:${PORT}/api/v1/books/:id`);
     console.log(`=======================================================`);
 });
