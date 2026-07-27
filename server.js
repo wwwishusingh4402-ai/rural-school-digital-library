@@ -914,6 +914,62 @@ app.post('/api/v1/nlp/explain-v4', async (req, res) => {
     }
 });
 
+// STORY 28 ENHANCEMENT: AI Explanation Rating Feedback v2 & Model Analytics
+const EXPLANATION_FEEDBACK_STORE = [
+    { id: 'fb_1', explanationId: 'exp_101', rating: 'helpful', comment: 'Very easy to understand Hindi translation!', timestamp: new Date(Date.now() - 3600000).toISOString() },
+    { id: 'fb_2', explanationId: 'exp_102', rating: 'helpful', comment: 'Analogy helped me explain solar energy to my class.', timestamp: new Date(Date.now() - 1800000).toISOString() }
+];
+
+app.post('/api/v1/explanation/feedback-v2', (req, res) => {
+    try {
+        const { explanationId = 'exp_' + Date.now(), rating, comment = '' } = req.body;
+
+        if (!rating || !['helpful', 'not_helpful'].includes(rating)) {
+            return res.status(400).json({
+                success: false,
+                error: 'VALIDATION_ERROR',
+                message: 'Field "rating" is required and must be either "helpful" or "not_helpful".'
+            });
+        }
+
+        const entry = {
+            id: 'fb_' + Date.now(),
+            explanationId,
+            rating,
+            comment: comment.trim().substring(0, 250),
+            timestamp: new Date().toISOString()
+        };
+
+        EXPLANATION_FEEDBACK_STORE.unshift(entry);
+        console.log(`[Explanation Feedback Saved] Rating: ${rating} | Comment: "${entry.comment}"`);
+
+        return res.status(200).json({
+            success: true,
+            message: 'Thank you for your rating! Your feedback helps us improve AI explanations.',
+            entry
+        });
+    } catch (err) {
+        return res.status(500).json({ success: false, error: err.message });
+    }
+});
+
+app.get('/api/v1/explanation/analytics', (req, res) => {
+    const total = EXPLANATION_FEEDBACK_STORE.length;
+    const helpful = EXPLANATION_FEEDBACK_STORE.filter(f => f.rating === 'helpful').length;
+    const approvalRate = total > 0 ? Math.round((helpful / total) * 100) : 100;
+
+    return res.status(200).json({
+        success: true,
+        analytics: {
+            totalFeedbackCount: total,
+            helpfulCount: helpful,
+            notHelpfulCount: total - helpful,
+            approvalRatePercentage: approvalRate
+        },
+        recentFeedback: EXPLANATION_FEEDBACK_STORE.slice(0, 5)
+    });
+});
+
 // Start Express Server
 app.listen(PORT, () => {
     console.log(`=======================================================`);
@@ -921,7 +977,7 @@ app.listen(PORT, () => {
     console.log(`📡 Listening at http://localhost:${PORT}`);
     console.log(` Endpoints:`);
     console.log(`   - GET    http://localhost:${PORT}/api/v1/health`);
-    console.log(`   - GET    http://localhost:${PORT}/api/v1/nlp/health-v4 (Story 27 Health)`);
-    console.log(`   - POST   http://localhost:${PORT}/api/v1/nlp/explain-v4 (Story 27 Hugging Face NLP)`);
+    console.log(`   - POST   http://localhost:${PORT}/api/v1/explanation/feedback-v2 (Story 28 Feedback)`);
+    console.log(`   - GET    http://localhost:${PORT}/api/v1/explanation/analytics (Story 28 Analytics)`);
     console.log(`=======================================================`);
 });

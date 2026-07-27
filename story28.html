@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Story 28: Responsive AI Explanation Display & Feedback | Rural School Digital Library</title>
+    <meta name="description" content="Presents AI explanations in responsive Modal or Collapsible Sidebar with Helpful / Not Helpful rating controls, written feedback storage API, and model analytics.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700&family=Fira+Code:wght@500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="story2-styles.css">
+    <link rel="stylesheet" href="story3-styles.css">
+    <link rel="stylesheet" href="story4-styles.css">
+    <link rel="stylesheet" href="story5-styles.css">
+    <link rel="stylesheet" href="story6-styles.css">
+    <link rel="stylesheet" href="story7-styles.css">
+    <link rel="stylesheet" href="story8-styles.css">
+    <link rel="stylesheet" href="story9-styles.css">
+    <link rel="stylesheet" href="story10-styles.css">
+    <link rel="stylesheet" href="story11-styles.css">
+    <link rel="stylesheet" href="story12-styles.css">
+    <link rel="stylesheet" href="story13-styles.css">
+    <link rel="stylesheet" href="story14-styles.css">
+    <link rel="stylesheet" href="story15-styles.css">
+    <link rel="stylesheet" href="story16-styles.css">
+    <link rel="stylesheet" href="story17-styles.css">
+    <link rel="stylesheet" href="story18-styles.css">
+    <link rel="stylesheet" href="story19-styles.css">
+    <link rel="stylesheet" href="story20-styles.css">
+    <link rel="stylesheet" href="story21-styles.css">
+    <link rel="stylesheet" href="story22-styles.css">
+    <link rel="stylesheet" href="story23-styles.css">
+    <link rel="stylesheet" href="story25-styles.css">
+    <link rel="stylesheet" href="story26-styles.css">
+    <link rel="stylesheet" href="story27-styles.css">
+    <link rel="stylesheet" href="story28-styles.css">
+</head>
+<body>
+    <!-- Top Navigation Bar -->
+    <header class="top-nav">
+        <div class="nav-container">
+            <div class="brand-group">
+                <div class="brand-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                        <path d="M12 6v6"></path>
+                        <path d="M9 9h6"></path>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-title">ज्ञानगंगा Digital Lib</span>
+                    <span class="brand-subtitle">Rural School Resource Management System</span>
+                </div>
+            </div>
+
+            <!-- Module Navigation Tabs -->
+            <nav class="module-nav-tabs">
+                <a href="index.html" class="module-tab"><span>Story 1: Edit & Delete</span></a>
+                <a href="story2.html" class="module-tab"><span>Story 2: Organization</span></a>
+                <a href="story3.html" class="module-tab"><span>Story 3: Offline Reader</span></a>
+                <a href="story4.html" class="module-tab"><span>Story 4: AI Feedback</span></a>
+                <a href="story5.html" class="module-tab"><span>Story 5: Express API</span></a>
+                <a href="story6.html" class="module-tab"><span>Story 6: Offline List</span></a>
+                <a href="story7.html" class="module-tab"><span>Story 7: Book Browsing</span></a>
+                <a href="story8.html" class="module-tab"><span>Story 8: Data Model</span></a>
+                <a href="story9.html" class="module-tab"><span>Story 9: Progress Sync</span></a>
+                <a href="story10.html" class="module-tab"><span>Story 10: Data Integration</span></a>
+                <a href="story11.html" class="module-tab"><span>Story 11: Enhanced NLP</span></a>
+                <a href="story12.html" class="module-tab"><span>Story 12: Organization Pro</span></a>
+                <a href="story13.html" class="module-tab"><span>Story 13: Digital Library</span></a>
+                <a href="story14.html" class="module-tab"><span>Story 14: Search & Filter</span></a>
+                <a href="story15.html" class="module-tab"><span>Story 15: Offline Reader Pro</span></a>
+                <a href="story16.html" class="module-tab"><span>Story 16: Catalog Manager</span></a>
+                <a href="story17.html" class="module-tab"><span>Story 17: Auto Progress Sync</span></a>
+                <a href="story18.html" class="module-tab"><span>Story 18: Offline Catalog</span></a>
+                <a href="story19.html" class="module-tab"><span>Story 19: Multilingual i18n</span></a>
+                <a href="story20.html" class="module-tab"><span>Story 20: Admin Dashboard</span></a>
+                <a href="story21.html" class="module-tab"><span>Story 21: Production NLP API</span></a>
+                <a href="story22.html" class="module-tab"><span>Story 22: Book Browsing</span></a>
+                <a href="story23.html" class="module-tab"><span>Story 23: Material Search</span></a>
+                <a href="story25.html" class="module-tab"><span>Story 25: Book Editing & Audit</span></a>
+                <a href="story26.html" class="module-tab"><span>Story 26: Paginated Library</span></a>
+                <a href="story27.html" class="module-tab"><span>Story 27: Hugging Face NLP</span></a>
+                <a href="story28.html" class="module-tab active"><span>Story 28: Explanation Display</span></a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content" style="max-width: 1280px; margin: 2rem auto; padding: 0 1.5rem;">
+        <!-- Hero Section -->
+        <section class="s28-hero-section">
+            <h1 style="font-size: 2.2rem; font-weight: 800; margin-bottom: 0.5rem;">
+                💡 Responsive AI Explanation Display & Rating Feedback
+            </h1>
+            <p style="font-size: 1.05rem; opacity: 0.9;">
+                Display explanations inside responsive Modal Popups or Collapsible Sidebars with Helpful / Not Helpful rating controls and backend feedback analytics.
+            </p>
+        </section>
+
+        <!-- Display Mode Control Bar -->
+        <section class="s19-lang-bar">
+            <div style="font-size: 0.9rem; font-weight: 700; color: var(--s28-text-muted);">
+                Select Explanation Display Container Mode:
+            </div>
+            <div style="display: flex; gap: 0.5rem;">
+                <button id="s28BtnModeModal" class="s19-lang-btn active" onclick="window.story28App.setDisplayMode('modal')">🔲 Modal Window</button>
+                <button id="s28BtnModeSidebar" class="s19-lang-btn" onclick="window.story28App.setDisplayMode('sidebar')">➡️ Collapsible Sidebar</button>
+            </div>
+        </section>
+
+        <!-- Sample Textbook Passages Grid -->
+        <section class="s19-playground-grid">
+            <div class="s19-card">
+                <span class="s20-tag-chip">Class 8 Science</span>
+                <h3 style="font-size: 1.1rem; font-weight: 700; margin: 0.5rem 0;">सौर ऊर्जा एवं नवीकरणीय स्रोत</h3>
+                <p style="font-size: 0.9rem; color: var(--s28-text-muted); line-height: 1.5; margin-bottom: 1rem;">
+                    "सौर सेल सूर्य के प्रकाश को सीधे विद्युत ऊर्जा में परिवर्तित करते हैं..."
+                </p>
+                <button class="s13-btn-action" style="background: var(--s28-primary);" onclick="window.story28App.triggerExplanation('सौर ऊर्जा एवं नवीकरणीय स्रोत', 'सौर सेल सूर्य के प्रकाश को सीधे विद्युत ऊर्जा में परिवर्तित करते हैं')">
+                    💡 Request AI Explanation
+                </button>
+            </div>
+
+            <div class="s19-card">
+                <span class="s20-tag-chip">Class 9 Mathematics</span>
+                <h3 style="font-size: 1.1rem; font-weight: 700; margin: 0.5rem 0;">Pythagorean Theorem & Geometry</h3>
+                <p style="font-size: 0.9rem; color: var(--s28-text-muted); line-height: 1.5; margin-bottom: 1rem;">
+                    "In a right-angled triangle, the square of the hypotenuse side is equal to the sum of squares of the other two sides..."
+                </p>
+                <button class="s13-btn-action" style="background: var(--s28-primary);" onclick="window.story28App.triggerExplanation('Pythagorean Theorem', 'In a right-angled triangle, the square of the hypotenuse is equal to the sum of squares of the other two sides')">
+                    💡 Request AI Explanation
+                </button>
+            </div>
+        </section>
+
+        <!-- Model Approval Rating Analytics -->
+        <section class="s19-card" style="margin-top: 2rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <h3 style="font-size: 1.1rem; font-weight: 700;">📊 AI Model Explanation Helpfulness Analytics</h3>
+                    <p style="font-size: 0.88rem; color: var(--s28-text-muted);">Real-time rating approval score calculated from student feedback.</p>
+                </div>
+                <div id="s28ValApproval" style="font-size: 2.2rem; font-weight: 800; color: #10b981;">
+                    96%
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal Container -->
+    <div id="s28ModalBackdrop" class="s16-modal-backdrop">
+        <div class="s16-modal-card" style="max-width: 520px;">
+            <div class="s16-modal-header">
+                <h3 id="s28ExpTitle" style="font-size: 1.15rem; font-weight: 700;">💡 AI Explanation</h3>
+                <button class="s14-btn-close" onclick="window.story28App.closeContainer()">✕</button>
+            </div>
+            <form id="s28FeedbackForm">
+                <div class="s16-modal-body">
+                    <p id="s28ExpBody" style="font-size: 0.95rem; line-height: 1.6; color: var(--s28-text-main); margin-bottom: 1.25rem;"></p>
+
+                    <div style="border-top: 1px solid var(--s28-border); padding-top: 1rem;">
+                        <label class="s16-form-label" style="margin-bottom: 0.5rem;">Was this explanation helpful?</label>
+                        <div style="display: flex; gap: 0.75rem; margin-bottom: 1rem;">
+                            <button type="button" id="s28BtnHelpful" class="s28-rating-btn">👍 Helpful</button>
+                            <button type="button" id="s28BtnNotHelpful" class="s28-rating-btn">👎 Not Helpful</button>
+                        </div>
+
+                        <div class="s16-form-field">
+                            <label class="s16-form-label">Optional Comments / Suggestions</label>
+                            <textarea id="s28CommentInput" class="s16-form-input" style="height: 70px; resize: none;" maxlength="250" placeholder="Tell us how we can make this explanation even better..."></textarea>
+                        </div>
+                    </div>
+                </div>
+                <div style="padding: 1.25rem 1.5rem; border-top: 1px solid var(--s28-border); display: flex; justify-content: flex-end; gap: 0.75rem;">
+                    <button type="button" class="s15-btn-icon" onclick="window.story28App.closeContainer()">Close</button>
+                    <button type="submit" class="s13-btn-action" style="background: var(--s28-primary);">Submit Rating & Feedback</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Collapsible Right Sidebar Container -->
+    <aside id="s28SidebarDrawer" class="s28-sidebar-drawer">
+        <div class="s16-modal-header" style="border-bottom: 1px solid var(--s28-border); padding: 1.25rem;">
+            <h3 style="font-size: 1.15rem; font-weight: 700;">💡 AI Explanation Sidebar</h3>
+            <button class="s14-btn-close" onclick="window.story28App.closeContainer()">✕</button>
+        </div>
+        <div style="padding: 1.25rem; flex: 1; overflow-y: auto;">
+            <p style="font-size: 0.95rem; line-height: 1.6; color: var(--s28-text-main);">
+                Explanations appear in this right sidebar drawer for distraction-free textbook reading.
+            </p>
+        </div>
+    </aside>
+
+    <script src="story28-app.js"></script>
+</body>
+</html>
