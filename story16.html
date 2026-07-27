@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Story 16: Edit & Delete Book Catalog Module | Rural School Digital Library</title>
+    <meta name="description" content="Edit book metadata, role-based access control (Student, Teacher, Librarian), delete confirmation dialogs, instant zero-reload updates, and REST API integration.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700&family=Fira+Code:wght@500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="story2-styles.css">
+    <link rel="stylesheet" href="story3-styles.css">
+    <link rel="stylesheet" href="story4-styles.css">
+    <link rel="stylesheet" href="story5-styles.css">
+    <link rel="stylesheet" href="story6-styles.css">
+    <link rel="stylesheet" href="story7-styles.css">
+    <link rel="stylesheet" href="story8-styles.css">
+    <link rel="stylesheet" href="story9-styles.css">
+    <link rel="stylesheet" href="story10-styles.css">
+    <link rel="stylesheet" href="story11-styles.css">
+    <link rel="stylesheet" href="story12-styles.css">
+    <link rel="stylesheet" href="story13-styles.css">
+    <link rel="stylesheet" href="story14-styles.css">
+    <link rel="stylesheet" href="story15-styles.css">
+    <link rel="stylesheet" href="story16-styles.css">
+</head>
+<body>
+    <!-- Top Navigation Bar -->
+    <header class="top-nav">
+        <div class="nav-container">
+            <div class="brand-group">
+                <div class="brand-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                        <path d="M12 6v6"></path>
+                        <path d="M9 9h6"></path>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-title">ज्ञानगंगा Digital Lib</span>
+                    <span class="brand-subtitle">Rural School Resource Management System</span>
+                </div>
+            </div>
+
+            <!-- Module Navigation Tabs -->
+            <nav class="module-nav-tabs">
+                <a href="index.html" class="module-tab"><span>Story 1: Edit & Delete</span></a>
+                <a href="story2.html" class="module-tab"><span>Story 2: Organization</span></a>
+                <a href="story3.html" class="module-tab"><span>Story 3: Offline Reader</span></a>
+                <a href="story4.html" class="module-tab"><span>Story 4: AI Feedback</span></a>
+                <a href="story5.html" class="module-tab"><span>Story 5: Express API</span></a>
+                <a href="story6.html" class="module-tab"><span>Story 6: Offline List</span></a>
+                <a href="story7.html" class="module-tab"><span>Story 7: Book Browsing</span></a>
+                <a href="story8.html" class="module-tab"><span>Story 8: Data Model</span></a>
+                <a href="story9.html" class="module-tab"><span>Story 9: Progress Sync</span></a>
+                <a href="story10.html" class="module-tab"><span>Story 10: Data Integration</span></a>
+                <a href="story11.html" class="module-tab"><span>Story 11: Enhanced NLP</span></a>
+                <a href="story12.html" class="module-tab"><span>Story 12: Organization Pro</span></a>
+                <a href="story13.html" class="module-tab"><span>Story 13: Digital Library</span></a>
+                <a href="story14.html" class="module-tab"><span>Story 14: Search & Filter</span></a>
+                <a href="story15.html" class="module-tab"><span>Story 15: Offline Reader Pro</span></a>
+                <a href="story16.html" class="module-tab active"><span>Story 16: Catalog Manager</span></a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content" style="max-width: 1280px; margin: 2rem auto; padding: 0 1.5rem;">
+        <!-- Hero Section -->
+        <section class="s16-hero-section">
+            <h1 style="font-size: 2.2rem; font-weight: 800; margin-bottom: 0.5rem;">
+                📚 Edit & Delete Resource Catalog
+            </h1>
+            <p style="font-size: 1.05rem; opacity: 0.9;">
+                Manage digital library assets, update book metadata, and delete obsolete entries with role-based access control and instant zero-reload dashboard updates.
+            </p>
+        </section>
+
+        <!-- Role Selector & Status Bar -->
+        <section class="s16-control-bar">
+            <div class="s16-role-indicator">
+                <span id="s16RoleBadgeText">⚙️ Librarian/Admin View (Full Access)</span>
+            </div>
+
+            <div style="display: flex; gap: 0.75rem; align-items: center;">
+                <label style="font-size: 0.88rem; font-weight: 700; color: var(--s16-text-muted);">Switch Role:</label>
+                <select id="s16RoleSelect" class="s16-form-input" style="padding: 0.45rem 0.75rem; min-width: 200px;">
+                    <option value="librarian">⚙️ Librarian / Admin (Full Access)</option>
+                    <option value="teacher">👩‍🏫 Teacher (Edit Access)</option>
+                    <option value="student">🎓 Student (Read-Only)</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- Catalog Grid Container -->
+        <section id="s16CatalogGrid" class="s13-books-grid" aria-label="Manageable Catalog Grid">
+            <!-- Rendered by story16-app.js -->
+        </section>
+    </main>
+
+    <!-- Edit Book Modal Backdrop -->
+    <div id="s16EditModalBackdrop" class="s16-modal-backdrop">
+        <div class="s16-modal-card">
+            <div class="s16-modal-header">
+                <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--s16-text-main);">✏️ Edit Book Metadata</h3>
+                <button class="s14-btn-close" onclick="window.story16App.closeModals()">✕</button>
+            </div>
+            <form id="s16EditForm">
+                <div class="s16-modal-body">
+                    <div class="s16-form-field">
+                        <label class="s16-form-label">Book Title</label>
+                        <input type="text" id="s16EditTitle" class="s16-form-input" required minlength="3" />
+                    </div>
+                    <div class="s16-form-field">
+                        <label class="s16-form-label">Author Name</label>
+                        <input type="text" id="s16EditAuthor" class="s16-form-input" required />
+                    </div>
+                    <div class="s16-form-field">
+                        <label class="s16-form-label">Category</label>
+                        <select id="s16EditCategory" class="s16-form-input">
+                            <option value="Science">Science</option>
+                            <option value="Mathematics">Mathematics</option>
+                            <option value="Environmental">Environmental</option>
+                            <option value="Literature">Literature</option>
+                            <option value="Language">Language</option>
+                            <option value="History">History</option>
+                            <option value="Technology">Technology</option>
+                            <option value="Agriculture">Agriculture</option>
+                            <option value="Biography">Biography</option>
+                        </select>
+                    </div>
+                    <div class="s16-form-field">
+                        <label class="s16-form-label">Language</label>
+                        <select id="s16EditLanguage" class="s16-form-input">
+                            <option value="hi">Hindi (hi)</option>
+                            <option value="en">English (en)</option>
+                            <option value="mr">Marathi (mr)</option>
+                            <option value="bn">Bengali (bn)</option>
+                        </select>
+                    </div>
+                    <div class="s16-form-field">
+                        <label class="s16-form-label">Short Description</label>
+                        <textarea id="s16EditDesc" class="s16-form-input" style="height: 80px; resize: none;"></textarea>
+                    </div>
+                    <div class="s16-form-field">
+                        <label class="s16-form-label">Cover Image URL</label>
+                        <input type="url" id="s16EditCover" class="s16-form-input" required />
+                    </div>
+                </div>
+                <div style="padding: 1.25rem 1.5rem; border-top: 1px solid var(--s16-border); display: flex; justify-content: flex-end; gap: 0.75rem;">
+                    <button type="button" class="s15-btn-icon" onclick="window.story16App.closeModals()">Cancel</button>
+                    <button type="submit" class="s13-btn-action">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal Backdrop -->
+    <div id="s16DeleteModalBackdrop" class="s16-modal-backdrop">
+        <div class="s16-modal-card" style="max-width: 440px;">
+            <div class="s16-modal-header" style="background: #fef2f2; border-color: #fecaca;">
+                <h3 style="font-size: 1.15rem; font-weight: 700; color: #991b1b;">🗑️ Confirm Permanent Delete</h3>
+                <button class="s14-btn-close" onclick="window.story16App.closeModals()">✕</button>
+            </div>
+            <div class="s16-modal-body">
+                <p style="font-size: 0.95rem; color: var(--s16-text-main); line-height: 1.5;">
+                    Are you sure you want to delete <strong id="s16DeleteBookTitle">this book</strong> permanently from the digital library catalog?
+                </p>
+                <p style="font-size: 0.85rem; color: #dc2626; font-weight: 600;">
+                    ⚠️ This action cannot be undone.
+                </p>
+            </div>
+            <div style="padding: 1.25rem 1.5rem; border-top: 1px solid var(--s16-border); display: flex; justify-content: flex-end; gap: 0.75rem;">
+                <button type="button" class="s15-btn-icon" onclick="window.story16App.closeModals()">Cancel</button>
+                <button type="button" class="s16-btn-danger" onclick="window.story16App.confirmDelete()">Delete Permanently</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="story16-app.js"></script>
+</body>
+</html>

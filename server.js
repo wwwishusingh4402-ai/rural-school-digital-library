@@ -537,14 +537,87 @@ app.post('/api/v1/nlp/explanation-feedback', (req, res) => {
     }
 });
 
+// STORY 16 ENHANCEMENT: Edit & Delete Book REST API Endpoints
+app.put('/api/v1/books/:id', (req, res) => {
+    try {
+        const { id } = req.params;
+        const { title, author, category, language, shortDesc, coverImage, role = 'teacher' } = req.body;
+
+        if (role === 'student') {
+            return res.status(403).json({
+                success: false,
+                error: 'FORBIDDEN',
+                message: 'Access Denied: Students do not have permission to edit book metadata.'
+            });
+        }
+
+        const idx = ENHANCED_BOOKS_CATALOG.findIndex(b => b.id === id);
+        if (idx === -1) {
+            return res.status(404).json({ success: false, error: 'NOT_FOUND', message: 'Book not found.' });
+        }
+
+        if (!title || title.trim().length < 3) {
+            return res.status(400).json({ success: false, error: 'VALIDATION_ERROR', message: 'Title must be at least 3 characters long.' });
+        }
+
+        ENHANCED_BOOKS_CATALOG[idx] = {
+            ...ENHANCED_BOOKS_CATALOG[idx],
+            title: title.trim(),
+            author: (author || ENHANCED_BOOKS_CATALOG[idx].author).trim(),
+            category: category || ENHANCED_BOOKS_CATALOG[idx].category,
+            language: language || ENHANCED_BOOKS_CATALOG[idx].language,
+            shortDesc: (shortDesc || ENHANCED_BOOKS_CATALOG[idx].shortDesc).trim(),
+            coverImage: coverImage || ENHANCED_BOOKS_CATALOG[idx].coverImage,
+            lastModified: new Date().toISOString()
+        };
+
+        console.log(`[Book Updated] ID: ${id} | Title: "${title}" by Role: ${role}`);
+        return res.status(200).json({ success: true, message: 'Book metadata updated successfully.', book: ENHANCED_BOOKS_CATALOG[idx] });
+    } catch (err) {
+        return res.status(500).json({ success: false, error: err.message });
+    }
+});
+
+app.delete('/api/v1/books/:id', (req, res) => {
+    try {
+        const { id } = req.params;
+        const role = req.headers['x-user-role'] || req.query.role || 'admin';
+
+        if (role === 'student') {
+            return res.status(403).json({
+                success: false,
+                error: 'FORBIDDEN',
+                message: 'Access Denied: Students cannot delete books from the library catalog.'
+            });
+        }
+
+        const idx = ENHANCED_BOOKS_CATALOG.findIndex(b => b.id === id);
+        if (idx === -1) {
+            return res.status(404).json({ success: false, error: 'NOT_FOUND', message: 'Book not found.' });
+        }
+
+        const deletedBook = ENHANCED_BOOKS_CATALOG.splice(idx, 1)[0];
+        console.log(`[Book Deleted] ID: ${id} | Title: "${deletedBook.title}" by Role: ${role}`);
+
+        return res.status(200).json({
+            success: true,
+            message: `Book "${deletedBook.title}" deleted permanently.`,
+            deletedId: id
+        });
+    } catch (err) {
+        return res.status(500).json({ success: false, error: err.message });
+    }
+});
+
 // Start Express Server
 app.listen(PORT, () => {
     console.log(`=======================================================`);
     console.log(`🚀 Rural School Digital Lib - Express API Server`);
     console.log(`📡 Listening at http://localhost:${PORT}`);
     console.log(` Endpoints:`);
-    console.log(`   - GET  http://localhost:${PORT}/api/v1/health`);
-    console.log(`   - GET  http://localhost:${PORT}/api/v1/search (Story 14 Multi-Criteria Search)`);
-    console.log(`   - POST http://localhost:${PORT}/api/v1/nlp/explanation-feedback (Story 14 AI Feedback)`);
+    console.log(`   - GET    http://localhost:${PORT}/api/v1/health`);
+    console.log(`   - GET    http://localhost:${PORT}/api/v1/books`);
+    console.log(`   - PUT    http://localhost:${PORT}/api/v1/books/:id (Story 16 Edit)`);
+    console.log(`   - DELETE http://localhost:${PORT}/api/v1/books/:id (Story 16 Delete)`);
     console.log(`=======================================================`);
 });
