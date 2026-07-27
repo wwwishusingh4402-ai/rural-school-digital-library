@@ -1,0 +1,77 @@
+/* STORY 21 STYLES: Production Hugging Face NLP Explanation API */
+
+:root {
+    --s21-primary: #10b981;
+    --s21-primary-hover: #059669;
+    --s21-bg-card: #ffffff;
+    --s21-border: #a7f3d0;
+    --s21-text-main: #0f172a;
+    --s21-text-muted: #64748b;
+    --s21-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="dark"] {
+    --s21-bg-card: #1e293b;
+    --s21-border: #064e3b;
+    --s21-text-main: #f8fafc;
+    --s21-text-muted: #94a3b8;
+}
+
+.s21-hero-section {
+    background: linear-gradient(135deg, #064e3b 0%, #10b981 100%);
+    color: #ffffff;
+    padding: 2.5rem 2rem;
+    border-radius: 16px;
+    margin-bottom: 2rem;
+    box-shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.35);
+}
+
+.s21-status-banner {
+    background: var(--s21-bg-card);
+    border: 1px solid var(--s21-border);
+    padding: 1.25rem;
+    border-radius: 12px;
+    margin-bottom: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: var(--s21-shadow);
+}
+
+.s21-playground-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.s21-card {
+    background: var(--s21-bg-card);
+    border: 1px solid var(--s21-border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: var(--s21-shadow);
+}
+
+.s21-code-block {
+    background: #0f172a;
+    color: #38bdf8;
+    padding: 1rem;
+    border-radius: 8px;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.85rem;
+    overflow-x: auto;
+    max-height: 280px;
+}
+
+.s21-badge-hit {
+    background: rgba(16, 185, 129, 0.15);
+    color: #10b981;
+    border: 1px solid rgba(16, 185, 129, 0.4);
+    font-size: 0.75rem;
+    font-weight: 800;
+    padding: 0.25rem 0.6rem;
+    border-radius: 20px;
+}
