@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Story 13: Digital Library Book Browsing & Low-Bandwidth Mode | Rural School Digital Library</title>
+    <meta name="description" content="Clean grid layout, low-bandwidth mode compression, multi-language support (Hindi, English, Marathi, Bengali), skeleton loaders, and lazy loading.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700&family=Fira+Code:wght@500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="story2-styles.css">
+    <link rel="stylesheet" href="story3-styles.css">
+    <link rel="stylesheet" href="story4-styles.css">
+    <link rel="stylesheet" href="story5-styles.css">
+    <link rel="stylesheet" href="story6-styles.css">
+    <link rel="stylesheet" href="story7-styles.css">
+    <link rel="stylesheet" href="story8-styles.css">
+    <link rel="stylesheet" href="story9-styles.css">
+    <link rel="stylesheet" href="story10-styles.css">
+    <link rel="stylesheet" href="story11-styles.css">
+    <link rel="stylesheet" href="story12-styles.css">
+    <link rel="stylesheet" href="story13-styles.css">
+</head>
+<body>
+    <!-- Top Navigation Bar -->
+    <header class="top-nav">
+        <div class="nav-container">
+            <div class="brand-group">
+                <div class="brand-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                        <path d="M12 6v6"></path>
+                        <path d="M9 9h6"></path>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-title">ज्ञानगंगा Digital Lib</span>
+                    <span class="brand-subtitle">Rural School Resource Management System</span>
+                </div>
+            </div>
+
+            <!-- Module Navigation Tabs -->
+            <nav class="module-nav-tabs">
+                <a href="index.html" class="module-tab"><span>Story 1: Edit & Delete</span></a>
+                <a href="story2.html" class="module-tab"><span>Story 2: Organization</span></a>
+                <a href="story3.html" class="module-tab"><span>Story 3: Offline Reader</span></a>
+                <a href="story4.html" class="module-tab"><span>Story 4: AI Feedback</span></a>
+                <a href="story5.html" class="module-tab"><span>Story 5: Express API</span></a>
+                <a href="story6.html" class="module-tab"><span>Story 6: Offline List</span></a>
+                <a href="story7.html" class="module-tab"><span>Story 7: Book Browsing</span></a>
+                <a href="story8.html" class="module-tab"><span>Story 8: Data Model</span></a>
+                <a href="story9.html" class="module-tab"><span>Story 9: Progress Sync</span></a>
+                <a href="story10.html" class="module-tab"><span>Story 10: Data Integration</span></a>
+                <a href="story11.html" class="module-tab"><span>Story 11: Enhanced NLP</span></a>
+                <a href="story12.html" class="module-tab"><span>Story 12: Organization Pro</span></a>
+                <a href="story13.html" class="module-tab active"><span>Story 13: Digital Library</span></a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content" style="max-width: 1280px; margin: 2rem auto; padding: 0 1.5rem;">
+        <!-- Hero Banner -->
+        <section class="s13-hero-section">
+            <div class="s13-hero-content">
+                <h1 class="s13-hero-title" id="s13Title">
+                    📖 Digital Library Catalog
+                </h1>
+                <p class="s13-hero-subtitle" id="s13Subtitle">
+                    Browse and discover digital books optimized for low-bandwidth rural school environments with skeleton loaders, response caching, lazy image loading, and instant multilingual support.
+                </p>
+            </div>
+        </section>
+
+        <!-- Search & Control Bar -->
+        <section class="s13-controls-bar">
+            <div class="s13-search-box">
+                <svg class="s13-search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <input type="text" id="s13SearchInput" class="s13-search-input" placeholder="Search books by title, author, or keyword..." />
+            </div>
+
+            <div class="s13-filter-group">
+                <select id="s13CategorySelect" class="s13-select" aria-label="Filter Category">
+                    <option value="all">📚 All Categories</option>
+                    <option value="Science">🔬 Science</option>
+                    <option value="Mathematics">📐 Mathematics</option>
+                    <option value="Environmental">🌱 Environmental</option>
+                    <option value="Literature">📖 Literature</option>
+                    <option value="Language">🔤 Language</option>
+                    <option value="History">🏛️ History</option>
+                    <option value="Technology">💻 Technology</option>
+                    <option value="Agriculture">🌾 Agriculture</option>
+                    <option value="Biography">👤 Biography</option>
+                </select>
+
+                <select id="s13LanguageSelect" class="s13-select" aria-label="Filter Book Language">
+                    <option value="all">🌐 All Book Languages</option>
+                    <option value="hi">Hindi (हिंदी)</option>
+                    <option value="en">English</option>
+                    <option value="mr">Marathi (मराठी)</option>
+                    <option value="bn">Bengali (বাংলা)</option>
+                </select>
+
+                <select id="s13UiLangSelect" class="s13-select" aria-label="Interface Language">
+                    <option value="en">🇺🇸 English UI</option>
+                    <option value="hi">🇮🇳 हिंदी UI</option>
+                    <option value="mr">🇮🇳 मराठी UI</option>
+                    <option value="bn">🇮🇳 বাংলা UI</option>
+                </select>
+
+                <select id="s13RoleSelect" class="s13-select" aria-label="User Role">
+                    <option value="student">🎓 Student View</option>
+                    <option value="teacher">👩‍🏫 Teacher View</option>
+                    <option value="admin">⚙️ Admin View</option>
+                </select>
+
+                <label class="s13-toggle-badge" for="s13LowBandwidthToggle">
+                    <input type="checkbox" id="s13LowBandwidthToggle" />
+                    <span id="s13LowBandwidthText">⚡ Low-Bandwidth Mode</span>
+                </label>
+            </div>
+        </section>
+
+        <!-- Books Grid Container -->
+        <section id="s13BooksGrid" class="s13-books-grid" aria-label="Digital Books Collection">
+            <!-- Rendered by story13-app.js -->
+        </section>
+
+        <!-- Pagination Bar -->
+        <section id="s13PaginationBar" class="s13-pagination-bar" aria-label="Catalog Pagination">
+            <!-- Rendered by story13-app.js -->
+        </section>
+    </main>
+
+    <script src="story13-app.js"></script>
+</body>
+</html>

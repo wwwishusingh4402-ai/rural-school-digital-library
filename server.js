@@ -375,6 +375,71 @@ app.get('/api/v1/progress/all', async (req, res) => {
     } catch (error) { return res.status(500).json({ success: false, error: error.message }); }
 });
 
+// STORY 13 ENHANCEMENT: Books API with Low-Bandwidth Compression & Pagination
+const SAMPLE_BOOKS_CATALOG = [
+    { id: 'b1', title: 'विज्ञान ज्ञान - भाग १ (Science Discoveries)', author: 'डाॅ. ए.पी.जे. अब्दुल कलाम', category: 'Science', language: 'hi', pageCount: 140, level: 'Class 5-8', coverImage: 'https://images.unsplash.com/photo-1532012197267-da84d127e765?auto=format&fit=crop&w=400&q=75', shortDesc: 'Explore foundational science, solar system concepts, and physics for rural school students in simple Hindi.' },
+    { id: 'b2', title: 'Basic Mathematics & Logic', author: 'Srinivasa Ramanujan Inst.', category: 'Mathematics', language: 'en', pageCount: 180, level: 'Class 6-10', coverImage: 'https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=400&q=75', shortDesc: 'Interactive arithmetic, fractions, geometry principles, and problem solving step-by-step.' },
+    { id: 'b3', title: 'पर्यावरण एवं जैव विविधता (Environment)', author: 'सुनीता नारायण', category: 'Environmental', language: 'hi', pageCount: 110, level: 'Class 3-7', coverImage: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=400&q=75', shortDesc: 'Understanding trees, clean water, recycling, and rural ecology conservation in North India.' },
+    { id: 'b4', title: 'आनंदकथा: पंचतंत्र की कहानियां', author: 'विष्णु शर्मा', category: 'Literature', language: 'hi', pageCount: 95, level: 'Class 1-5', coverImage: 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=400&q=75', shortDesc: 'Timeless Panchatantra moral fables retold in simple language with colorful illustrations.' },
+    { id: 'b5', title: 'English Grammar & Vocabulary Companion', author: 'Prof. R. K. Sharma', category: 'Language', language: 'en', pageCount: 160, level: 'Class 5-10', coverImage: 'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=400&q=75', shortDesc: 'Essential verbs, sentence formation, spoken English practice, and daily vocabulary building.' },
+    { id: 'b6', title: 'भारतीय इतिहास परिचय (Indian History)', author: 'प्रो. रोमिला थापर', category: 'History', language: 'hi', pageCount: 220, level: 'Class 8-12', coverImage: 'https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=400&q=75', shortDesc: 'Ancient civilisations, freedom movement, national heroes, and cultural heritage of India.' },
+    { id: 'b7', title: 'डिजिटल साक्षरता मार्गदर्शिका (Digital Literacy)', author: 'ग्रामीण शिक्षा मिशन', category: 'Technology', language: 'hi', pageCount: 130, level: 'All Classes', coverImage: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=400&q=75', shortDesc: 'Computer basics, internet safety, smartphone utility, and e-learning resources for students.' },
+    { id: 'b8', title: 'मराठी भाषा आणि व्याकरण (Marathi Grammar)', author: 'वीणा देशपांडे', category: 'Language', language: 'mr', pageCount: 145, level: 'Class 4-8', coverImage: 'https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=400&q=75', shortDesc: 'मराठी व्याकरण, शब्दसंपदा, आणि सुलभ निबंध लेखन पद्धती.' },
+    { id: 'b9', title: 'বাংলা সহজ পাঠ (Bengali Sahaj Path)', author: 'रवीन्द्रनाथ टैगोर', category: 'Literature', language: 'bn', pageCount: 105, level: 'Class 1-4', coverImage: 'https://images.unsplash.com/photo-1476275466078-4007374efbbe?auto=format&fit=crop&w=400&q=75', shortDesc: 'ছোটদের সহজ পাঠ, সুন্দর ব্যাকরণ ও বর্ণ পরিচয় গল্প।' },
+    { id: 'b10', title: 'Health, Sanitation & Solar Energy', author: 'National Rural Health Council', category: 'Health', language: 'en', pageCount: 125, level: 'Class 6-10', coverImage: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=400&q=75', shortDesc: 'Hygiene practices, nutrition for young children, clean solar light setup, and community health.' },
+    { id: 'b11', title: 'कृषि विज्ञान और मृदा स्वास्थ्य (Agriculture Science)', author: 'डाॅ. एम. एस. स्वामीनाथन संस्थान', category: 'Agriculture', language: 'hi', pageCount: 175, level: 'Class 7-12', coverImage: 'https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=400&q=75', shortDesc: 'Crop rotation, organic farming techniques, rainfall forecasting, and modern soil testing.' },
+    { id: 'b12', title: 'Stories of Great Indian Scientists', author: 'Dr. Vikram Sarabhai Foundation', category: 'Biography', language: 'en', pageCount: 150, level: 'Class 5-10', coverImage: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=400&q=75', shortDesc: 'Inspiring life journeys of Homi Bhabha, C.V. Raman, J.C. Bose, and Kalpana Chawla.' }
+];
+
+app.get('/api/v1/books', (req, res) => {
+    let { page = 1, limit = 6, category = 'all', language = 'all', q = '', lowData = 'false' } = req.query;
+    page = parseInt(page, 10) || 1;
+    limit = parseInt(limit, 10) || 6;
+    let filtered = [...SAMPLE_BOOKS_CATALOG];
+
+    if (category !== 'all') {
+        filtered = filtered.filter(b => b.category.toLowerCase() === category.toLowerCase());
+    }
+    if (language !== 'all') {
+        filtered = filtered.filter(b => b.language.toLowerCase() === language.toLowerCase());
+    }
+    if (q.trim()) {
+        const query = q.trim().toLowerCase();
+        filtered = filtered.filter(b =>
+            b.title.toLowerCase().includes(query) ||
+            b.author.toLowerCase().includes(query) ||
+            b.shortDesc.toLowerCase().includes(query)
+        );
+    }
+
+    const totalCount = filtered.length;
+    const totalPages = Math.ceil(totalCount / limit) || 1;
+    const startIndex = (page - 1) * limit;
+    const paginatedBooks = filtered.slice(startIndex, startIndex + limit);
+
+    // If lowData requested, send lightweight SVG/placeholder data URI
+    const processedBooks = paginatedBooks.map(book => {
+        if (lowData === 'true') {
+            return {
+                ...book,
+                coverImage: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="300" height="400" viewBox="0 0 300 400"><rect width="100%" height="100%" fill="%232c3e50"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="%23ffffff" font-size="18" font-family="sans-serif">📖 Low Bandwidth</text></svg>'
+            };
+        }
+        return book;
+    });
+
+    res.setHeader('Cache-Control', 'public, max-age=300');
+    return res.json({
+        success: true,
+        page,
+        limit,
+        totalCount,
+        totalPages,
+        lowDataMode: lowData === 'true',
+        books: processedBooks
+    });
+});
+
 // Start Express Server
 app.listen(PORT, () => {
     console.log(`=======================================================`);
@@ -383,7 +448,6 @@ app.listen(PORT, () => {
     console.log(` Endpoints:`);
     console.log(`   - GET  http://localhost:${PORT}/api/v1/health`);
     console.log(`   - POST http://localhost:${PORT}/api/v1/nlp/explain`);
-    console.log(`   - POST http://localhost:${PORT}/api/v1/nlp/explain-v2 (Story 11 Enhanced)`);
-    console.log(`   - GET  http://localhost:${PORT}/api/v1/nlp/cache-stats`);
+    console.log(`   - GET  http://localhost:${PORT}/api/v1/books (Story 13 Catalog & Low Bandwidth)`);
     console.log(`=======================================================`);
 });
