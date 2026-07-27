@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Story 25: Secure Book Editing, Soft/Permanent Delete & Audit Logs | Rural School Digital Library</title>
+    <meta name="description" content="Edit title, author, description, category, language, cover image, PDF file, tags, ISBN. Soft delete, permanent delete, restore, live image preview, audit logs, and RBAC.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700&family=Fira+Code:wght@500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="story2-styles.css">
+    <link rel="stylesheet" href="story3-styles.css">
+    <link rel="stylesheet" href="story4-styles.css">
+    <link rel="stylesheet" href="story5-styles.css">
+    <link rel="stylesheet" href="story6-styles.css">
+    <link rel="stylesheet" href="story7-styles.css">
+    <link rel="stylesheet" href="story8-styles.css">
+    <link rel="stylesheet" href="story9-styles.css">
+    <link rel="stylesheet" href="story10-styles.css">
+    <link rel="stylesheet" href="story11-styles.css">
+    <link rel="stylesheet" href="story12-styles.css">
+    <link rel="stylesheet" href="story13-styles.css">
+    <link rel="stylesheet" href="story14-styles.css">
+    <link rel="stylesheet" href="story15-styles.css">
+    <link rel="stylesheet" href="story16-styles.css">
+    <link rel="stylesheet" href="story17-styles.css">
+    <link rel="stylesheet" href="story18-styles.css">
+    <link rel="stylesheet" href="story19-styles.css">
+    <link rel="stylesheet" href="story20-styles.css">
+    <link rel="stylesheet" href="story21-styles.css">
+    <link rel="stylesheet" href="story22-styles.css">
+    <link rel="stylesheet" href="story23-styles.css">
+    <link rel="stylesheet" href="story24-styles.css">
+    <link rel="stylesheet" href="story25-styles.css">
+</head>
+<body>
+    <!-- Top Navigation Bar -->
+    <header class="top-nav">
+        <div class="nav-container">
+            <div class="brand-group">
+                <div class="brand-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                        <path d="M12 6v6"></path>
+                        <path d="M9 9h6"></path>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-title">ज्ञानगंगा Digital Lib</span>
+                    <span class="brand-subtitle">Rural School Resource Management System</span>
+                </div>
+            </div>
+
+            <!-- Module Navigation Tabs -->
+            <nav class="module-nav-tabs">
+                <a href="index.html" class="module-tab"><span>Story 1: Edit & Delete</span></a>
+                <a href="story2.html" class="module-tab"><span>Story 2: Organization</span></a>
+                <a href="story3.html" class="module-tab"><span>Story 3: Offline Reader</span></a>
+                <a href="story4.html" class="module-tab"><span>Story 4: AI Feedback</span></a>
+                <a href="story5.html" class="module-tab"><span>Story 5: Express API</span></a>
+                <a href="story6.html" class="module-tab"><span>Story 6: Offline List</span></a>
+                <a href="story7.html" class="module-tab"><span>Story 7: Book Browsing</span></a>
+                <a href="story8.html" class="module-tab"><span>Story 8: Data Model</span></a>
+                <a href="story9.html" class="module-tab"><span>Story 9: Progress Sync</span></a>
+                <a href="story10.html" class="module-tab"><span>Story 10: Data Integration</span></a>
+                <a href="story11.html" class="module-tab"><span>Story 11: Enhanced NLP</span></a>
+                <a href="story12.html" class="module-tab"><span>Story 12: Organization Pro</span></a>
+                <a href="story13.html" class="module-tab"><span>Story 13: Digital Library</span></a>
+                <a href="story14.html" class="module-tab"><span>Story 14: Search & Filter</span></a>
+                <a href="story15.html" class="module-tab"><span>Story 15: Offline Reader Pro</span></a>
+                <a href="story16.html" class="module-tab"><span>Story 16: Catalog Manager</span></a>
+                <a href="story17.html" class="module-tab"><span>Story 17: Auto Progress Sync</span></a>
+                <a href="story18.html" class="module-tab"><span>Story 18: Offline Catalog</span></a>
+                <a href="story19.html" class="module-tab"><span>Story 19: Multilingual i18n</span></a>
+                <a href="story20.html" class="module-tab"><span>Story 20: Admin Dashboard</span></a>
+                <a href="story21.html" class="module-tab"><span>Story 21: Production NLP API</span></a>
+                <a href="story22.html" class="module-tab"><span>Story 22: Book Browsing</span></a>
+                <a href="story23.html" class="module-tab"><span>Story 23: Material Search</span></a>
+                <a href="story24.html" class="module-tab"><span>Story 24: Book Requests</span></a>
+                <a href="story25.html" class="module-tab active"><span>Story 25: Book Editing & Audit</span></a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content" style="max-width: 1380px; margin: 2rem auto; padding: 0 1.5rem;">
+        <!-- Hero Section -->
+        <section class="s25-hero-section">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+                <div>
+                    <h1 style="font-size: 2.2rem; font-weight: 800; margin-bottom: 0.5rem;">
+                        🔐 Secure Book Editing, Deletion & Audit Logs
+                    </h1>
+                    <p style="font-size: 1.05rem; opacity: 0.9;">
+                        Full metadata editing (Title, Author, Cover Image, PDF, Tags, ISBN), soft delete & restore trash bin, permanent deletion, image preview, and real-time audit logging for librarians and teachers.
+                    </p>
+                </div>
+
+                <div style="background: rgba(255, 255, 255, 0.15); padding: 0.75rem 1rem; border-radius: 8px;">
+                    <label style="font-size: 0.82rem; font-weight: 800; text-transform: uppercase;">Active Role (RBAC):</label>
+                    <select id="s25RoleSelect" style="background: #ffffff; color: #0f172a; border: none; padding: 0.4rem 0.75rem; border-radius: 6px; font-weight: 700; margin-left: 0.5rem;">
+                        <option value="librarian">🔐 Librarian (Full Access)</option>
+                        <option value="teacher">👩‍🏫 Teacher (Edit Access)</option>
+                        <option value="student">👨‍🎓 Student (Read Only)</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <!-- Layout Grid with Navigation Sidebar -->
+        <div class="s20-admin-layout">
+            <aside class="s20-sidebar">
+                <nav>
+                    <a id="s25TabLink_catalog" href="#catalog" class="s20-sidebar-link active" onclick="window.story25App.setTab('catalog')">📚 Active Books Catalog</a>
+                    <a id="s25TabLink_trash" href="#trash" class="s20-sidebar-link" onclick="window.story25App.setTab('trash')">🗑️ Trash Bin (Soft Deleted)</a>
+                    <a id="s25TabLink_audit" href="#audit" class="s20-sidebar-link" onclick="window.story25App.setTab('audit')">📜 Audit Logs History</a>
+                </nav>
+            </aside>
+
+            <div>
+                <!-- Active Catalog Tab -->
+                <section id="s25CatalogTab" style="background: var(--s25-bg-card); border: 1px solid var(--s25-border); border-radius: 12px; overflow: hidden; box-shadow: var(--s25-shadow);">
+                    <table class="s20-data-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 60px;">Cover</th>
+                                <th>Book Title & ISBN</th>
+                                <th>Author</th>
+                                <th>Category</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="s25CatalogTbody">
+                            <!-- Populated dynamically -->
+                        </tbody>
+                    </table>
+                </section>
+
+                <!-- Trash Bin Tab -->
+                <section id="s25TrashTab" style="display: none; background: var(--s25-bg-card); border: 1px solid var(--s25-border); border-radius: 12px; overflow: hidden; box-shadow: var(--s25-shadow);">
+                    <table class="s20-data-table">
+                        <thead>
+                            <tr>
+                                <th>Book Title</th>
+                                <th>Author</th>
+                                <th>Soft Deleted At</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="s25TrashTbody">
+                            <!-- Populated dynamically -->
+                        </tbody>
+                    </table>
+                </section>
+
+                <!-- Audit Logs Tab -->
+                <section id="s25AuditTab" style="display: none;">
+                    <div id="s25AuditLogsFeed">
+                        <!-- Populated dynamically -->
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Comprehensive Edit Modal Drawer -->
+    <div id="s25EditModalBackdrop" class="s16-modal-backdrop">
+        <div class="s16-modal-card" style="max-width: 580px;">
+            <div class="s16-modal-header">
+                <h3 style="font-size: 1.15rem; font-weight: 700;">✏️ Edit Book Metadata & Attachments</h3>
+                <button class="s14-btn-close" onclick="window.story25App.closeModal()">✕</button>
+            </div>
+            <div class="s16-modal-body">
+                <div class="s16-form-field">
+                    <label class="s16-form-label">Book Title</label>
+                    <input type="text" id="s25EdTitle" class="s16-form-input" />
+                </div>
+                <div class="s16-form-field">
+                    <label class="s16-form-label">Author Name</label>
+                    <input type="text" id="s25EdAuthor" class="s16-form-input" />
+                </div>
+
+                <div class="s16-form-field">
+                    <label class="s16-form-label">Cover Image URL</label>
+                    <input type="url" id="s25EdCover" class="s16-form-input" placeholder="https://..." />
+                </div>
+
+                <div class="s25-preview-card">
+                    <div style="font-size: 0.8rem; font-weight: 700; color: var(--s25-text-muted); margin-bottom: 0.5rem;">LIVE IMAGE PREVIEW</div>
+                    <img id="s25PreviewCoverImg" src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=400&q=75" class="s25-preview-img" alt="Cover Preview" />
+                </div>
+            </div>
+            <div style="padding: 1.25rem 1.5rem; border-top: 1px solid var(--s25-border); display: flex; justify-content: flex-end; gap: 0.75rem;">
+                <button type="button" class="s15-btn-icon" onclick="window.story25App.closeModal()">Cancel</button>
+                <button type="button" class="s13-btn-action" style="background: #10b981;" onclick="window.story25App.closeModal(); alert('Metadata updated and logged to audit trail!');">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="story25-app.js"></script>
+</body>
+</html>

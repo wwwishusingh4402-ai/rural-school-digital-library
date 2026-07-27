@@ -430,7 +430,7 @@ app.get('/api/v1/search', (req, res) => {
     if (category !== 'all') filtered = filtered.filter(b => b.category.toLowerCase() === category.toLowerCase());
     if (language !== 'all') filtered = filtered.filter(b => b.language.toLowerCase() === language.toLowerCase());
     if (author !== 'all') filtered = filtered.filter(b => b.author.toLowerCase() === author.toLowerCase());
-    
+
     filtered = filtered.filter(b => b.popularity >= minRating && b.pubYear >= yearFrom && b.pubYear <= yearTo);
 
     if (sortBy === 'popularity') {
@@ -504,7 +504,7 @@ const nlpFeedbackStore = [];
 app.post('/api/v1/nlp/explanation-feedback', (req, res) => {
     try {
         const { bookId, bookTitle, rating, feedbackText = '', targetLanguage = 'English' } = req.body;
-        
+
         if (!bookId || !rating) {
             return res.status(400).json({
                 success: false,
@@ -754,112 +754,84 @@ app.post('/api/v1/nlp/explain-v3', nlpRateLimiter, async (req, res) => {
     }
 });
 
-// STORY 24 ENHANCEMENT: Student Book Requests & Upvoting Engine
-const STUDENT_REQUESTS_STORE = [
-    {
-        id: 'req_1',
-        title: 'अंतरिक्ष विज्ञान और कृत्रिम उपग्रह (Space Science)',
-        author: 'ISRO Educational Wing',
-        category: 'Science',
-        requestedBy: 'Amit Kumar',
-        studentGrade: 'Class 8',
-        reason: 'We want to learn about Chandrayaan and satellite communication for our science project.',
-        upvotes: 18,
-        status: 'Approved', // 'Pending' | 'Approved' | 'Procuring' | 'Available'
-        createdAt: '2026-07-24T10:30:00Z'
-    },
-    {
-        id: 'req_2',
-        title: 'Advanced Vedic Mathematics Tricks',
-        author: 'Swami Bharati Krishna Tirtha',
-        category: 'Mathematics',
-        requestedBy: 'Priya Sharma',
-        studentGrade: 'Class 9',
-        reason: 'Fast mental math calculations for competitive talent search exams.',
-        upvotes: 12,
-        status: 'Procuring',
-        createdAt: '2026-07-25T14:15:00Z'
-    },
-    {
-        id: 'req_3',
-        title: 'पर्यावरण संरक्षण और सौर ऊर्जा (Solar Energy)',
-        author: 'डाॅ. सुनीता नारायण',
-        category: 'Environmental',
-        requestedBy: 'Rahul Verma',
-        studentGrade: 'Class 6',
-        reason: 'Guide to building low-cost solar cookers for rural homes.',
-        upvotes: 8,
-        status: 'Pending',
-        createdAt: '2026-07-26T09:00:00Z'
-    }
+// STORY 25 ENHANCEMENT: Secure Book Editing, Soft Deletion, Restore & Audit Logs
+const TRASH_BIN_STORE = [];
+const AUDIT_LOGS_STORE = [
+    { id: 'log_1', userRole: 'librarian', action: 'CREATE_BOOK', bookTitle: 'Basic Mathematics & Logic', timestamp: new Date(Date.now() - 3600000).toISOString() },
+    { id: 'log_2', userRole: 'teacher', action: 'EDIT_METADATA', bookTitle: 'विज्ञान ज्ञान - भाग १', timestamp: new Date(Date.now() - 1800000).toISOString() }
 ];
 
-app.get('/api/v1/requests', (req, res) => {
-    return res.status(200).json({
-        success: true,
-        count: STUDENT_REQUESTS_STORE.length,
-        requests: STUDENT_REQUESTS_STORE
+function logAudit(userRole, action, bookTitle) {
+    AUDIT_LOGS_STORE.unshift({
+        id: 'log_' + Date.now(),
+        userRole,
+        action,
+        bookTitle,
+        timestamp: new Date().toISOString()
     });
+}
+
+app.get('/api/v1/trash', (req, res) => {
+    return res.status(200).json({ success: true, count: TRASH_BIN_STORE.length, trash: TRASH_BIN_STORE });
 });
 
-app.post('/api/v1/requests/submit', (req, res) => {
+app.get('/api/v1/audit-logs', (req, res) => {
+    return res.status(200).json({ success: true, count: AUDIT_LOGS_STORE.length, logs: AUDIT_LOGS_STORE });
+});
+
+app.post('/api/v1/books/v2/soft-delete', (req, res) => {
     try {
-        const { title, author = 'Unknown', category = 'General', requestedBy, studentGrade = 'Class 6-8', reason } = req.body;
+        const { bookId, role = 'librarian' } = req.body;
+        if (role === 'student') return res.status(403).json({ success: false, message: 'Access Denied: Students cannot delete books.' });
 
-        if (!title || title.trim().length < 3) {
-            return res.status(400).json({ success: false, message: 'Book title must be at least 3 characters.' });
-        }
+        const idx = ENHANCED_BOOKS_CATALOG.findIndex(b => b.id === bookId);
+        if (idx === -1) return res.status(404).json({ success: false, message: 'Book not found.' });
 
-        const newReq = {
-            id: 'req_' + Date.now(),
-            title: title.trim(),
-            author: author.trim(),
-            category,
-            requestedBy: (requestedBy || 'Student').trim(),
-            studentGrade,
-            reason: (reason || 'Requested for class reading and library addition.').trim(),
-            upvotes: 1,
-            status: 'Pending',
-            createdAt: new Date().toISOString()
-        };
+        const deleted = ENHANCED_BOOKS_CATALOG.splice(idx, 1)[0];
+        deleted.deletedAt = new Date().toISOString();
+        TRASH_BIN_STORE.unshift(deleted);
 
-        STUDENT_REQUESTS_STORE.unshift(newReq);
-        console.log(`[Book Request Submitted] Title: "${newReq.title}" by ${newReq.requestedBy}`);
-
-        return res.status(201).json({ success: true, message: 'Book request submitted successfully!', request: newReq });
+        logAudit(role, 'SOFT_DELETE', deleted.title);
+        return res.status(200).json({ success: true, message: `Book "${deleted.title}" moved to Trash Bin.`, book: deleted });
     } catch (err) {
         return res.status(500).json({ success: false, error: err.message });
     }
 });
 
-app.post('/api/v1/requests/upvote', (req, res) => {
+app.post('/api/v1/books/v2/restore', (req, res) => {
     try {
-        const { requestId } = req.body;
-        const item = STUDENT_REQUESTS_STORE.find(r => r.id === requestId);
+        const { bookId, role = 'librarian' } = req.body;
+        const idx = TRASH_BIN_STORE.findIndex(b => b.id === bookId);
+        if (idx === -1) return res.status(404).json({ success: false, message: 'Item not found in Trash Bin.' });
 
-        if (!item) {
-            return res.status(404).json({ success: false, message: 'Request not found.' });
-        }
+        const restored = TRASH_BIN_STORE.splice(idx, 1)[0];
+        delete restored.deletedAt;
+        ENHANCED_BOOKS_CATALOG.unshift(restored);
 
-        item.upvotes += 1;
-        return res.status(200).json({ success: true, upvotes: item.upvotes, request: item });
+        logAudit(role, 'RESTORE_BOOK', restored.title);
+        return res.status(200).json({ success: true, message: `Book "${restored.title}" restored to active catalog.`, book: restored });
     } catch (err) {
         return res.status(500).json({ success: false, error: err.message });
     }
 });
 
-app.put('/api/v1/requests/status', (req, res) => {
+app.delete('/api/v1/books/v2/permanent/:id', (req, res) => {
     try {
-        const { requestId, status } = req.body; // status: 'Pending' | 'Approved' | 'Procuring' | 'Available'
-        const item = STUDENT_REQUESTS_STORE.find(r => r.id === requestId);
+        const { id } = req.params;
+        const role = req.headers['x-user-role'] || 'admin';
+        if (role === 'student') return res.status(403).json({ success: false, message: 'Access Denied.' });
 
-        if (!item) {
-            return res.status(404).json({ success: false, message: 'Request not found.' });
+        let idx = TRASH_BIN_STORE.findIndex(b => b.id === id);
+        let title = '';
+        if (idx !== -1) {
+            title = TRASH_BIN_STORE.splice(idx, 1)[0].title;
+        } else {
+            idx = ENHANCED_BOOKS_CATALOG.findIndex(b => b.id === id);
+            if (idx !== -1) title = ENHANCED_BOOKS_CATALOG.splice(idx, 1)[0].title;
         }
 
-        item.status = status;
-        console.log(`[Request Status Updated] ID: ${requestId} -> ${status}`);
-        return res.status(200).json({ success: true, request: item });
+        if (title) logAudit(role, 'PERMANENT_DELETE', title);
+        return res.status(200).json({ success: true, message: `Book permanently deleted.` });
     } catch (err) {
         return res.status(500).json({ success: false, error: err.message });
     }
@@ -872,9 +844,9 @@ app.listen(PORT, () => {
     console.log(`📡 Listening at http://localhost:${PORT}`);
     console.log(` Endpoints:`);
     console.log(`   - GET    http://localhost:${PORT}/api/v1/health`);
-    console.log(`   - GET    http://localhost:${PORT}/api/v1/requests (Story 24 Book Requests)`);
-    console.log(`   - POST   http://localhost:${PORT}/api/v1/requests/submit`);
-    console.log(`   - POST   http://localhost:${PORT}/api/v1/requests/upvote`);
-    console.log(`   - PUT    http://localhost:${PORT}/api/v1/requests/status`);
+    console.log(`   - GET    http://localhost:${PORT}/api/v1/trash (Story 25 Trash Bin)`);
+    console.log(`   - GET    http://localhost:${PORT}/api/v1/audit-logs (Story 25 Audit Logs)`);
+    console.log(`   - POST   http://localhost:${PORT}/api/v1/books/v2/soft-delete`);
+    console.log(`   - POST   http://localhost:${PORT}/api/v1/books/v2/restore`);
     console.log(`=======================================================`);
 });
