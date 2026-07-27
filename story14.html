@@ -160,6 +160,43 @@
         </section>
     </main>
 
+    <!-- AI Explanation Slide-out Sidebar Modal -->
+    <div id="s14AiSidebarBackdrop" class="s14-sidebar-backdrop">
+        <aside id="s14AiSidebar" class="s14-ai-sidebar" aria-label="AI Book Explanation">
+            <div class="s14-sidebar-header">
+                <div>
+                    <span class="s14-ai-badge">🤖 AI Explanation</span>
+                    <h2 id="s14SidebarBookTitle" style="font-size: 1.15rem; font-weight: 700; color: var(--s14-text-main); margin-top: 0.25rem;">Book Title</h2>
+                </div>
+                <button class="s14-btn-close" onclick="window.story14App.closeAiSidebar()">✕</button>
+            </div>
+
+            <div class="s14-sidebar-body">
+                <div id="s14AiLoadingState" style="text-align: center; padding: 3rem 1rem; display: none;">
+                    <div class="s14-spinner"></div>
+                    <p style="color: var(--s14-text-muted); margin-top: 1rem; font-size: 0.95rem;">Generating AI Explanation & Context...</p>
+                </div>
+
+                <div id="s14AiContent" class="s14-ai-content">
+                    <!-- Populated dynamically -->
+                </div>
+
+                <!-- Rating & Feedback Section -->
+                <div id="s14FeedbackSection" class="s14-feedback-card" style="display: none;">
+                    <h4 style="font-size: 0.95rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--s14-text-main);">Was this explanation helpful?</h4>
+                    <div class="s14-rating-buttons">
+                        <button id="s14BtnHelpful" class="s14-rate-btn" onclick="window.story14App.selectRating('helpful')">👍 Helpful</button>
+                        <button id="s14BtnNotHelpful" class="s14-rate-btn" onclick="window.story14App.selectRating('not_helpful')">👎 Not Helpful</button>
+                    </div>
+                    <textarea id="s14FeedbackText" class="s14-feedback-textarea" placeholder="Optional written feedback or suggestions..."></textarea>
+                    <button class="s13-btn-action" style="width: 100%; justify-content: center; margin-top: 0.75rem;" onclick="window.story14App.submitAiFeedback()">
+                        Submit Feedback
+                    </button>
+                </div>
+            </div>
+        </aside>
+    </div>
+
     <script src="story14-app.js"></script>
 </body>
 </html>

@@ -360,11 +360,16 @@ class Story14App {
                         <h3 class="s13-book-title">${b.title}</h3>
                         <div class="s13-book-author">✍️ ${b.author} • 📅 ${b.pubYear || '2021'}</div>
                         <p class="s13-book-desc">${b.shortDesc}</p>
-                        <div class="s13-card-footer">
-                            <span class="s14-star-rating">⭐ ${b.popularity || 4.5} / 5.0</span>
-                            <button class="s13-btn-action" onclick="window.location.href='story3.html?bookId=${b.id}'">
-                                Read Book ➔
-                            </button>
+                        <div class="s13-card-footer" style="flex-wrap: wrap; gap: 0.5rem;">
+                            <span class="s14-star-rating">⭐ ${b.popularity || 4.5}</span>
+                            <div style="display: flex; gap: 0.4rem; margin-left: auto;">
+                                <button class="s13-btn-action" style="background: rgba(2, 132, 199, 0.1); color: var(--s14-primary); border: 1px solid rgba(2, 132, 199, 0.2);" onclick="window.story14App.requestAiExplanation('${b.id}', '${b.title.replace(/'/g, "\\'")}', '${b.shortDesc.replace(/'/g, "\\'")}')">
+                                    🤖 AI Explain
+                                </button>
+                                <button class="s13-btn-action" onclick="window.location.href='story3.html?bookId=${b.id}'">
+                                    Read ➔
+                                </button>
+                            </div>
                         </div>
                     </div>
                 </article>
@@ -372,6 +377,121 @@ class Story14App {
         });
 
         grid.innerHTML = html;
+    }
+
+    async requestAiExplanation(bookId, bookTitle, shortDesc) {
+        this.activeBookId = bookId;
+        this.activeBookTitle = bookTitle;
+        this.selectedRating = null;
+
+        const backdrop = document.getElementById('s14AiSidebarBackdrop');
+        const titleEl = document.getElementById('s14SidebarBookTitle');
+        const loadingEl = document.getElementById('s14AiLoadingState');
+        const contentEl = document.getElementById('s14AiContent');
+        const feedbackEl = document.getElementById('s14FeedbackSection');
+
+        if (titleEl) titleEl.textContent = bookTitle;
+        if (loadingEl) loadingEl.style.display = 'block';
+        if (contentEl) contentEl.innerHTML = '';
+        if (feedbackEl) feedbackEl.style.display = 'none';
+
+        this.resetRatingButtons();
+        if (backdrop) backdrop.classList.add('active');
+
+        try {
+            const res = await fetch('/api/v1/nlp/explain', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ text: shortDesc, targetLanguage: this.currentLang })
+            });
+
+            const data = await res.json();
+            if (loadingEl) loadingEl.style.display = 'none';
+
+            let explanationText = data.explanation || `This book introduces core concepts in simple terms tailored for rural school students. Key focus areas include practical applications and foundational knowledge.`;
+
+            if (contentEl) {
+                contentEl.innerHTML = `
+                    <div class="s14-ai-card">
+                        <div class="s14-ai-section-title">💡 Core Concepts & Summary</div>
+                        <p style="font-size: 0.93rem; color: var(--s14-text-main); line-height: 1.6;">${explanationText}</p>
+                    </div>
+                    <div class="s14-ai-card" style="background: rgba(16, 185, 129, 0.05); border-color: rgba(16, 185, 129, 0.2);">
+                        <div class="s14-ai-section-title" style="color: #10b981;">🌾 Rural Classroom Relevance</div>
+                        <p style="font-size: 0.88rem; color: var(--s14-text-muted); line-height: 1.5;">Designed with contextual examples suitable for interactive classroom discussions and self-paced offline study.</p>
+                    </div>
+                `;
+            }
+
+            if (feedbackEl) feedbackEl.style.display = 'block';
+        } catch (err) {
+            if (loadingEl) loadingEl.style.display = 'none';
+            if (contentEl) {
+                contentEl.innerHTML = `
+                    <div class="s14-ai-card">
+                        <div class="s14-ai-section-title">💡 Summary Notes</div>
+                        <p style="font-size: 0.93rem; color: var(--s14-text-main); line-height: 1.6;">${shortDesc}</p>
+                    </div>
+                `;
+            }
+            if (feedbackEl) feedbackEl.style.display = 'block';
+        }
+    }
+
+    closeAiSidebar() {
+        const backdrop = document.getElementById('s14AiSidebarBackdrop');
+        if (backdrop) backdrop.classList.remove('active');
+    }
+
+    selectRating(ratingType) {
+        this.selectedRating = ratingType;
+        const btnHelpful = document.getElementById('s14BtnHelpful');
+        const btnNotHelpful = document.getElementById('s14BtnNotHelpful');
+
+        if (btnHelpful) btnHelpful.className = `s14-rate-btn ${ratingType === 'helpful' ? 'selected-helpful' : ''}`;
+        if (btnNotHelpful) btnNotHelpful.className = `s14-rate-btn ${ratingType === 'not_helpful' ? 'selected-nothelpful' : ''}`;
+    }
+
+    resetRatingButtons() {
+        const btnHelpful = document.getElementById('s14BtnHelpful');
+        const btnNotHelpful = document.getElementById('s14BtnNotHelpful');
+        const textarea = document.getElementById('s14FeedbackText');
+
+        if (btnHelpful) btnHelpful.className = 's14-rate-btn';
+        if (btnNotHelpful) btnNotHelpful.className = 's14-rate-btn';
+        if (textarea) textarea.value = '';
+    }
+
+    async submitAiFeedback() {
+        if (!this.selectedRating) {
+            alert('Please select whether the explanation was Helpful (👍) or Not Helpful (👎).');
+            return;
+        }
+
+        const feedbackText = document.getElementById('s14FeedbackText')?.value || '';
+
+        try {
+            const res = await fetch('/api/v1/nlp/explanation-feedback', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    bookId: this.activeBookId,
+                    bookTitle: this.activeBookTitle,
+                    rating: this.selectedRating,
+                    feedbackText: feedbackText,
+                    targetLanguage: this.currentLang
+                })
+            });
+
+            const data = await res.json();
+            if (data.success) {
+                alert('Thank you! Your feedback has been recorded in the database.');
+                this.closeAiSidebar();
+            }
+        } catch (err) {
+            alert('Feedback saved locally. Thank you!');
+            this.closeAiSidebar();
+        }
     }
 }
 

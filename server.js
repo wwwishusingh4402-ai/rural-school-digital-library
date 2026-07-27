@@ -498,6 +498,45 @@ app.get('/api/v1/books', (req, res) => {
     });
 });
 
+// In-Memory Storage for AI Explanation Ratings & Feedback
+const nlpFeedbackStore = [];
+
+app.post('/api/v1/nlp/explanation-feedback', (req, res) => {
+    try {
+        const { bookId, bookTitle, rating, feedbackText = '', targetLanguage = 'English' } = req.body;
+        
+        if (!bookId || !rating) {
+            return res.status(400).json({
+                success: false,
+                error: 'VALIDATION_ERROR',
+                message: 'Fields "bookId" and "rating" (Helpful / Not Helpful) are required.'
+            });
+        }
+
+        const feedbackEntry = {
+            id: 'fb_' + Date.now(),
+            bookId,
+            bookTitle: bookTitle || 'Unknown Book',
+            rating, // 'helpful' or 'not_helpful'
+            feedbackText: feedbackText.trim(),
+            targetLanguage,
+            createdAt: new Date().toISOString()
+        };
+
+        nlpFeedbackStore.push(feedbackEntry);
+        console.log(`[AI Feedback Saved] Book: "${bookTitle}" | Rating: ${rating} | Feedback: "${feedbackText}"`);
+
+        return res.status(200).json({
+            success: true,
+            message: 'Feedback submitted successfully. Thank you!',
+            totalFeedbackCount: nlpFeedbackStore.length,
+            entry: feedbackEntry
+        });
+    } catch (err) {
+        return res.status(500).json({ success: false, error: err.message });
+    }
+});
+
 // Start Express Server
 app.listen(PORT, () => {
     console.log(`=======================================================`);
@@ -506,5 +545,6 @@ app.listen(PORT, () => {
     console.log(` Endpoints:`);
     console.log(`   - GET  http://localhost:${PORT}/api/v1/health`);
     console.log(`   - GET  http://localhost:${PORT}/api/v1/search (Story 14 Multi-Criteria Search)`);
+    console.log(`   - POST http://localhost:${PORT}/api/v1/nlp/explanation-feedback (Story 14 AI Feedback)`);
     console.log(`=======================================================`);
 });
