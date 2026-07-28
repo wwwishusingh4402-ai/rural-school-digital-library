@@ -56,7 +56,43 @@ const BookSchema = new mongoose.Schema({
         type: String,
         default: ''
     },
+    coverUrl: {
+        type: String,
+        default: ''
+    },
     shortDesc: {
+        type: String,
+        default: ''
+    },
+    description: {
+        type: String,
+        default: ''
+    },
+    totalCopies: {
+        type: Number,
+        default: 5
+    },
+    availableCopies: {
+        type: Number,
+        default: 5
+    },
+    grade: {
+        type: String,
+        default: 'Primary (Class 1-5)'
+    },
+    format: {
+        type: String,
+        default: 'Physical Book'
+    },
+    status: {
+        type: String,
+        default: 'Available'
+    },
+    tags: {
+        type: [String],
+        default: []
+    },
+    lastUpdated: {
         type: String,
         default: ''
     },

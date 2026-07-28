@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher & Educator Portal | Rural School Digital Library</title>
+    <meta name="description" content="Administrative and educator management portal for managing school digital library catalog, reviewing student requests, audit logs, and analytics.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="auth-guard.js"></script>
+</head>
+<body>
+
+    <!-- Top Navigation Header with Profile Menu -->
+    <header class="top-nav">
+        <div class="nav-container">
+            <div class="brand-group">
+                <div class="brand-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                        <path d="M12 6v6"></path>
+                        <path d="M9 9h6"></path>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-title">ज्ञानगंगा Digital Lib</span>
+                    <span class="brand-subtitle">Teacher & Librarian Portal</span>
+                </div>
+            </div>
+
+            <!-- Module Navigation Tabs for Teachers -->
+            <nav class="module-nav-tabs">
+                <a href="teacher-dashboard.html" class="module-tab active"><span>Teacher Dashboard</span></a>
+                <a href="index.html" class="module-tab"><span>Catalog Manager</span></a>
+                <a href="story20.html" class="module-tab"><span>Admin Stats</span></a>
+                <a href="story25.html" class="module-tab"><span>Book Editing & Audit</span></a>
+                <a href="story24.html" class="module-tab"><span>Student Requests</span></a>
+                <a href="story26.html" class="module-tab"><span>Paginated Library</span></a>
+                <a href="story22.html" class="module-tab"><span>Enterprise Browsing</span></a>
+            </nav>
+
+            <!-- Top Right Profile Menu -->
+            <div class="nav-user-profile-group">
+                <div class="user-profile-pill" id="userProfilePill">
+                    <img id="headerUserAvatar" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=150&q=80" alt="Avatar" class="user-avatar-img">
+                    <div class="user-info-text">
+                        <span class="user-name-text" id="headerUserName">Anita Sharma</span>
+                        <span class="user-role-tag teacher-tag" id="headerUserRole">TEACHER</span>
+                    </div>
+                    <svg class="dropdown-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </div>
+
+                <!-- Dropdown Menu -->
+                <div class="profile-dropdown-menu" id="profileDropdownMenu">
+                    <div class="dropdown-header">
+                        <strong id="dropdownName">Anita Sharma</strong>
+                        <span id="dropdownSchool">Librarian & Senior Educator</span>
+                    </div>
+                    <div class="dropdown-divider"></div>
+                    <a href="javascript:void(0)" class="dropdown-item" onclick="openProfileModal()">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                        <span>My Educator Profile</span>
+                    </a>
+                    <a href="javascript:void(0)" class="dropdown-item" onclick="alert('Settings: Theme, font size & local storage synced.')">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                        <span>System Settings</span>
+                    </a>
+                    <a href="javascript:void(0)" class="dropdown-item" onclick="alert('Help: Rural School Digital Library v4.0. Connects to offline cache & Hugging Face NLP.')">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                        <span>Educator Guide</span>
+                    </a>
+                    <div class="dropdown-divider"></div>
+                    <a href="javascript:void(0)" class="dropdown-item logout-item" onclick="window.RuralLibAuth.logout()">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                        <span>Logout</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content" style="max-width: 1280px; margin: 2rem auto; padding: 0 1.5rem;">
+        <!-- Teacher Hero Banner -->
+        <section class="dashboard-hero-banner teacher-hero">
+            <div class="hero-banner-content">
+                <span class="badge teacher-hero-badge">👩‍🏫 Educator & Librarian Management Console</span>
+                <h1 id="welcomeTeacherGreeting">Welcome, Educator!</h1>
+                <p>Manage catalog inventory, audit soft-deleted titles, review student book requests, and analyze reading statistics.</p>
+            </div>
+            <div class="hero-banner-actions">
+                <a href="index.html" class="btn btn-primary">+ Add New Resource</a>
+                <a href="story20.html" class="btn btn-outline" style="color:white; border-color:white;">📊 Admin Stats</a>
+            </div>
+        </section>
+
+        <!-- Stats Overview Grid -->
+        <section class="stats-grid" style="margin-top: 1.5rem;">
+            <div class="stat-card">
+                <div class="stat-icon icon-blue">📚</div>
+                <div class="stat-data">
+                    <span class="stat-value">28 Titles</span>
+                    <span class="stat-label">Total Catalog Resources</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon icon-green">📁</div>
+                <div class="stat-data">
+                    <span class="stat-value">8 Categories</span>
+                    <span class="stat-label">Active Learning Subjects</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon icon-purple">👥</div>
+                <div class="stat-data">
+                    <span class="stat-value">1,240 Students</span>
+                    <span class="stat-label">Active Rural Readers</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon icon-rose">🛠️</div>
+                <div class="stat-data">
+                    <span class="stat-value">4 Requests</span>
+                    <span class="stat-label">Pending Student Upvotes</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Educator Feature Shortcuts -->
+        <h2 style="font-size: 1.4rem; font-weight: 800; margin: 2.5rem 0 1rem 0;">🛠️ Educator & Administration Tools</h2>
+        <div class="dashboard-shortcut-grid">
+            <a href="index.html" class="shortcut-card">
+                <div class="shortcut-icon">✏️</div>
+                <h3>Edit & Delete Catalog</h3>
+                <p>Add new books, edit resource metadata, manage physical copies, and view audit trail logs.</p>
+                <span class="shortcut-link-text">Manage Catalog &rarr;</span>
+            </a>
+
+            <a href="story20.html" class="shortcut-card">
+                <div class="shortcut-icon">📊</div>
+                <h3>Enterprise Admin Dashboard</h3>
+                <p>High-level dashboard with resource metrics, category distribution, and system logs.</p>
+                <span class="shortcut-link-text">View Analytics &rarr;</span>
+            </a>
+
+            <a href="story25.html" class="shortcut-card">
+                <div class="shortcut-icon">🛡️</div>
+                <h3>Book Audit & Soft Delete Engine</h3>
+                <p>Perform secure soft deletion, restore archived books, and review librarian audit trails.</p>
+                <span class="shortcut-link-text">Audit Trail &rarr;</span>
+            </a>
+
+            <a href="story24.html" class="shortcut-card">
+                <div class="shortcut-icon">🙋</div>
+                <h3>Student Requests Manager</h3>
+                <p>Review student book requests, track upvotes, and approve procurement priorities.</p>
+                <span class="shortcut-link-text">Manage Requests &rarr;</span>
+            </a>
+        </div>
+    </main>
+
+    <!-- PROFILE MODAL -->
+    <div class="modal-backdrop" id="profileModalBackdrop" role="dialog" aria-modal="true">
+        <div class="modal-card modal-sm">
+            <div class="modal-header">
+                <div class="modal-title-group">
+                    <div class="modal-badge">EDUCATOR PROFILE</div>
+                    <h2 id="modalProfileName">Anita Sharma</h2>
+                    <span class="modal-subtitle" id="modalProfileEmail">teacher@school.edu.in</span>
+                </div>
+                <button class="close-modal-btn" onclick="closeProfileModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div style="text-align: center; margin-bottom: 16px;">
+                    <img id="modalProfileAvatar" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=150&q=80" style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 3px solid var(--accent-purple);">
+                </div>
+                <div style="font-size: 0.9rem; line-height: 1.8;">
+                    <div><strong>Role:</strong> Teacher / Librarian (RBAC Administrator)</div>
+                    <div><strong>School:</strong> Government Rural Secondary School</div>
+                    <div><strong>Designation:</strong> Head Librarian & Senior Educator</div>
+                    <div><strong>Admin Permissions:</strong> Read, Write, Edit, Soft Delete, Audit</div>
+                    <div><strong>Server Sync:</strong> MongoDB Mongoose Active</div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" onclick="closeProfileModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const user = window.RuralLibAuth ? window.RuralLibAuth.getUser() : null;
+            if (user) {
+                document.getElementById('welcomeTeacherGreeting').textContent = `Welcome, ${user.name}! 👩‍🏫`;
+                document.getElementById('headerUserName').textContent = user.name;
+                document.getElementById('headerUserRole').textContent = user.role.toUpperCase();
+                document.getElementById('dropdownName').textContent = user.name;
+                document.getElementById('dropdownSchool').textContent = user.gradeLevel || 'Senior Educator';
+                if (user.avatarUrl) {
+                    document.getElementById('headerUserAvatar').src = user.avatarUrl;
+                    document.getElementById('modalProfileAvatar').src = user.avatarUrl;
+                }
+                document.getElementById('modalProfileName').textContent = user.name;
+                document.getElementById('modalProfileEmail').textContent = user.email;
+            }
+
+            // Dropdown Toggle
+            const pill = document.getElementById('userProfilePill');
+            const menu = document.getElementById('profileDropdownMenu');
+            pill.addEventListener('click', (e) => {
+                e.stopPropagation();
+                menu.classList.toggle('active');
+            });
+            document.addEventListener('click', () => menu.classList.remove('active'));
+        });
+
+        function openProfileModal() {
+            document.getElementById('profileModalBackdrop').classList.add('active');
+        }
+        function closeProfileModal() {
+            document.getElementById('profileModalBackdrop').classList.remove('active');
+        }
+    </script>
+    <script src="auth-header-init.js"></script>
+</body>
+</html>

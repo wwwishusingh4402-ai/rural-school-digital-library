@@ -15,6 +15,7 @@ const Book = require('./models/Book');
 const BookRequest = require('./models/BookRequest');
 const AuditLog = require('./models/AuditLog');
 const ExplanationFeedback = require('./models/ExplanationFeedback');
+const User = require('./models/User');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -22,6 +23,34 @@ const MONGO_URI = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/rural_scho
 
 let isMongoConnected = false;
 let inMemoryProgressStore = [];
+
+// Pre-seeded Demo Users (In-Memory & MongoDB Sync)
+const DEMO_USERS = [
+    {
+        id: 'usr-student-001',
+        name: 'Aarav Kumar',
+        email: 'student@school.edu.in',
+        passwordHash: crypto.createHash('sha256').update('student123').digest('hex'),
+        role: 'student',
+        schoolName: 'Rural Public School, Saran',
+        gradeLevel: 'Class 8-B',
+        avatarUrl: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80',
+        lastLogin: new Date().toISOString()
+    },
+    {
+        id: 'usr-teacher-001',
+        name: 'Anita Sharma',
+        email: 'teacher@school.edu.in',
+        passwordHash: crypto.createHash('sha256').update('teacher123').digest('hex'),
+        role: 'teacher',
+        schoolName: 'Rural Public School, Saran',
+        gradeLevel: 'Librarian & Senior Educator',
+        avatarUrl: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=150&q=80',
+        lastLogin: new Date().toISOString()
+    }
+];
+
+let inMemoryUsers = [...DEMO_USERS];
 
 // STORY 11 ENHANCEMENT: In-Memory NLP Response Cache & Sliding-Window Rate Limiter
 const nlpExplanationCache = new Map();
@@ -41,6 +70,12 @@ mongoose.connect(MONGO_URI, {
         if (count === 0) {
             await Book.insertMany(ENHANCED_BOOKS_CATALOG);
             console.log(`[MongoDB] Seeded ${ENHANCED_BOOKS_CATALOG.length} books into database.`);
+        }
+        // Seed demo users if collection empty
+        const userCount = await User.countDocuments();
+        if (userCount === 0) {
+            await User.insertMany(DEMO_USERS);
+            console.log(`[MongoDB] Seeded ${DEMO_USERS.length} demo users (Student & Teacher).`);
         }
     } catch (e) {
         console.warn(`[MongoDB Seed Warning] ${e.message}`);
@@ -62,6 +97,149 @@ app.use((req, res, next) => {
     const timestamp = new Date().toISOString();
     console.log(`[${timestamp}] ${req.method} ${req.originalUrl}`);
     next();
+});
+
+/* ==========================================================================
+   AUTHENTICATION & USER API ENDPOINTS
+   ========================================================================== */
+
+// POST /api/v1/auth/login
+app.post('/api/v1/auth/login', async (req, res) => {
+    try {
+        const { email = '', password = '', role } = req.body;
+        const normalizedEmail = email.trim().toLowerCase();
+        const pwdHash = crypto.createHash('sha256').update(password).digest('hex');
+
+        let user = null;
+
+        if (isMongoConnected) {
+            user = await User.findOne({ email: normalizedEmail });
+        } else {
+            user = inMemoryUsers.find(u => u.email.toLowerCase() === normalizedEmail);
+        }
+
+        if (!user) {
+            return res.status(401).json({
+                success: false,
+                message: 'Invalid credentials. User with this email address was not found.'
+            });
+        }
+
+        if (user.passwordHash !== pwdHash) {
+            return res.status(401).json({
+                success: false,
+                message: 'Invalid password. Please check your credentials and try again.'
+            });
+        }
+
+        if (role && user.role !== role) {
+            return res.status(403).json({
+                success: false,
+                message: `Access denied. Account is registered as a ${user.role.toUpperCase()}, but you selected ${role.toUpperCase()}.`
+            });
+        }
+
+        const now = new Date().toISOString();
+        user.lastLogin = now;
+
+        if (isMongoConnected) {
+            await User.updateOne({ id: user.id }, { lastLogin: now });
+        }
+
+        const token = 'token_' + crypto.randomBytes(16).toString('hex');
+        const userClean = {
+            id: user.id,
+            name: user.name,
+            email: user.email,
+            role: user.role,
+            schoolName: user.schoolName || 'Government Rural School',
+            gradeLevel: user.gradeLevel || 'Class 8-A',
+            avatarUrl: user.avatarUrl || 'assets/images/user-avatar.jpg',
+            lastLogin: now
+        };
+
+        return res.json({
+            success: true,
+            message: `Welcome back, ${user.name}! Authenticated as ${user.role.toUpperCase()}.`,
+            token,
+            user: userClean
+        });
+    } catch (err) {
+        return res.status(500).json({ success: false, error: err.message });
+    }
+});
+
+// POST /api/v1/auth/register
+app.post('/api/v1/auth/register', async (req, res) => {
+    try {
+        const { name, email, password, role = 'student', schoolName, gradeLevel } = req.body;
+        if (!name || !email || !password) {
+            return res.status(400).json({ success: false, message: 'Name, Email, and Password are required.' });
+        }
+
+        const normalizedEmail = email.trim().toLowerCase();
+        const pwdHash = crypto.createHash('sha256').update(password).digest('hex');
+
+        let existing = null;
+        if (isMongoConnected) {
+            existing = await User.findOne({ email: normalizedEmail });
+        } else {
+            existing = inMemoryUsers.find(u => u.email.toLowerCase() === normalizedEmail);
+        }
+
+        if (existing) {
+            return res.status(409).json({ success: false, message: 'An account with this email address already exists. Please log in.' });
+        }
+
+        const newUserObj = {
+            id: 'usr-' + Date.now().toString().slice(-6),
+            name: name.trim(),
+            email: normalizedEmail,
+            passwordHash: pwdHash,
+            role: role === 'teacher' ? 'teacher' : 'student',
+            schoolName: schoolName || 'Government Rural Secondary School',
+            gradeLevel: gradeLevel || (role === 'teacher' ? 'Educator' : 'Class 8-A'),
+            avatarUrl: role === 'teacher' 
+                ? 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=150&q=80'
+                : 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80',
+            lastLogin: new Date().toISOString()
+        };
+
+        if (isMongoConnected) {
+            await User.create(newUserObj);
+        }
+        inMemoryUsers.unshift(newUserObj);
+
+        const token = 'token_' + crypto.randomBytes(16).toString('hex');
+        const userClean = {
+            id: newUserObj.id,
+            name: newUserObj.name,
+            email: newUserObj.email,
+            role: newUserObj.role,
+            schoolName: newUserObj.schoolName,
+            gradeLevel: newUserObj.gradeLevel,
+            avatarUrl: newUserObj.avatarUrl,
+            lastLogin: newUserObj.lastLogin
+        };
+
+        return res.status(201).json({
+            success: true,
+            message: `Account created successfully! Welcome to Rural Digital Library, ${newUserObj.name}.`,
+            token,
+            user: userClean
+        });
+    } catch (err) {
+        return res.status(500).json({ success: false, error: err.message });
+    }
+});
+
+// GET /api/v1/auth/me
+app.get('/api/v1/auth/me', (req, res) => {
+    const authHeader = req.headers.authorization || '';
+    if (!authHeader.startsWith('Bearer ')) {
+        return res.status(401).json({ success: false, message: 'Not authenticated.' });
+    }
+    return res.json({ success: true, message: 'Session valid.' });
 });
 
 // STORY 11 MIDDLEWARE: Sliding-Window Rate Limiter
@@ -508,15 +686,72 @@ app.get('/api/v1/dashboard/stats', (req, res) => {
     });
 });
 
-app.post('/api/v1/books/create', (req, res) => {
+const handleCreateBook = async (req, res) => {
     try {
-        const newBook = { id: 'b' + (ENHANCED_BOOKS_CATALOG.length + 1), ...req.body };
-        ENHANCED_BOOKS_CATALOG.push(newBook);
-        res.status(201).json({ success: true, book: newBook });
+        const body = req.body || {};
+        const bookId = body.id || `book-${Date.now().toString().slice(-6)}`;
+        
+        const coverUrl = body.coverUrl || body.coverImage || 'assets/images/science.jpg';
+        const coverImage = body.coverImage || coverUrl;
+        const description = body.description || body.shortDesc || '';
+        const shortDesc = body.shortDesc || description;
+        const totalCopies = parseInt(body.totalCopies, 10) || 5;
+        const availableCopies = parseInt(body.availableCopies, 10) ?? totalCopies;
+
+        const normalizedBook = {
+            id: bookId,
+            title: body.title || 'Untitled Resource',
+            author: body.author || 'Unknown Author',
+            isbn: body.isbn || `978-81-${Math.floor(100000 + Math.random() * 900000)}`,
+            category: body.category || 'General Literature',
+            language: body.language || 'Hindi',
+            grade: body.grade || body.level || 'Primary (Class 1-5)',
+            level: body.level || body.grade || 'Primary (Class 1-5)',
+            format: body.format || 'Physical Book',
+            totalCopies,
+            availableCopies,
+            coverUrl,
+            coverImage,
+            description,
+            shortDesc,
+            tags: Array.isArray(body.tags) ? body.tags : (body.tags ? String(body.tags).split(',').map(t => t.trim()).filter(Boolean) : []),
+            status: body.status || 'Available',
+            pubYear: body.pubYear || new Date().getFullYear(),
+            pageCount: body.pageCount || 120,
+            popularity: body.popularity || 4.5,
+            lastUpdated: new Date().toISOString(),
+            isDeleted: false
+        };
+
+        // If MongoDB is connected, save to DB
+        if (isMongoConnected) {
+            try {
+                await Book.findOneAndUpdate({ id: bookId }, normalizedBook, { upsert: true, new: true });
+            } catch (dbErr) {
+                console.warn('[MongoDB Save Book Error]', dbErr.message);
+            }
+        }
+
+        // Add / Update in memory array
+        const existingIdx = ENHANCED_BOOKS_CATALOG.findIndex(b => b.id === bookId);
+        if (existingIdx !== -1) {
+            ENHANCED_BOOKS_CATALOG[existingIdx] = normalizedBook;
+        } else {
+            ENHANCED_BOOKS_CATALOG.unshift(normalizedBook);
+        }
+
+        return res.status(201).json({
+            success: true,
+            message: 'Book created successfully and persisted.',
+            book: normalizedBook
+        });
     } catch (err) {
-        res.status(500).json({ success: false, error: err.message });
+        return res.status(500).json({ success: false, error: err.message });
     }
-});
+};
+
+app.post('/api/v1/books/create', handleCreateBook);
+app.post('/api/v1/books', handleCreateBook);
 
 app.post('/api/v1/categories/manage', (req, res) => {
     res.json({ success: true, categories: Array.from(new Set(ENHANCED_BOOKS_CATALOG.map(b => b.category))) });

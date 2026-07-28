@@ -593,13 +593,16 @@ function setupLivePreview() {
     const inputs = [
         elements.editTitle,
         elements.editAuthor,
+        elements.editIsbn,
         elements.editCategory,
         elements.editLanguage,
         elements.editGrade,
         elements.editFormat,
         elements.editTotalCopies,
         elements.editAvailableCopies,
-        elements.editCoverUrl
+        elements.editCoverUrl,
+        elements.editDescription,
+        elements.editTags
     ];
 
     inputs.forEach(input => {
@@ -611,34 +614,39 @@ function setupLivePreview() {
 }
 
 function updateLivePreviewFromForm() {
-    const title = elements.editTitle.value.trim() || 'Book Title Preview';
-    const author = elements.editAuthor.value.trim() || 'Author Name';
-    const category = elements.editCategory.value || 'General';
-    const language = elements.editLanguage.value || 'Hindi';
-    const grade = elements.editGrade.value || 'Primary (Class 1-5)';
-    const format = elements.editFormat.value || 'Physical Book';
-    const total = parseInt(elements.editTotalCopies.value, 10) || 1;
-    const available = parseInt(elements.editAvailableCopies.value, 10) || 0;
-    const cover = elements.editCoverUrl.value.trim() || 'assets/images/science.jpg';
+    const title = elements.editTitle ? elements.editTitle.value.trim() || 'Resource Title Preview' : 'Resource Title Preview';
+    const author = elements.editAuthor ? elements.editAuthor.value.trim() || 'Author Name' : 'Author Name';
+    const category = elements.editCategory ? elements.editCategory.value || 'General' : 'General';
+    const language = elements.editLanguage ? elements.editLanguage.value || 'Hindi' : 'Hindi';
+    const grade = elements.editGrade ? elements.editGrade.value || 'Primary (Class 1-5)' : 'Primary (Class 1-5)';
+    const format = elements.editFormat ? elements.editFormat.value || 'Physical Book' : 'Physical Book';
+    const total = elements.editTotalCopies ? (parseInt(elements.editTotalCopies.value, 10) || 5) : 5;
+    const available = elements.editAvailableCopies ? (parseInt(elements.editAvailableCopies.value, 10) ?? total) : 5;
+    const cover = elements.editCoverUrl ? (elements.editCoverUrl.value.trim() || 'assets/images/science.jpg') : 'assets/images/science.jpg';
+    const desc = elements.editDescription ? (elements.editDescription.value.trim() || 'Synopsis & learning objectives preview will appear here...') : 'Synopsis preview...';
 
-    elements.previewTitle.textContent = title;
-    elements.previewAuthor.textContent = `by ${author}`;
-    elements.previewCategory.textContent = category;
-    elements.previewLangBadge.textContent = language;
-    elements.previewGrade.textContent = grade;
-    elements.previewFormatBadge.textContent = format;
-    elements.previewImage.src = cover;
-
-    const stockPercent = Math.min(100, Math.round((available / total) * 100));
-    elements.previewStockText.textContent = `${available} of ${total} Available`;
-    elements.previewStockBar.style.width = `${stockPercent}%`;
+    if (elements.previewTitle) elements.previewTitle.textContent = title;
+    if (elements.previewAuthor) elements.previewAuthor.textContent = `by ${author}`;
+    if (elements.previewCategory) elements.previewCategory.textContent = category;
+    if (elements.previewLangBadge) elements.previewLangBadge.textContent = language;
+    if (elements.previewGrade) elements.previewGrade.textContent = grade;
+    if (elements.previewFormatBadge) elements.previewFormatBadge.textContent = format;
+    if (elements.previewImage) elements.previewImage.src = cover;
     
-    if (available === 0) {
-        elements.previewStockBar.className = 'progress-fill stock-out';
-    } else if (available <= 3) {
-        elements.previewStockBar.className = 'progress-fill stock-low';
-    } else {
-        elements.previewStockBar.className = 'progress-fill stock-high';
+    const previewDescEl = document.getElementById('previewDesc');
+    if (previewDescEl) previewDescEl.textContent = desc;
+
+    const stockPercent = Math.min(100, Math.round((available / Math.max(1, total)) * 100));
+    if (elements.previewStockText) elements.previewStockText.textContent = `${available} of ${total} Available`;
+    if (elements.previewStockBar) {
+        elements.previewStockBar.style.width = `${stockPercent}%`;
+        if (available === 0) {
+            elements.previewStockBar.className = 'progress-fill stock-out';
+        } else if (available <= 3) {
+            elements.previewStockBar.className = 'progress-fill stock-low';
+        } else {
+            elements.previewStockBar.className = 'progress-fill stock-high';
+        }
     }
 }
 
@@ -710,23 +718,23 @@ function closeEditModal() {
 }
 
 // Handle Form Submission (Edit / Add)
-function handleFormSubmit(event) {
+async function handleFormSubmit(event) {
     event.preventDefault();
 
     const bookId = elements.editBookId.value;
     const title = elements.editTitle.value.trim();
     const author = elements.editAuthor.value.trim();
-    const isbn = elements.editIsbn.value.trim();
+    const isbn = elements.editIsbn.value.trim() || `978-81-${Math.floor(100000 + Math.random() * 900000)}`;
     const category = elements.editCategory.value;
     const language = elements.editLanguage.value;
     const grade = elements.editGrade.value;
     const format = elements.editFormat.value;
-    const totalCopies = parseInt(elements.editTotalCopies.value, 10);
+    const totalCopies = parseInt(elements.editTotalCopies.value, 10) || 5;
     const availableCopies = parseInt(elements.editAvailableCopies.value, 10);
     const coverUrl = elements.editCoverUrl.value.trim() || 'assets/images/science.jpg';
     const description = elements.editDescription.value.trim();
     const tags = elements.editTags.value.split(',').map(t => t.trim()).filter(Boolean);
-    const status = elements.editStatus.value;
+    const status = elements.editStatus.value || 'Available';
 
     // Real-time Validation Check
     if (availableCopies > totalCopies) {
@@ -735,6 +743,8 @@ function handleFormSubmit(event) {
         return;
     }
 
+    let savedBookObj = null;
+
     if (bookId) {
         // Update Existing Book
         const index = appState.books.findIndex(b => b.id === bookId);
@@ -742,33 +752,55 @@ function handleFormSubmit(event) {
             const oldBook = appState.books[index];
             const updatedBook = {
                 ...oldBook,
-                title, author, isbn, category, language, grade, format,
-                totalCopies, availableCopies, coverUrl, description, tags, status,
+                title, author, isbn, category, language, grade, level: grade, format,
+                totalCopies, availableCopies, coverUrl, coverImage: coverUrl,
+                description, shortDesc: description, tags, status,
                 lastUpdated: new Date().toISOString()
             };
 
             appState.books[index] = updatedBook;
+            savedBookObj = updatedBook;
             logActivity('edit', `Anita Sharma edited book metadata: "${title}" (Copies: ${availableCopies}/${totalCopies})`);
             showToast(`Resource "${title}" updated successfully!`, 'success');
         }
     } else {
         // Add New Book
+        const newBookId = `book-${Date.now().toString().slice(-6)}`;
         const newBook = {
-            id: `book-${Date.now().toString().slice(-4)}`,
-            title, author, isbn, category, language, grade, format,
-            totalCopies, availableCopies, coverUrl, description, tags, status,
-            lastUpdated: new Date().toISOString()
+            id: newBookId,
+            title, author, isbn, category, language, grade, level: grade, format,
+            totalCopies, availableCopies: isNaN(availableCopies) ? totalCopies : availableCopies,
+            coverUrl, coverImage: coverUrl,
+            description, shortDesc: description, tags, status,
+            pubYear: new Date().getFullYear(), pageCount: 120, popularity: 4.8,
+            lastUpdated: new Date().toISOString(),
+            isDeleted: false
         };
 
         appState.books.unshift(newBook);
+        savedBookObj = newBook;
         logActivity('add', `Added new resource to library catalog: "${title}"`);
         showToast(`New resource "${title}" added to catalog!`, 'success');
     }
 
+    // Persist locally first
     saveStateToStorage();
     renderCatalog();
     updateHeaderStats();
     closeEditModal();
+
+    // Async push to backend Express/MongoDB server
+    if (savedBookObj) {
+        try {
+            await fetch('/api/v1/books/create', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(savedBookObj)
+            });
+        } catch (err) {
+            console.warn('[Backend Sync Warning]', err.message);
+        }
+    }
 }
 
 /* ==========================================================================
