@@ -1507,3 +1507,45 @@ button, input, select, textarea {
         padding: 16px;
     }
 }
+
+/* Scrollable Module Nav Tabs across all 28 Stories */
+.module-nav-tabs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background-color: var(--bg-surface-hover);
+    padding: 6px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+    overflow-x: auto;
+    max-width: 100%;
+    white-space: nowrap;
+    scrollbar-width: thin;
+    flex-shrink: 1;
+}
+
+.module-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: var(--radius-sm);
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    transition: all var(--transition-fast);
+    flex-shrink: 0;
+    text-decoration: none;
+}
+
+.module-tab:hover {
+    color: var(--text-primary);
+    background-color: var(--bg-surface);
+}
+
+.module-tab.active {
+    background-color: var(--bg-surface);
+    color: var(--primary-600);
+    box-shadow: var(--shadow-sm);
+}
+

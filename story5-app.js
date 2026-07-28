@@ -52,7 +52,7 @@ async function checkExpressServerHealth() {
     if (health.online) {
         story5Elements.serverHealthBadge.className = 'status-indicator online';
         story5Elements.serverHealthText.textContent = `Express API: Port 5000 Online`;
-        showToast('🚀 Story 5 Node.js/Express NLP Server Connected!', 'success');
+        showToast('🚀 Node.js/Express NLP Server Connected!', 'success');
     } else {
         story5Elements.serverHealthBadge.className = 'status-indicator low';
         story5Elements.serverHealthText.textContent = `API: Client Fallback`;

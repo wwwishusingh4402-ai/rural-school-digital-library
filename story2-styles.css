@@ -8,10 +8,18 @@
     align-items: center;
     gap: 8px;
     background-color: var(--bg-surface-hover);
-    padding: 4px;
+    padding: 6px;
     border-radius: var(--radius-md);
     border: 1px solid var(--border-color);
+    overflow-x: auto;
+    max-width: 100%;
+    white-space: nowrap;
+    scrollbar-width: thin;
+    flex-shrink: 1;
 }
+
+.module-tab {
+    flex-shrink: 0;
 
 .module-tab {
     display: inline-flex;
