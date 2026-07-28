@@ -87,6 +87,16 @@
     padding: 0;
 }
 
+/* Accessibility Keyboard Focus Rings */
+:focus-visible {
+    outline: 2px solid var(--primary-500) !important;
+    outline-offset: 3px !important;
+}
+
+button, a, input, select, textarea {
+    touch-action: manipulation;
+}
+
 body {
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     background-color: var(--bg-page);

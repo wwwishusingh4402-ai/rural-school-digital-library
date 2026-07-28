@@ -1140,6 +1140,23 @@ app.get('/api/v1/explanation/analytics', (req, res) => {
         },
         recentFeedback: EXPLANATION_FEEDBACK_STORE.slice(0, 5)
     });
+// 404 Handler for Unmatched API Endpoints
+app.use('/api/*', (req, res) => {
+    return res.status(404).json({
+        success: false,
+        error: 'API Endpoint Not Found',
+        message: `The requested endpoint ${req.originalUrl} does not exist.`
+    });
+});
+
+// Global Centralized Express Error Handling Middleware
+app.use((err, req, res, next) => {
+    console.error(`[Express Global Error] Error processing ${req.method} ${req.originalUrl}:`, err.stack || err.message);
+    return res.status(err.status || 500).json({
+        success: false,
+        error: err.name || 'InternalServerError',
+        message: err.message || 'An unexpected error occurred on the server.'
+    });
 });
 
 // Start Express Server
