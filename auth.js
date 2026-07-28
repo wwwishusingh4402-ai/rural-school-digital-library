@@ -115,11 +115,10 @@ document.addEventListener('DOMContentLoaded', () => {
         storage.setItem('rural_lib_user', JSON.stringify(user));
         storage.setItem('rural_lib_token', token);
 
-        showAuthToast(`Authenticating... Redirecting to ${user.role.toUpperCase()} Dashboard`, 'success');
+        showAuthToast(`Authenticating... Redirecting to Home Dashboard`, 'success');
 
         setTimeout(() => {
-            const destination = user.role === 'teacher' ? 'teacher-dashboard.html' : 'student-dashboard.html';
-            window.location.href = destination;
+            window.location.href = 'dashboard.html';
         }, 800);
     }
 

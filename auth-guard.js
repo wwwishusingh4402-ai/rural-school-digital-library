@@ -32,6 +32,17 @@
         return;
     }
 
+    // STRICT RBAC ROUTE GUARD FOR STUDENTS
+    const teacherOnlyPages = ['teacher-dashboard.html', 'index.html', 'story20.html', 'story25.html', 'story8.html', 'story16.html'];
+    const isTeacherOnlyPage = teacherOnlyPages.some(page => currentPath.endsWith(page) || currentPath.endsWith('/' + page));
+
+    if (currentUser && currentUser.role === 'student' && isTeacherOnlyPage) {
+        console.warn('[AuthGuard] Access Denied: Student attempting to access Teacher-only page:', currentPath);
+        alert('🔒 Access Restricted: Teacher or Librarian permissions required to access catalog administration.');
+        window.location.href = 'student-dashboard.html';
+        return;
+    }
+
     // Expose global session accessor
     window.RuralLibAuth = {
         getUser: function () {

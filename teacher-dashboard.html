@@ -3,18 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Teacher & Educator Portal | Rural School Digital Library</title>
-    <meta name="description" content="Administrative and educator management portal for managing school digital library catalog, reviewing student requests, audit logs, and analytics.">
+    <title>Teacher & Educator Console | Rural School Digital Library</title>
+    <meta name="description" content="Administrative management portal for school educators & librarians. Manage book catalog CRUD, student access, book approval requests, reports, analytics, AI tools, offline cache, and system settings.">
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
     <script src="auth-guard.js"></script>
 </head>
 <body>
 
-    <!-- Top Navigation Header with Profile Menu -->
+    <!-- Top Navigation Header -->
     <header class="top-nav">
         <div class="nav-container">
             <div class="brand-group">
@@ -28,203 +28,257 @@
                 </div>
                 <div class="brand-text">
                     <span class="brand-title">ज्ञानगंगा Digital Lib</span>
-                    <span class="brand-subtitle">Teacher & Librarian Portal</span>
-                </div>
-            </div>
-
-            <!-- Module Navigation Tabs for Teachers -->
-            <nav class="module-nav-tabs">
-                <a href="teacher-dashboard.html" class="module-tab active"><span>Teacher Dashboard</span></a>
-                <a href="index.html" class="module-tab"><span>Catalog Manager</span></a>
-                <a href="story20.html" class="module-tab"><span>Admin Stats</span></a>
-                <a href="story25.html" class="module-tab"><span>Book Editing & Audit</span></a>
-                <a href="story24.html" class="module-tab"><span>Student Requests</span></a>
-                <a href="story26.html" class="module-tab"><span>Paginated Library</span></a>
-                <a href="story22.html" class="module-tab"><span>Enterprise Browsing</span></a>
-            </nav>
-
-            <!-- Top Right Profile Menu -->
-            <div class="nav-user-profile-group">
-                <div class="user-profile-pill" id="userProfilePill">
-                    <img id="headerUserAvatar" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=150&q=80" alt="Avatar" class="user-avatar-img">
-                    <div class="user-info-text">
-                        <span class="user-name-text" id="headerUserName">Anita Sharma</span>
-                        <span class="user-role-tag teacher-tag" id="headerUserRole">TEACHER</span>
-                    </div>
-                    <svg class="dropdown-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                </div>
-
-                <!-- Dropdown Menu -->
-                <div class="profile-dropdown-menu" id="profileDropdownMenu">
-                    <div class="dropdown-header">
-                        <strong id="dropdownName">Anita Sharma</strong>
-                        <span id="dropdownSchool">Librarian & Senior Educator</span>
-                    </div>
-                    <div class="dropdown-divider"></div>
-                    <a href="javascript:void(0)" class="dropdown-item" onclick="openProfileModal()">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-                        <span>My Educator Profile</span>
-                    </a>
-                    <a href="javascript:void(0)" class="dropdown-item" onclick="alert('Settings: Theme, font size & local storage synced.')">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
-                        <span>System Settings</span>
-                    </a>
-                    <a href="javascript:void(0)" class="dropdown-item" onclick="alert('Help: Rural School Digital Library v4.0. Connects to offline cache & Hugging Face NLP.')">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
-                        <span>Educator Guide</span>
-                    </a>
-                    <div class="dropdown-divider"></div>
-                    <a href="javascript:void(0)" class="dropdown-item logout-item" onclick="window.RuralLibAuth.logout()">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
-                        <span>Logout</span>
-                    </a>
+                    <span class="brand-subtitle">Teacher & Educator Console</span>
                 </div>
             </div>
         </div>
     </header>
 
-    <main class="main-content" style="max-width: 1280px; margin: 2rem auto; padding: 0 1.5rem;">
-        <!-- Teacher Hero Banner -->
+    <main class="main-content" style="max-width: 1320px; margin: 2rem auto; padding: 0 1.5rem;">
+        
+        <!-- TEACHER HERO BANNER -->
         <section class="dashboard-hero-banner teacher-hero">
             <div class="hero-banner-content">
-                <span class="badge teacher-hero-badge">👩‍🏫 Educator & Librarian Management Console</span>
+                <span class="badge teacher-hero-badge">👩‍🏫 Educator & Administration Console</span>
                 <h1 id="welcomeTeacherGreeting">Welcome, Educator!</h1>
-                <p>Manage catalog inventory, audit soft-deleted titles, review student book requests, and analyze reading statistics.</p>
+                <p>Manage digital catalog inventory, monitor student reading metrics, approve book procurement requests, inspect AI transformer logs, and configure system RBAC settings.</p>
             </div>
             <div class="hero-banner-actions">
                 <a href="index.html" class="btn btn-primary">+ Add New Resource</a>
-                <a href="story20.html" class="btn btn-outline" style="color:white; border-color:white;">📊 Admin Stats</a>
+                <a href="story20.html" class="btn btn-outline" style="color:white; border-color:white;">📊 Reports & Analytics</a>
             </div>
         </section>
 
-        <!-- Stats Overview Grid -->
+        <!-- STATS OVERVIEW GRID -->
         <section class="stats-grid" style="margin-top: 1.5rem;">
             <div class="stat-card">
                 <div class="stat-icon icon-blue">📚</div>
                 <div class="stat-data">
                     <span class="stat-value">28 Titles</span>
-                    <span class="stat-label">Total Catalog Resources</span>
+                    <span class="stat-label">Total Catalog Textbooks</span>
                 </div>
             </div>
             <div class="stat-card">
-                <div class="stat-icon icon-green">📁</div>
+                <div class="stat-icon icon-green">👥</div>
                 <div class="stat-data">
-                    <span class="stat-value">8 Categories</span>
-                    <span class="stat-label">Active Learning Subjects</span>
+                    <span class="stat-value">1,240 Readers</span>
+                    <span class="stat-label">Active Enrolled Students</span>
                 </div>
             </div>
             <div class="stat-card">
-                <div class="stat-icon icon-purple">👥</div>
+                <div class="stat-icon icon-purple">📋</div>
                 <div class="stat-data">
-                    <span class="stat-value">1,240 Students</span>
-                    <span class="stat-label">Active Rural Readers</span>
+                    <span class="stat-value" id="pendingRequestsCount">4 Requests</span>
+                    <span class="stat-label">Pending Approval Queue</span>
                 </div>
             </div>
             <div class="stat-card">
-                <div class="stat-icon icon-rose">🛠️</div>
+                <div class="stat-icon icon-rose">⚡</div>
                 <div class="stat-data">
-                    <span class="stat-value">4 Requests</span>
-                    <span class="stat-label">Pending Student Upvotes</span>
+                    <span class="stat-value">100% Online</span>
+                    <span class="stat-label">Node API & Mongoose Active</span>
                 </div>
             </div>
         </section>
 
-        <!-- Educator Feature Shortcuts -->
-        <h2 style="font-size: 1.4rem; font-weight: 800; margin: 2.5rem 0 1rem 0;">🛠️ Educator & Administration Tools</h2>
-        <div class="dashboard-shortcut-grid">
-            <a href="index.html" class="shortcut-card">
-                <div class="shortcut-icon">✏️</div>
-                <h3>Edit & Delete Catalog</h3>
-                <p>Add new books, edit resource metadata, manage physical copies, and view audit trail logs.</p>
-                <span class="shortcut-link-text">Manage Catalog &rarr;</span>
-            </a>
+        <!-- SECTION 1: BOOK APPROVAL REQUESTS QUEUE -->
+        <section class="dashboard-section-card" style="margin-top: 2rem;" id="approvalsSection">
+            <div class="section-title-row">
+                <div class="section-title-group">
+                    <span class="section-badge">STUDENT BOOK APPROVAL REQUESTS</span>
+                    <h2>Procurement & Student Upvote Queue</h2>
+                </div>
+                <a href="story24.html" class="link-btn">Full Request Manager &rarr;</a>
+            </div>
 
-            <a href="story20.html" class="shortcut-card">
-                <div class="shortcut-icon">📊</div>
-                <h3>Enterprise Admin Dashboard</h3>
-                <p>High-level dashboard with resource metrics, category distribution, and system logs.</p>
-                <span class="shortcut-link-text">View Analytics &rarr;</span>
-            </a>
+            <div class="request-queue-list" id="approvalQueueContainer">
+                <!-- Rendered dynamically -->
+            </div>
+        </section>
 
-            <a href="story25.html" class="shortcut-card">
-                <div class="shortcut-icon">🛡️</div>
-                <h3>Book Audit & Soft Delete Engine</h3>
-                <p>Perform secure soft deletion, restore archived books, and review librarian audit trails.</p>
-                <span class="shortcut-link-text">Audit Trail &rarr;</span>
-            </a>
+        <!-- SECTION 2: STUDENT MANAGEMENT CONSOLE -->
+        <section class="dashboard-section-card" id="studentManagementSection">
+            <div class="section-title-row">
+                <div class="section-title-group">
+                    <span class="section-badge">STUDENT MANAGEMENT</span>
+                    <h2>Enrolled Student Reading Metrics & Permissions</h2>
+                </div>
+            </div>
 
-            <a href="story24.html" class="shortcut-card">
-                <div class="shortcut-icon">🙋</div>
-                <h3>Student Requests Manager</h3>
-                <p>Review student book requests, track upvotes, and approve procurement priorities.</p>
-                <span class="shortcut-link-text">Manage Requests &rarr;</span>
-            </a>
+            <div style="overflow-x: auto;">
+                <table class="data-table" style="width: 100%; border-collapse: collapse; font-size: 0.9rem;">
+                    <thead>
+                        <tr style="background: var(--bg-surface-hover); text-align: left; border-bottom: 2px solid var(--border-color);">
+                            <th style="padding: 12px 16px;">Student Name</th>
+                            <th style="padding: 12px 16px;">Email & School ID</th>
+                            <th style="padding: 12px 16px;">Class / Section</th>
+                            <th style="padding: 12px 16px;">Active Loans</th>
+                            <th style="padding: 12px 16px;">Reading Streak</th>
+                            <th style="padding: 12px 16px;">Status</th>
+                            <th style="padding: 12px 16px; text-align: right;">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentManagementTbody">
+                        <!-- Rendered by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- SECTION 3: CATEGORY MANAGER & REPORTS DUAL GRID -->
+        <div class="dashboard-dual-grid" style="margin-top: 2rem;">
+            <!-- Category Manager Card -->
+            <div class="dashboard-section-card">
+                <div class="section-badge">CATEGORIES & SUBJECT DOMAINS</div>
+                <h3 style="font-size: 1.2rem; margin: 6px 0 14px 0;">Catalog Subject Distribution</h3>
+                <div class="categories-domain-grid" style="grid-template-columns: 1fr 1fr;">
+                    <div class="category-domain-card" style="padding: 14px;">
+                        <span style="font-size: 1.5rem;">🔬</span>
+                        <strong style="font-size: 0.9rem;">Science & Nature</strong>
+                        <small style="color: var(--text-muted);">8 Textbooks</small>
+                    </div>
+                    <div class="category-domain-card" style="padding: 14px;">
+                        <span style="font-size: 1.5rem;">📐</span>
+                        <strong style="font-size: 0.9rem;">Mathematics</strong>
+                        <small style="color: var(--text-muted);">5 Textbooks</small>
+                    </div>
+                    <div class="category-domain-card" style="padding: 14px;">
+                        <span style="font-size: 1.5rem;">📖</span>
+                        <strong style="font-size: 0.9rem;">Folk Tales</strong>
+                        <small style="color: var(--text-muted);">6 Storybooks</small>
+                    </div>
+                    <div class="category-domain-card" style="padding: 14px;">
+                        <span style="font-size: 1.5rem;">🌾</span>
+                        <strong style="font-size: 0.9rem;">Agriculture</strong>
+                        <small style="color: var(--text-muted);">4 Guides</small>
+                    </div>
+                </div>
+                <a href="story2.html" class="btn btn-outline btn-sm" style="margin-top: 14px; width: 100%; justify-content: center;">Manage Categories & Tags</a>
+            </div>
+
+            <!-- Reports & Analytics Console Card -->
+            <div class="dashboard-section-card">
+                <div class="section-badge">REPORTS & ANALYTICS</div>
+                <h3 style="font-size: 1.2rem; margin: 6px 0 14px 0;">Platform Usage Metrics</h3>
+                <div style="font-size: 0.88rem; line-height: 1.8; color: var(--text-secondary);">
+                    <div><strong>Monthly Active Readers:</strong> 1,240 Students</div>
+                    <div><strong>Total Loans Issued:</strong> 428 Copies</div>
+                    <div><strong>AI Explanations Served:</strong> 3,520 Queries</div>
+                    <div><strong>Offline Sync Rate:</strong> 99.4% Reliability</div>
+                </div>
+                <a href="story20.html" class="btn btn-primary btn-sm" style="margin-top: 14px; width: 100%; justify-content: center;">Open Admin Analytics Dashboard</a>
+            </div>
         </div>
+
+        <!-- SECTION 4: AI TOOLS, OFFLINE LIBRARY & SYSTEM SETTINGS TRIPLE GRID -->
+        <div class="dashboard-shortcut-grid" style="margin-top: 2rem;">
+            <div class="shortcut-card">
+                <div class="shortcut-icon">🤖</div>
+                <h3>AI Tools & Transformer Logs</h3>
+                <p>Monitor Hugging Face model response speed, cache hit ratio, and explanation logs.</p>
+                <a href="story5.html" class="shortcut-link-text">AI API Console &rarr;</a>
+            </div>
+
+            <div class="shortcut-card">
+                <div class="shortcut-icon">⚡</div>
+                <h3>Offline Library Management</h3>
+                <p>Inspect local storage quota, IndexedDB textbook sync, and force offline cache refresh.</p>
+                <a href="story18.html" class="shortcut-link-text">Offline Cache Inspector &rarr;</a>
+            </div>
+
+            <div class="shortcut-card">
+                <div class="shortcut-icon">⚙️</div>
+                <h3>System & Audit Settings</h3>
+                <p>Configure RBAC rules, soft delete recycle bin, librarian audit trail, and multilingual i18n.</p>
+                <a href="story25.html" class="shortcut-link-text">System Audit Settings &rarr;</a>
+            </div>
+        </div>
+
     </main>
 
-    <!-- PROFILE MODAL -->
-    <div class="modal-backdrop" id="profileModalBackdrop" role="dialog" aria-modal="true">
-        <div class="modal-card modal-sm">
-            <div class="modal-header">
-                <div class="modal-title-group">
-                    <div class="modal-badge">EDUCATOR PROFILE</div>
-                    <h2 id="modalProfileName">Anita Sharma</h2>
-                    <span class="modal-subtitle" id="modalProfileEmail">teacher@school.edu.in</span>
-                </div>
-                <button class="close-modal-btn" onclick="closeProfileModal()">&times;</button>
-            </div>
-            <div class="modal-body">
-                <div style="text-align: center; margin-bottom: 16px;">
-                    <img id="modalProfileAvatar" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=150&q=80" style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 3px solid var(--accent-purple);">
-                </div>
-                <div style="font-size: 0.9rem; line-height: 1.8;">
-                    <div><strong>Role:</strong> Teacher / Librarian (RBAC Administrator)</div>
-                    <div><strong>School:</strong> Government Rural Secondary School</div>
-                    <div><strong>Designation:</strong> Head Librarian & Senior Educator</div>
-                    <div><strong>Admin Permissions:</strong> Read, Write, Edit, Soft Delete, Audit</div>
-                    <div><strong>Server Sync:</strong> MongoDB Mongoose Active</div>
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" onclick="closeProfileModal()">Close</button>
-            </div>
-        </div>
-    </div>
-
+    <script src="auth-header-init.js"></script>
+    <script src="nav-global.js"></script>
     <script>
+        const demoStudents = [
+            { id: 'usr-student-001', name: 'Aarav Kumar', email: 'student@school.edu.in', class: 'Class 8-B', activeLoans: 1, streak: '5 Days', status: 'Active' },
+            { id: 'usr-student-002', name: 'Priya Singh', email: 'priya.singh@school.edu.in', class: 'Class 8-A', activeLoans: 2, streak: '12 Days', status: 'Active' },
+            { id: 'usr-student-003', name: 'Rahul Verma', email: 'rahul.verma@school.edu.in', class: 'Class 7-C', activeLoans: 0, streak: '2 Days', status: 'Active' }
+        ];
+
+        let pendingRequests = [
+            { id: 'req-101', title: 'Vedic Mathematics Shortcuts', student: 'Aarav Kumar (Class 8-B)', upvotes: 14, date: 'July 26' },
+            { id: 'req-102', title: 'NCERT Physics Numerical Guide', student: 'Priya Singh (Class 8-A)', upvotes: 9, date: 'July 27' },
+            { id: 'req-103', title: 'Solar Energy & Renewable Technology', student: 'Rahul Verma (Class 7-C)', upvotes: 6, date: 'July 28' }
+        ];
+
         document.addEventListener('DOMContentLoaded', () => {
             const user = window.RuralLibAuth ? window.RuralLibAuth.getUser() : null;
             if (user) {
                 document.getElementById('welcomeTeacherGreeting').textContent = `Welcome, ${user.name}! 👩‍🏫`;
-                document.getElementById('headerUserName').textContent = user.name;
-                document.getElementById('headerUserRole').textContent = user.role.toUpperCase();
-                document.getElementById('dropdownName').textContent = user.name;
-                document.getElementById('dropdownSchool').textContent = user.gradeLevel || 'Senior Educator';
-                if (user.avatarUrl) {
-                    document.getElementById('headerUserAvatar').src = user.avatarUrl;
-                    document.getElementById('modalProfileAvatar').src = user.avatarUrl;
-                }
-                document.getElementById('modalProfileName').textContent = user.name;
-                document.getElementById('modalProfileEmail').textContent = user.email;
             }
 
-            // Dropdown Toggle
-            const pill = document.getElementById('userProfilePill');
-            const menu = document.getElementById('profileDropdownMenu');
-            pill.addEventListener('click', (e) => {
-                e.stopPropagation();
-                menu.classList.toggle('active');
-            });
-            document.addEventListener('click', () => menu.classList.remove('active'));
+            renderStudentManagementTable();
+            renderApprovalQueue();
         });
 
-        function openProfileModal() {
-            document.getElementById('profileModalBackdrop').classList.add('active');
+        function renderStudentManagementTable() {
+            const tbody = document.getElementById('studentManagementTbody');
+            if (!tbody) return;
+
+            tbody.innerHTML = demoStudents.map(s => `
+                <tr style="border-bottom: 1px solid var(--border-color);">
+                    <td style="padding: 12px 16px; font-weight: 700; color: var(--text-primary);">${s.name}</td>
+                    <td style="padding: 12px 16px; color: var(--text-secondary);">${s.email}</td>
+                    <td style="padding: 12px 16px; color: var(--text-secondary);">${s.class}</td>
+                    <td style="padding: 12px 16px; font-weight: 700; color: var(--primary-600);">${s.activeLoans} Book(s)</td>
+                    <td style="padding: 12px 16px;"><span class="reading-streak-badge" style="padding: 2px 8px; font-size: 0.75rem;">🔥 ${s.streak}</span></td>
+                    <td style="padding: 12px 16px;"><span class="badge" style="background: #dcfce7; color: #15803d;">${s.status}</span></td>
+                    <td style="padding: 12px 16px; text-align: right;">
+                        <button type="button" class="btn btn-sm btn-outline" onclick="alert('Student Profile: ${s.name} (${s.class})')">View Activity</button>
+                    </td>
+                </tr>
+            `).join('');
         }
-        function closeProfileModal() {
-            document.getElementById('profileModalBackdrop').classList.remove('active');
+
+        function renderApprovalQueue() {
+            const container = document.getElementById('approvalQueueContainer');
+            if (!container) return;
+
+            document.getElementById('pendingRequestsCount').textContent = pendingRequests.length + ' Request' + (pendingRequests.length !== 1 ? 's' : '');
+
+            if (!pendingRequests.length) {
+                container.innerHTML = '<div style="padding: 20px; text-align: center; color: var(--text-muted);">All student book requests approved!</div>';
+                return;
+            }
+
+            container.innerHTML = pendingRequests.map(r => `
+                <div class="announcement-item" style="justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                    <div>
+                        <strong>${r.title}</strong>
+                        <p>Requested by ${r.student} • 👍 ${r.upvotes} Student Upvotes</p>
+                    </div>
+                    <div style="display: flex; gap: 8px;">
+                        <button type="button" class="btn btn-sm btn-primary" onclick="handleApproveRequest('${r.id}')">Approve & Procure</button>
+                        <button type="button" class="btn btn-sm btn-outline" style="color: var(--accent-rose); border-color: var(--accent-rose);" onclick="handleRejectRequest('${r.id}')">Reject</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function handleApproveRequest(reqId) {
+            const req = pendingRequests.find(r => r.id === reqId);
+            if (!req) return;
+
+            pendingRequests = pendingRequests.filter(r => r.id !== reqId);
+            alert(`Approved "${req.title}"! Procured status updated and notification sent to students.`);
+            renderApprovalQueue();
+        }
+
+        function handleRejectRequest(reqId) {
+            pendingRequests = pendingRequests.filter(r => r.id !== reqId);
+            alert(`Request rejected.`);
+            renderApprovalQueue();
         }
     </script>
-    <script src="auth-header-init.js"></script>
 </body>
 </html>

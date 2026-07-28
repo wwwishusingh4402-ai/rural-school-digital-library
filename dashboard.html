@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Dashboard | Rural School Digital Library</title>
+    <meta name="description" content="Unified enterprise educational platform for rural schools. Access digital textbooks, AI learning tools, offline reading mode, and library analytics.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="auth-guard.js"></script>
+</head>
+<body>
+
+    <!-- Top Navigation Header with Grouped Dropdowns & Profile Menu -->
+    <header class="top-nav">
+        <div class="nav-container">
+            <div class="brand-group">
+                <div class="brand-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                        <path d="M12 6v6"></path>
+                        <path d="M9 9h6"></path>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-title">ज्ञानगंगा Digital Lib</span>
+                    <span class="brand-subtitle">Rural School Learning Platform</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content" style="max-width: 1320px; margin: 2rem auto; padding: 0 1.5rem;">
+
+        <!-- 1. HERO WELCOME SECTION -->
+        <section class="platform-hero-card">
+            <div class="hero-text-block">
+                <span class="platform-hero-chip">✨ Enterprise Educational Platform • Version 4.0</span>
+                <h1 id="platformGreeting">Welcome to Rural School Digital Library</h1>
+                <p>Empowering rural students and teachers with high-quality digital textbooks, Hugging Face AI explanations, offline reading sync, and catalog administration.</p>
+                <div class="hero-actions-row">
+                    <a href="story7.html" class="btn btn-primary btn-hero">
+                        <span>📚 Explore Book Catalog</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </a>
+                    <a href="story28.html" class="btn btn-outline-hero">
+                        <span>💡 Ask AI Tutor</span>
+                    </a>
+                    <a href="index.html" class="btn btn-outline-hero teacher-only-btn" id="teacherAddBookBtn" style="display:none;">
+                        <span>+ Add New Resource</span>
+                    </a>
+                </div>
+            </div>
+            <div class="hero-graphic-block">
+                <img src="assets/images/science.jpg" alt="Digital Knowledge" class="hero-graphic-img" onerror="this.style.display='none'">
+            </div>
+        </section>
+
+        <!-- 2. LIVE PLATFORM METRICS COUNTER BAR -->
+        <section class="live-metrics-bar">
+            <div class="metric-box">
+                <div class="metric-icon icon-blue">📚</div>
+                <div>
+                    <span class="metric-num" id="totalBooksCount">28+</span>
+                    <span class="metric-label">Digital Textbooks</span>
+                </div>
+            </div>
+            <div class="metric-divider"></div>
+            <div class="metric-box">
+                <div class="metric-icon icon-purple">🎓</div>
+                <div>
+                    <span class="metric-num">1,240+</span>
+                    <span class="metric-label">Active Rural Readers</span>
+                </div>
+            </div>
+            <div class="metric-divider"></div>
+            <div class="metric-box">
+                <div class="metric-icon icon-green">⚡</div>
+                <div>
+                    <span class="metric-num">100%</span>
+                    <span class="metric-label">Offline Sync Ready</span>
+                </div>
+            </div>
+            <div class="metric-divider"></div>
+            <div class="metric-box">
+                <div class="metric-icon icon-teal">💡</div>
+                <div>
+                    <span class="metric-num">3,500+</span>
+                    <span class="metric-label">AI Explanations Generated</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. STUDENT READING PROGRESS TRACKER WIDGET -->
+        <section class="dashboard-section-card" id="readingProgressWidget">
+            <div class="section-title-row">
+                <div class="section-title-group">
+                    <span class="section-badge">CURRENT READING PROGRESS</span>
+                    <h2>Resume Your Learning Journey</h2>
+                </div>
+                <a href="story15.html" class="link-btn">Open Distraction-Free Reader &rarr;</a>
+            </div>
+
+            <div class="reading-resume-card">
+                <div class="book-thumbnail-wrap">
+                    <img src="assets/images/science.jpg" alt="Science Book" class="resume-cover-img">
+                </div>
+                <div class="resume-details">
+                    <div class="category-badge">Science & Nature • Grade 8</div>
+                    <h3>Class 8 Science & Environmental Studies</h3>
+                    <p class="resume-author">by Dr. A.P. Sharma • NCERT Rural Series</p>
+                    
+                    <div class="progress-bar-wrap">
+                        <div class="progress-bar-label">
+                            <span>Chapter 4: Plant Cell Structure & Photosynthesis</span>
+                            <strong>75% Completed</strong>
+                        </div>
+                        <div class="progress-track">
+                            <div class="progress-fill" style="width: 75%;"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="resume-action-box">
+                    <span class="reading-streak-badge">🔥 5 Day Streak</span>
+                    <a href="story15.html" class="btn btn-primary">Continue Reading</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. FEATURED & TRENDING TEXTBOOKS SHOWCASE -->
+        <section class="dashboard-section-card">
+            <div class="section-title-row">
+                <div class="section-title-group">
+                    <span class="section-badge">FEATURED TEXTBOOKS</span>
+                    <h2>Popular Rural Learning Resources</h2>
+                </div>
+                <a href="story7.html" class="link-btn">View All 28 Books &rarr;</a>
+            </div>
+
+            <div class="featured-books-grid" id="featuredBooksGrid">
+                <!-- Skeleton Loader Placeholders -->
+                <div class="skeleton-book-card"></div>
+                <div class="skeleton-book-card"></div>
+                <div class="skeleton-book-card"></div>
+            </div>
+        </section>
+
+        <!-- 5. POPULAR CATEGORIES & SUBJECTS -->
+        <section class="dashboard-section-card">
+            <div class="section-title-row">
+                <div class="section-title-group">
+                    <span class="section-badge">SUBJECT CATEGORIES</span>
+                    <h2>Explore Learning Domains</h2>
+                </div>
+                <a href="story2.html" class="link-btn">Manage Categories &rarr;</a>
+            </div>
+
+            <div class="categories-domain-grid">
+                <a href="story14.html?category=Science" class="category-domain-card">
+                    <div class="category-icon-lg">🔬</div>
+                    <h3>Science & Environment</h3>
+                    <p>Physics, Biology, Chemistry & Agricultural Science</p>
+                    <span class="category-count-chip">8 Textbooks</span>
+                </a>
+                <a href="story14.html?category=Mathematics" class="category-domain-card">
+                    <div class="category-icon-lg">📐</div>
+                    <h3>Mathematics & Algebra</h3>
+                    <p>Class 1–10 Arithmetic, Geometry & Problem Solving</p>
+                    <span class="category-count-chip">5 Textbooks</span>
+                </a>
+                <a href="story14.html?category=Folk" class="category-domain-card">
+                    <div class="category-icon-lg">📖</div>
+                    <h3>Folk Tales & Literature</h3>
+                    <p>Panchatantra, Regional Indian Stories & Moral Values</p>
+                    <span class="category-count-chip">6 Storybooks</span>
+                </a>
+                <a href="story14.html?category=Agriculture" class="category-domain-card">
+                    <div class="category-icon-lg">🌾</div>
+                    <h3>Agriculture & Soil Science</h3>
+                    <p>Practical Crop Guide, Farming Techniques & Soil Health</p>
+                    <span class="category-count-chip">4 Guides</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- 6. AI LEARNING TOOLS & ANNOUNCEMENTS DUAL GRID -->
+        <div class="dashboard-dual-grid">
+            <!-- AI Learning Tools Card -->
+            <div class="dashboard-section-card">
+                <div class="section-badge">HUGGING FACE AI ASSISTANT</div>
+                <h3 style="font-size: 1.3rem; margin: 6px 0 12px 0;">Instant AI Concept Explanations</h3>
+                <p style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.6; margin-bottom: 20px;">
+                    Stuck on a difficult scientific term or mathematical concept? Our Hugging Face AI Tutor simplifies complex textbook topics into clear, easy-to-understand student notes.
+                </p>
+                <a href="story28.html" class="btn btn-primary" style="width: 100%; justify-content: center;">
+                    💡 Launch AI Explanation Helper
+                </a>
+            </div>
+
+            <!-- Library Bulletin & Announcements Card -->
+            <div class="dashboard-section-card">
+                <div class="section-badge">LIBRARY ANNOUNCEMENTS</div>
+                <h3 style="font-size: 1.3rem; margin: 6px 0 12px 0;">Rural Knowledge News</h3>
+                
+                <div class="announcement-list">
+                    <div class="announcement-item">
+                        <span class="announcement-date">JULY 28</span>
+                        <div>
+                            <strong>New Agriculture & Soil Health Guide Added</strong>
+                            <p>Published by ICAR Research Team. Now available offline in Hindi & English.</p>
+                        </div>
+                    </div>
+                    <div class="announcement-item">
+                        <span class="announcement-date">JULY 25</span>
+                        <div>
+                            <strong>Hugging Face AI Model Upgrade</strong>
+                            <p>Enhanced explanation accuracy with caching & rate limiting for low bandwidth.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="auth-header-init.js"></script>
+    <script src="nav-global.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const user = window.RuralLibAuth ? window.RuralLibAuth.getUser() : null;
+            if (user) {
+                document.getElementById('platformGreeting').textContent = `Welcome back, ${user.name}! 👋`;
+                if (user.role === 'teacher') {
+                    const addBtn = document.getElementById('teacherAddBookBtn');
+                    if (addBtn) addBtn.style.display = 'inline-flex';
+                }
+            }
+
+            // Fetch Catalog Books for Featured Section
+            try {
+                const res = await fetch('/api/v1/books');
+                if (res.ok) {
+                    const data = await res.json();
+                    const booksArr = Array.isArray(data) ? data : (data.books || []);
+                    if (booksArr.length) {
+                        renderFeaturedBooks(booksArr.slice(0, 3));
+                        document.getElementById('totalBooksCount').textContent = booksArr.length + '+';
+                    }
+                }
+            } catch (err) {
+                console.warn('[Home Dashboard] Failed to load catalog from server. Using local cache.', err);
+                const localBooks = JSON.parse(localStorage.getItem('rural_lib_books_v1') || '[]');
+                if (localBooks.length) {
+                    renderFeaturedBooks(localBooks.slice(0, 3));
+                }
+            }
+        });
+
+        function renderFeaturedBooks(books) {
+            const container = document.getElementById('featuredBooksGrid');
+            if (!container || !books.length) return;
+
+            container.innerHTML = books.map(book => `
+                <div class="featured-book-card">
+                    <div class="book-card-cover-wrap">
+                        <img src="${book.coverUrl || book.coverImage || 'assets/images/science.jpg'}" alt="${book.title}" class="book-cover-img">
+                        <span class="category-chip">${book.category || 'General'}</span>
+                    </div>
+                    <div class="book-card-body">
+                        <h4 class="book-card-title">${book.title}</h4>
+                        <p class="book-card-author">by ${book.author}</p>
+                        <p class="book-card-desc">${book.description || book.shortDesc || 'Comprehensive textbook resource for rural students.'}</p>
+                        <div class="book-card-footer">
+                            <span class="stock-status-chip">${book.availableCopies || 5} Available</span>
+                            <a href="story15.html" class="btn btn-sm btn-outline">Read Now</a>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+    </script>
+</body>
+</html>

@@ -53,36 +53,176 @@
             </div>
 
             <!-- Module Navigation Tabs -->
-            <nav class="module-nav-tabs">
-                <a href="index.html" class="module-tab"><span>Edit & Delete Catalog</span></a>
-                <a href="story2.html" class="module-tab"><span>Book Organization</span></a>
-                <a href="story3.html" class="module-tab"><span>Offline Reading Mode</span></a>
-                <a href="story4.html" class="module-tab"><span>AI Help & Feedback</span></a>
-                <a href="story5.html" class="module-tab"><span>Express NLP API</span></a>
-                <a href="story6.html" class="module-tab"><span>Offline Book List</span></a>
-                <a href="story7.html" class="module-tab"><span>Book Browsing</span></a>
-                <a href="story8.html" class="module-tab"><span>Data Model</span></a>
-                <a href="story9.html" class="module-tab"><span>Progress Sync</span></a>
-                <a href="story10.html" class="module-tab"><span>Data Integration</span></a>
-                <a href="story11.html" class="module-tab"><span>Enhanced NLP</span></a>
-                <a href="story12.html" class="module-tab"><span>Organization Pro</span></a>
-                <a href="story13.html" class="module-tab"><span>Digital Library</span></a>
-                <a href="story14.html" class="module-tab"><span>Search & Filter</span></a>
-                <a href="story15.html" class="module-tab"><span>Offline Reader Pro</span></a>
-                <a href="story16.html" class="module-tab"><span>Catalog Manager</span></a>
-                <a href="story17.html" class="module-tab"><span>Auto Progress Sync</span></a>
-                <a href="story18.html" class="module-tab"><span>Offline Catalog</span></a>
-                <a href="story19.html" class="module-tab"><span>Multilingual i18n</span></a>
-                <a href="story20.html" class="module-tab"><span>Admin Dashboard</span></a>
-                <a href="story21.html" class="module-tab"><span>Production NLP API</span></a>
-                <a href="story22.html" class="module-tab active"><span>Enterprise Book Browsing</span></a>
-                <a href="story23.html" class="module-tab"><span>Material Search</span></a>
-                <a href="story24.html" class="module-tab"><span>Student Requests</span></a>
-                <a href="story25.html" class="module-tab"><span>Book Editing & Audit</span></a>
-                <a href="story26.html" class="module-tab"><span>Paginated Library</span></a>
-                <a href="story27.html" class="module-tab"><span>Hugging Face NLP</span></a>
-                <a href="story28.html" class="module-tab"><span>AI Explanation Display</span></a>
-            </nav>
+            <nav class="platform-grouped-nav">
+            <!-- 1. HOME DASHBOARD -->
+            <a href="dashboard.html" class="nav-group-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                <span>Home Dashboard</span>
+            </a>
+
+            <!-- 2. LIBRARY CATALOG DROPDOWN -->
+            <div class="nav-dropdown-wrap">
+                <button type="button" class="nav-group-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                    <span>Library Catalog</span>
+                    <svg class="dropdown-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </button>
+                <div class="nav-dropdown-menu">
+                    <a href="story7.html" class="nav-dropdown-item">
+                        <span class="dropdown-icon">📖</span>
+                        <div>
+                            <strong>Book Catalog & Pagination</strong>
+                            <small>Browse all 28+ textbooks with local language i18n</small>
+                        </div>
+                    </a>
+                    <a href="story14.html" class="nav-dropdown-item">
+                        <span class="dropdown-icon">🔍</span>
+                        <div>
+                            <strong>Search & Multi-Criteria Filter</strong>
+                            <span class="dropdown-subtext">Real-time keyword search & filtering</span>
+                        </div>
+                    </a>
+                    <a href="story13.html" class="nav-dropdown-item">
+                        <span class="dropdown-icon">📡</span>
+                        <div>
+                            <strong>Low-Bandwidth Digital Library</strong>
+                            <span class="dropdown-subtext">Optimized catalog for rural low data connectivity</span>
+                        </div>
+                    </a>
+                    <a href="story2.html" class="nav-dropdown-item">
+                        <span class="dropdown-icon">🏷️</span>
+                        <div>
+                            <strong>Book Categories & Tagging</strong>
+                            <span class="dropdown-subtext">Filter resources by subject and grade tags</span>
+                        </div>
+                    </a>
+                    <a href="story24.html" class="nav-dropdown-item">
+                        <span class="dropdown-icon">🙋</span>
+                        <div>
+                            <strong>Student Book Requests</strong>
+                            <span class="dropdown-subtext">Request new titles & upvote peer suggestions</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 3. AI LEARNING TOOLS DROPDOWN -->
+            <div class="nav-dropdown-wrap">
+                <button type="button" class="nav-group-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                    <span>AI Learning Tools</span>
+                    <svg class="dropdown-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </button>
+                <div class="nav-dropdown-menu">
+                    <a href="story28.html" class="nav-dropdown-item">
+                        <span class="dropdown-icon">💡</span>
+                        <div>
+                            <strong>AI Explanation Display & Feedback</strong>
+                            <span class="dropdown-subtext">Hugging Face explanations with rating controls</span>
+                        </div>
+                    </a>
+                    <a href="story4.html" class="nav-dropdown-item">
+                        <span class="dropdown-icon">⭐</span>
+                        <div>
+                            <strong>AI Feedback Workbench</strong>
+                            <span class="dropdown-subtext">Rate AI explanations & submit learning feedback</span>
+                        </div>
+                    </a>
+                    <a href="story5.html" class="nav-dropdown-item">
+                        <span class="dropdown-icon">⚙️</span>
+                        <div>
+                            <strong>Express NLP API Workbench</strong>
+                            <span class="dropdown-subtext">Node.js Hugging Face transformer backend API</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 4. OFFLINE & SYNC DROPDOWN -->
+            <div class="nav-dropdown-wrap">
+                <button type="button" class="nav-group-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                    <span>Offline & Sync</span>
+                    <svg class="dropdown-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </button>
+                <div class="nav-dropdown-menu">
+                    <a href="story15.html" class="nav-dropdown-item">
+                        <span class="dropdown-icon">🧘</span>
+                        <div>
+                            <strong>Distraction-Free Reader Pro</strong>
+                            <span class="dropdown-subtext">Offline textbook reader with night mode & font sizing</span>
+                        </div>
+                    </a>
+                    <a href="story3.html" class="nav-dropdown-item">
+                        <span class="dropdown-icon">⚡</span>
+                        <div>
+                            <strong>Offline Reading Mode</strong>
+                            <span class="dropdown-subtext">IndexedDB local storage for rural school network drops</span>
+                        </div>
+                    </a>
+                    <a href="story18.html" class="nav-dropdown-item">
+                        <span class="dropdown-icon">💾</span>
+                        <div>
+                            <strong>Offline Storage & Cache Inspector</strong>
+                            <span class="dropdown-subtext">Manage local storage quota & inspect offline books</span>
+                        </div>
+                    </a>
+                    <a href="story17.html" class="nav-dropdown-item">
+                        <span class="dropdown-icon">🔄</span>
+                        <div>
+                            <strong>Progress Tracking & Background Sync</strong>
+                            <span class="dropdown-subtext">Automatic reading progress tracking & auto-sync</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 5. ADMINISTRATION DROPDOWN -->
+            <div class="nav-dropdown-wrap">
+                <button type="button" class="nav-group-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                    <span>Administration</span>
+                    <svg class="dropdown-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </button>
+                <div class="nav-dropdown-menu">
+                    <a href="index.html" class="nav-dropdown-item">
+                        <span class="dropdown-icon">✏️</span>
+                        <div>
+                            <strong>Catalog Manager & Add Book</strong>
+                            <span class="dropdown-subtext">Edit details, add new titles, & manage physical stock</span>
+                        </div>
+                    </a>
+                    <a href="story20.html" class="nav-dropdown-item">
+                        <span class="dropdown-icon">📊</span>
+                        <div>
+                            <strong>Enterprise Admin Dashboard</strong>
+                            <span class="dropdown-subtext">High-level library statistics, metrics & CRUD APIs</span>
+                        </div>
+                    </a>
+                    <a href="story25.html" class="nav-dropdown-item">
+                        <span class="dropdown-icon">🛡️</span>
+                        <div>
+                            <strong>Book Audit Trail & Soft Delete</strong>
+                            <span class="dropdown-subtext">Soft deletion, restore recycle bin & librarian logs</span>
+                        </div>
+                    </a>
+                    <a href="story19.html" class="nav-dropdown-item">
+                        <span class="dropdown-icon">🌐</span>
+                        <div>
+                            <strong>Multilingual i18n Translation Manager</strong>
+                            <span class="dropdown-subtext">Manage Hindi/English UI translations & preferences</span>
+                        </div>
+                    </a>
+                    <a href="story8.html" class="nav-dropdown-item">
+                        <span class="dropdown-icon">🗄️</span>
+                        <div>
+                            <strong>Database Data Model Inspector</strong>
+                            <span class="dropdown-subtext">MongoDB & Mongoose schema analytics</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </nav>
         </div>
     </header>
 
@@ -139,5 +279,6 @@
 
     <script src="story22-app.js"></script>
     <script src="auth-header-init.js"></script>
+    <script src="nav-global.js"></script>
 </body>
 </html>
