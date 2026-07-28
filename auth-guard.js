@@ -33,7 +33,7 @@
     }
 
     // STRICT RBAC ROUTE GUARD FOR STUDENTS
-    const teacherOnlyPages = ['teacher-dashboard.html', 'index.html', 'story20.html', 'story25.html', 'story8.html', 'story16.html'];
+    const teacherOnlyPages = ['admin-dashboard.html', 'teacher-dashboard.html', 'index.html', 'story20.html', 'story25.html', 'story8.html', 'story16.html'];
     const isTeacherOnlyPage = teacherOnlyPages.some(page => currentPath.endsWith(page) || currentPath.endsWith('/' + page));
 
     if (currentUser && currentUser.role === 'student' && isTeacherOnlyPage) {

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile & Settings | Rural School Digital Library</title>
+    <meta name="description" content="Manage user profile details, profile picture, password change, account activity log, and preferences for Rural School Digital Library.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="auth-guard.js"></script>
+    <script src="student-loans.js"></script>
+</head>
+<body>
+
+    <!-- Top Navigation Header -->
+    <header class="top-nav">
+        <div class="nav-container">
+            <div class="brand-group">
+                <div class="brand-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                        <path d="M12 6v6"></path>
+                        <path d="M9 9h6"></path>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-title">ज्ञानगंगा Digital Lib</span>
+                    <span class="brand-subtitle">Profile & Account Settings</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content" style="max-width: 1100px; margin: 2rem auto; padding: 0 1.5rem;">
+
+        <!-- PROFILE HERO BANNER -->
+        <section class="dashboard-hero-banner" id="profileHeroBanner" style="background: linear-gradient(135deg, #1e1b4b 0%, #311b92 60%, #1e3a8a 100%);">
+            <div style="display: flex; align-items: center; gap: 24px; flex-wrap: wrap;">
+                <div style="position: relative;">
+                    <img id="profileHeroAvatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" alt="Profile Picture" style="width: 100px; height: 100px; border-radius: 50%; object-fit: cover; border: 4px solid rgba(255,255,255,0.3); box-shadow: 0 10px 25px rgba(0,0,0,0.3);">
+                    <button type="button" class="btn btn-sm" onclick="openAvatarPickerModal()" style="position: absolute; bottom: 0; right: -6px; padding: 6px; border-radius: 50%; background: #ffffff; color: var(--primary-600); border: none; box-shadow: 0 4px 10px rgba(0,0,0,0.2);" title="Change Profile Picture">📷</button>
+                </div>
+                <div>
+                    <span class="badge" id="profileRoleBadge" style="background: rgba(255,255,255,0.2); color: #ffffff; margin-bottom: 6px;">STUDENT PROFILE</span>
+                    <h1 id="profileHeroName" style="font-size: 2rem; margin: 2px 0;">Aarav Kumar</h1>
+                    <p id="profileHeroSchool" style="opacity: 0.9; font-size: 0.95rem;">Government Rural Secondary School • Class 8-B</p>
+                </div>
+            </div>
+
+            <!-- Role-Specific Summary Metrics -->
+            <div style="display: flex; gap: 16px; margin-top: 20px; border-top: 1px solid rgba(255,255,255,0.15); padding-top: 16px; flex-wrap: wrap;" id="profileMetricsBar">
+                <!-- Populated dynamically -->
+            </div>
+        </section>
+
+        <!-- PROFILE TABS -->
+        <div class="auth-tabs" style="margin-top: 2rem; background: var(--bg-surface);">
+            <button type="button" class="auth-tab-btn active" id="tabProfileDetailsBtn">👤 Profile Details</button>
+            <button type="button" class="auth-tab-btn" id="tabSecurityBtn">🔒 Security & Password</button>
+            <button type="button" class="auth-tab-btn" id="tabActivityBtn">📜 Account Activity</button>
+            <button type="button" class="auth-tab-btn" id="tabPreferencesBtn">⚙️ System Preferences</button>
+        </div>
+
+        <!-- TAB 1: PROFILE DETAILS FORM -->
+        <section class="dashboard-section-card" id="profileDetailsSection">
+            <div class="section-title-row">
+                <div class="section-title-group">
+                    <span class="section-badge">USER INFORMATION</span>
+                    <h2>Personal & Academic Details</h2>
+                </div>
+            </div>
+
+            <form id="profileDetailsForm" class="auth-form" style="max-width: 680px;">
+                <div class="form-group">
+                    <label for="profName">Full Name <span class="required">*</span></label>
+                    <input type="text" id="profName" required placeholder="e.g. Aarav Kumar" style="height: 46px;">
+                </div>
+
+                <div class="form-group">
+                    <label for="profEmail">Email Address (Readonly)</label>
+                    <input type="email" id="profEmail" readonly style="height: 46px; background: var(--bg-surface-hover); color: var(--text-muted);">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="profSchool">School Name</label>
+                        <input type="text" id="profSchool" placeholder="e.g. Government Rural School" style="height: 46px;">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="profGrade" id="profGradeLabel">Class / Grade Level</label>
+                        <input type="text" id="profGrade" placeholder="e.g. Class 8-B" style="height: 46px;">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="profAvatarUrl">Profile Picture Image URL</label>
+                    <div style="display: flex; gap: 10px;">
+                        <input type="url" id="profAvatarUrl" placeholder="https://..." style="height: 46px; flex: 1;">
+                        <button type="button" class="btn btn-outline" onclick="openAvatarPickerModal()">Choose Preset</button>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="height: 46px; padding: 0 24px; margin-top: 10px;">
+                    💾 Save Profile Changes
+                </button>
+            </form>
+        </section>
+
+        <!-- TAB 2: SECURITY & PASSWORD FORM -->
+        <section class="dashboard-section-card" id="securitySection" style="display: none;">
+            <div class="section-title-row">
+                <div class="section-title-group">
+                    <span class="section-badge">ACCOUNT SECURITY</span>
+                    <h2>Change Account Password</h2>
+                </div>
+            </div>
+
+            <form id="changePasswordForm" class="auth-form" style="max-width: 500px;">
+                <div class="form-group">
+                    <label for="pwdCurrent">Current Password <span class="required">*</span></label>
+                    <input type="password" id="pwdCurrent" required placeholder="Enter current password" style="height: 46px;">
+                </div>
+
+                <div class="form-group">
+                    <label for="pwdNew">New Password <span class="required">*</span></label>
+                    <input type="password" id="pwdNew" required placeholder="Min 6 characters" style="height: 46px;">
+                </div>
+
+                <div class="form-group">
+                    <label for="pwdConfirm">Confirm New Password <span class="required">*</span></label>
+                    <input type="password" id="pwdConfirm" required placeholder="Re-type new password" style="height: 46px;">
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="height: 46px; padding: 0 24px; margin-top: 10px;">
+                    🔒 Update Password
+                </button>
+            </form>
+        </section>
+
+        <!-- TAB 3: ACCOUNT ACTIVITY LOG -->
+        <section class="dashboard-section-card" id="activitySection" style="display: none;">
+            <div class="section-title-row">
+                <div class="section-title-group">
+                    <span class="section-badge">TIMELINE AUDIT</span>
+                    <h2>Recent Account Activity</h2>
+                </div>
+            </div>
+
+            <div class="announcement-list" id="userActivityLogContainer">
+                <!-- Rendered dynamically -->
+            </div>
+        </section>
+
+        <!-- TAB 4: SYSTEM PREFERENCES -->
+        <section class="dashboard-section-card" id="preferencesSection" style="display: none;">
+            <div class="section-title-row">
+                <div class="section-title-group">
+                    <span class="section-badge">USER PREFERENCES</span>
+                    <h2>Application Settings & Preferences</h2>
+                </div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 20px; max-width: 600px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; padding: 14px; background: var(--bg-surface-hover); border-radius: 14px;">
+                    <div>
+                        <strong>Dark Theme Mode</strong>
+                        <p style="font-size: 0.8rem; color: var(--text-secondary);">Toggle low-light theme for comfortable night reading.</p>
+                    </div>
+                    <button type="button" class="btn btn-outline" id="prefThemeToggleBtn">Toggle Theme</button>
+                </div>
+
+                <div style="display: flex; justify-content: space-between; align-items: center; padding: 14px; background: var(--bg-surface-hover); border-radius: 14px;">
+                    <div>
+                        <strong>Default Language Preference</strong>
+                        <p style="font-size: 0.8rem; color: var(--text-secondary);">Preferred local language for digital textbook content.</p>
+                    </div>
+                    <select id="prefLangSelect" style="height: 40px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--border-color);">
+                        <option value="Hindi">Hindi (हिंदी)</option>
+                        <option value="English">English</option>
+                    </select>
+                </div>
+
+                <div style="display: flex; justify-content: space-between; align-items: center; padding: 14px; background: var(--bg-surface-hover); border-radius: 14px;">
+                    <div>
+                        <strong>Offline Sync Auto-Download</strong>
+                        <p style="font-size: 0.8rem; color: var(--text-secondary);">Automatically cache borrowed textbooks for offline access.</p>
+                    </div>
+                    <input type="checkbox" id="prefOfflineSyncCheck" checked style="width: 20px; height: 20px; cursor: pointer;">
+                </div>
+
+                <button type="button" class="btn btn-primary" onclick="saveSystemPreferences()" style="height: 46px; align-self: flex-start;">
+                    ⚙️ Save Preferences
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- AVATAR PRESET PICKER MODAL -->
+    <div class="modal-backdrop" id="avatarModalBackdrop" role="dialog" aria-modal="true">
+        <div class="modal-card modal-md">
+            <div class="modal-header">
+                <div class="modal-title-group">
+                    <div class="modal-badge">PROFILE PICTURE</div>
+                    <h2>Choose Avatar Preset</h2>
+                </div>
+                <button class="close-modal-btn" onclick="closeAvatarPickerModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; text-align: center;">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" class="avatar-preset-img" onclick="selectAvatarPreset(this.src)">
+                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=150&q=80" class="avatar-preset-img" onclick="selectAvatarPreset(this.src)">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80" class="avatar-preset-img" onclick="selectAvatarPreset(this.src)">
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&q=80" class="avatar-preset-img" onclick="selectAvatarPreset(this.src)">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" onclick="closeAvatarPickerModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST CONTAINER -->
+    <div class="auth-toast-container" id="profileToastContainer"></div>
+
+    <script src="auth-header-init.js"></script>
+    <script src="nav-global.js"></script>
+    <script src="profile.js"></script>
+</body>
+</html>

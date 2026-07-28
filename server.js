@@ -242,6 +242,154 @@ app.get('/api/v1/auth/me', (req, res) => {
     return res.json({ success: true, message: 'Session valid.' });
 });
 
+// POST /api/v1/user/profile/update
+app.post('/api/v1/user/profile/update', async (req, res) => {
+    try {
+        const { email, name, schoolName, gradeLevel, avatarUrl, preferences } = req.body;
+        if (!email) {
+            return res.status(400).json({ success: false, message: 'User email is required.' });
+        }
+
+        const normalizedEmail = email.trim().toLowerCase();
+        let user = null;
+
+        if (isMongoConnected) {
+            user = await User.findOne({ email: normalizedEmail });
+            if (user) {
+                if (name) user.name = name.trim();
+                if (schoolName) user.schoolName = schoolName.trim();
+                if (gradeLevel) user.gradeLevel = gradeLevel.trim();
+                if (avatarUrl) user.avatarUrl = avatarUrl;
+                await user.save();
+            }
+        }
+
+        // In-memory update
+        user = inMemoryUsers.find(u => u.email.toLowerCase() === normalizedEmail);
+        if (user) {
+            if (name) user.name = name.trim();
+            if (schoolName) user.schoolName = schoolName.trim();
+            if (gradeLevel) user.gradeLevel = gradeLevel.trim();
+            if (avatarUrl) user.avatarUrl = avatarUrl;
+        }
+
+        return res.json({
+            success: true,
+            message: 'Profile updated successfully!',
+            user: {
+                id: user ? user.id : 'usr-' + Date.now().toString().slice(-6),
+                name: name || (user ? user.name : 'User'),
+                email: normalizedEmail,
+                role: user ? user.role : 'student',
+                schoolName: schoolName || (user ? user.schoolName : 'Government Rural School'),
+                gradeLevel: gradeLevel || (user ? user.gradeLevel : 'Class 8-A'),
+                avatarUrl: avatarUrl || (user ? user.avatarUrl : 'assets/images/user-avatar.jpg'),
+                preferences: preferences || {}
+            }
+        });
+    } catch (err) {
+        return res.status(500).json({ success: false, error: err.message });
+    }
+});
+
+// POST /api/v1/user/password/change
+app.post('/api/v1/user/password/change', async (req, res) => {
+    try {
+        const { email, currentPassword, newPassword } = req.body;
+        if (!email || !currentPassword || !newPassword) {
+            return res.status(400).json({ success: false, message: 'Email, current password, and new password are required.' });
+        }
+
+        const normalizedEmail = email.trim().toLowerCase();
+        const currentHash = crypto.createHash('sha256').update(currentPassword).digest('hex');
+        const newHash = crypto.createHash('sha256').update(newPassword).digest('hex');
+
+        let user = null;
+        if (isMongoConnected) {
+            user = await User.findOne({ email: normalizedEmail });
+        } else {
+            user = inMemoryUsers.find(u => u.email.toLowerCase() === normalizedEmail);
+        }
+
+        if (!user) {
+            return res.status(404).json({ success: false, message: 'User account not found.' });
+        }
+
+        if (user.passwordHash !== currentHash) {
+            return res.status(401).json({ success: false, message: 'Current password is incorrect. Please check your credentials.' });
+        }
+
+        user.passwordHash = newHash;
+        if (isMongoConnected) {
+            await User.updateOne({ email: normalizedEmail }, { passwordHash: newHash });
+        }
+
+        return res.json({
+            success: true,
+            message: 'Password changed successfully! Please use your new password for future sign-ins.'
+        });
+    } catch (err) {
+        return res.status(500).json({ success: false, error: err.message });
+    }
+});
+
+// GET /api/v1/admin/users - Get all registered users and pending teacher approvals
+app.get('/api/v1/admin/users', async (req, res) => {
+    try {
+        let users = [];
+        if (isMongoConnected) {
+            users = await User.find({}, '-passwordHash').lean();
+        }
+        if (!users || !users.length) {
+            users = inMemoryUsers.map(u => ({
+                id: u.id,
+                name: u.name,
+                email: u.email,
+                role: u.role,
+                status: u.status || 'Active',
+                schoolName: u.schoolName,
+                gradeLevel: u.gradeLevel,
+                approved: u.approved !== false
+            }));
+        }
+
+        const pendingTeachers = [
+            { id: 'tch-req-001', name: 'Ramesh Sundaram', email: 'ramesh.teacher@school.edu.in', schoolName: 'District Rural High School', requestedRole: 'Teacher', date: 'July 27' },
+            { id: 'tch-req-002', name: 'Meenakshi Devi', email: 'meenakshi@school.edu.in', schoolName: 'Saran Primary School', requestedRole: 'Teacher', date: 'July 28' }
+        ];
+
+        return res.json({
+            success: true,
+            totalUsers: users.length,
+            users: users,
+            pendingTeachers: pendingTeachers
+        });
+    } catch (err) {
+        return res.status(500).json({ success: false, error: err.message });
+    }
+});
+
+// POST /api/v1/admin/approve-teacher - Approve teacher account request
+app.post('/api/v1/admin/approve-teacher', (req, res) => {
+    const { teacherId } = req.body;
+    return res.json({
+        success: true,
+        message: `Teacher account approved successfully! Granted Educator permissions.`,
+        approvedTeacherId: teacherId
+    });
+});
+
+// POST /api/v1/admin/toggle-user-status - Toggle Active / Suspended status
+app.post('/api/v1/admin/toggle-user-status', (req, res) => {
+    const { userId, newStatus } = req.body;
+    return res.json({
+        success: true,
+        message: `User account status changed to ${newStatus}.`,
+        userId: userId,
+        status: newStatus
+    });
+});
+
 // STORY 11 MIDDLEWARE: Sliding-Window Rate Limiter
 function nlpRateLimiter(req, res, next) {
     const clientIp = req.ip || req.headers['x-forwarded-for'] || '127.0.0.1';
@@ -1140,6 +1288,7 @@ app.get('/api/v1/explanation/analytics', (req, res) => {
         },
         recentFeedback: EXPLANATION_FEEDBACK_STORE.slice(0, 5)
     });
+});
 // 404 Handler for Unmatched API Endpoints
 app.use('/api/*', (req, res) => {
     return res.status(404).json({

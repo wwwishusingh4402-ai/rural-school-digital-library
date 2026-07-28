@@ -2848,6 +2848,21 @@ button, input, select, textarea {
     animation: skeletonShimmer 1.5s infinite;
 }
 
+.avatar-preset-img {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    object-fit: cover;
+    cursor: pointer;
+    border: 3px solid transparent;
+    transition: all 0.2s ease;
+}
+
+.avatar-preset-img:hover {
+    border-color: var(--primary-600);
+    transform: scale(1.1);
+}
+
 @keyframes skeletonShimmer {
     0% { background-position: 200% 0; }
     100% { background-position: -200% 0; }
