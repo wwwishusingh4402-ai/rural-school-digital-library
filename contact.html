@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Rural School Digital Library</title>
+    <meta name="description" content="Get in touch with the Rural School Digital Library support team, educators, and technology administration.">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="top-nav">
+        <div class="nav-container">
+            <div class="brand-group">
+                <div class="brand-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-title">ज्ञानगंगा Digital Lib</span>
+                    <span class="brand-subtitle">Contact Support</span>
+                </div>
+            </div>
+            <nav class="platform-grouped-nav">
+                <a href="index.html" class="nav-group-btn">Home</a>
+                <a href="about.html" class="nav-group-btn">About Us</a>
+                <a href="help.html" class="nav-group-btn">Help & FAQ</a>
+                <a href="contact.html" class="nav-group-btn active">Contact</a>
+            </nav>
+            <a href="login.html" class="btn btn-primary" style="height: 40px; padding: 0 18px;">🔑 Portal Login</a>
+        </div>
+    </header>
+
+    <main class="main-content" style="max-width: 900px; margin: 2rem auto; padding: 0 1.5rem;">
+        <section class="dashboard-section-card">
+            <span class="section-badge">SUPPORT & INQUIRIES</span>
+            <h1 style="font-size: 2rem; margin: 6px 0 16px 0;">Get in Touch</h1>
+
+            <form onsubmit="event.preventDefault(); alert('Thank you! Your message has been sent to school library support.'); this.reset();" class="auth-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="cntName">Your Name <span class="required">*</span></label>
+                        <input type="text" id="cntName" required placeholder="e.g. Aarav Kumar" style="height: 46px;">
+                    </div>
+                    <div class="form-group">
+                        <label for="cntEmail">Email Address <span class="required">*</span></label>
+                        <input type="email" id="cntEmail" required placeholder="name@school.edu.in" style="height: 46px;">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="cntSubject">Subject <span class="required">*</span></label>
+                    <input type="text" id="cntSubject" required placeholder="e.g. Book request inquiry / Technical support" style="height: 46px;">
+                </div>
+
+                <div class="form-group">
+                    <label for="cntMsg">Message <span class="required">*</span></label>
+                    <textarea id="cntMsg" rows="5" required placeholder="Type your message here..." style="padding: 12px; border-radius: 12px; border: 1px solid var(--border-color);"></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="height: 46px; padding: 0 28px;">📤 Send Message</button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

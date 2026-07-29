@@ -1,0 +1,71 @@
+/* STORY 23 STYLES: Material Design Multi-Criteria Search & Filter Sidebar */
+
+:root {
+    --s23-primary: #6366f1;
+    --s23-primary-hover: #4f46e5;
+    --s23-bg-card: #ffffff;
+    --s23-border: #e0e7ff;
+    --s23-text-main: #0f172a;
+    --s23-text-muted: #64748b;
+    --s23-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="dark"] {
+    --s23-bg-card: #1e293b;
+    --s23-border: #312e81;
+    --s23-text-main: #f8fafc;
+    --s23-text-muted: #94a3b8;
+}
+
+.s23-hero-section {
+    background: linear-gradient(135deg, #312e81 0%, #6366f1 100%);
+    color: #ffffff;
+    padding: 2.5rem 2rem;
+    border-radius: 16px;
+    margin-bottom: 2rem;
+    box-shadow: 0 10px 25px -5px rgba(99, 102, 241, 0.35);
+}
+
+.s23-layout {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 1.5rem;
+}
+
+@media (max-width: 900px) {
+    .s23-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+.s23-filter-sidebar {
+    background: var(--s23-bg-card);
+    border: 1px solid var(--s23-border);
+    border-radius: 12px;
+    padding: 1.25rem;
+    box-shadow: var(--s23-shadow);
+    height: fit-content;
+}
+
+.s23-sidebar-group {
+    margin-bottom: 1.25rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--s23-border);
+}
+
+.s23-sidebar-title {
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--s23-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.6rem;
+}
+
+mark.s23-highlight {
+    background: #fef08a;
+    color: #854d0e;
+    padding: 0.1em 0.3em;
+    border-radius: 4px;
+    font-weight: 700;
+}

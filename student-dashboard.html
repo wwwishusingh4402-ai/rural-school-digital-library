@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Learning Portal | Rural School Digital Library</title>
+    <meta name="description" content="Personalized student learning portal for reading digital textbooks, borrowing & returning books, tracking reading progress, requesting books, and AI explanation assistance.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="auth-guard.js"></script>
+    <script src="student-loans.js"></script>
+</head>
+<body>
+
+    <!-- Top Navigation Header -->
+    <header class="top-nav">
+        <div class="nav-container">
+            <div class="brand-group">
+                <div class="brand-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                        <path d="M12 6v6"></path>
+                        <path d="M9 9h6"></path>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-title">ज्ञानगंगा Digital Lib</span>
+                    <span class="brand-subtitle">Student Learning Portal</span>
+                </div>
+            </div>
+
+            <!-- Notifications Bell & Profile -->
+            <div style="display: flex; align-items: center; gap: 14px;">
+                <div class="notif-bell-wrap" id="notifBellBtn" title="Notifications">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+                    <span class="notif-badge" id="notifBadgeCount">1</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- NOTIFICATIONS DRAWER -->
+    <div class="notif-drawer" id="notifDrawer">
+        <div class="notif-header">
+            <h3>Notifications & Alerts</h3>
+            <button type="button" class="btn btn-sm btn-link" onclick="window.RuralLibStudentLoans.markAllNotificationsRead(); renderNotifications();">Mark All Read</button>
+        </div>
+        <div class="notif-body" id="notifListContainer">
+            <!-- Rendered by JS -->
+        </div>
+    </div>
+
+    <main class="main-content" style="max-width: 1320px; margin: 2rem auto; padding: 0 1.5rem;">
+        
+        <!-- STUDENT HERO BANNER -->
+        <section class="dashboard-hero-banner student-hero">
+            <div class="hero-banner-content">
+                <span class="badge student-hero-badge">🎓 Student Learning Hub</span>
+                <h1 id="welcomeStudentGreeting">Welcome back, Student!</h1>
+                <p>Track your borrowed textbooks, search 28+ digital resources, practice with Hugging Face AI explanations, and monitor reading progress.</p>
+            </div>
+            <div class="hero-banner-actions">
+                <a href="story15.html" class="btn btn-primary">📖 Open Reader Pro</a>
+                <a href="#bookSearchSection" class="btn btn-outline" style="color:white; border-color:white;">🔍 Search Books</a>
+            </div>
+        </section>
+
+        <!-- STATS OVERVIEW GRID -->
+        <section class="stats-grid" style="margin-top: 1.5rem;">
+            <div class="stat-card">
+                <div class="stat-icon icon-blue">📚</div>
+                <div class="stat-data">
+                    <span class="stat-value" id="activeLoansCount">1 Book</span>
+                    <span class="stat-label">Currently Borrowed</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon icon-green">⏱️</div>
+                <div class="stat-data">
+                    <span class="stat-value" id="totalHistoryHours">14.5 Hours</span>
+                    <span class="stat-label">Reading Time Completed</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon icon-purple">🔥</div>
+                <div class="stat-data">
+                    <span class="stat-value">5 Day Streak</span>
+                    <span class="stat-label">Active Learning Habit</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon icon-teal">🔖</div>
+                <div class="stat-data">
+                    <span class="stat-value" id="savedWishlistCount">3 Books</span>
+                    <span class="stat-label">Saved Wishlist</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 1: MY ACTIVE BORROWED BOOKS (BORROW & RETURN ENGINE) -->
+        <section class="dashboard-section-card" style="margin-top: 2rem;">
+            <div class="section-title-row">
+                <div class="section-title-group">
+                    <span class="section-badge">CURRENT LOANS</span>
+                    <h2>My Borrowed Digital Textbooks</h2>
+                </div>
+                <span style="font-size: 0.85rem; color: var(--text-muted);">Max loan period: 14 Days</span>
+            </div>
+
+            <div id="activeLoansContainer">
+                <!-- Rendered dynamically by JS -->
+            </div>
+        </section>
+
+        <!-- SECTION 2: BOOK SEARCH & EXPLORER (BOOK DETAILS & BORROW BUTTON) -->
+        <section class="dashboard-section-card" id="bookSearchSection">
+            <div class="section-title-row">
+                <div class="section-title-group">
+                    <span class="section-badge">LIBRARY CATALOG EXPLORER</span>
+                    <h2>Search & Borrow Digital Books</h2>
+                </div>
+            </div>
+
+            <!-- Search Filters Bar -->
+            <div style="display: flex; gap: 14px; margin-bottom: 20px; flex-wrap: wrap;">
+                <input type="text" id="studentSearchInput" placeholder="🔍 Search by title, author, or subject..." style="flex: 1; min-width: 260px; height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--border-color);">
+                <select id="studentCategoryFilter" style="height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--border-color);">
+                    <option value="all">All Categories</option>
+                    <option value="Science">Science & Nature</option>
+                    <option value="Mathematics">Mathematics</option>
+                    <option value="Folk">Folk Tales</option>
+                    <option value="Agriculture">Agriculture</option>
+                </select>
+            </div>
+
+            <div class="featured-books-grid" id="studentCatalogGrid">
+                <!-- Rendered dynamically -->
+            </div>
+        </section>
+
+        <!-- SECTION 3: READING HISTORY & SAVED BOOKS DUAL GRID -->
+        <div class="dashboard-dual-grid" style="margin-top: 2rem;">
+            <!-- Reading History Card -->
+            <div class="dashboard-section-card">
+                <div class="section-badge">READING HISTORY</div>
+                <h3 style="font-size: 1.2rem; margin: 6px 0 14px 0;">Completed Books Timeline</h3>
+                <div id="readingHistoryContainer">
+                    <!-- Rendered by JS -->
+                </div>
+            </div>
+
+            <!-- Saved Wishlist Card -->
+            <div class="dashboard-section-card">
+                <div class="section-badge">SAVED WISHLIST</div>
+                <h3 style="font-size: 1.2rem; margin: 6px 0 14px 0;">Bookmarked Resources</h3>
+                <div id="savedWishlistContainer">
+                    <!-- Rendered by JS -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- BOOK DETAILS & BORROW MODAL -->
+    <div class="modal-backdrop" id="bookDetailsModalBackdrop" role="dialog" aria-modal="true">
+        <div class="modal-card modal-md">
+            <div class="modal-header">
+                <div class="modal-title-group">
+                    <div class="modal-badge" id="modalBookCategory">SCIENCE & NATURE</div>
+                    <h2 id="modalBookTitle">Book Title</h2>
+                    <span class="modal-subtitle" id="modalBookAuthor">by Author</span>
+                </div>
+                <button class="close-modal-btn" onclick="closeBookDetailsModal()">&times;</button>
+            </div>
+            <div class="modal-body" style="display: flex; gap: 20px;">
+                <img id="modalBookCover" src="assets/images/science.jpg" style="width: 120px; height: 160px; object-fit: cover; border-radius: 12px;">
+                <div style="flex: 1; font-size: 0.9rem; line-height: 1.6;">
+                    <p id="modalBookDesc">Comprehensive digital textbook resource.</p>
+                    <div style="margin-top: 12px; font-size: 0.85rem; color: var(--text-secondary);">
+                        <div><strong>Grade Level:</strong> <span id="modalBookGrade">Class 8</span></div>
+                        <div><strong>Language:</strong> <span id="modalBookLanguage">Hindi & English</span></div>
+                        <div><strong>Available Copies:</strong> <span id="modalBookStock" style="color: #10b981; font-weight: 700;">5 Copies</span></div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" onclick="closeBookDetailsModal()">Close</button>
+                <button type="button" class="btn btn-primary" id="modalBorrowBtn">Borrow Book Now</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="auth-header-init.js"></script>
+    <script src="nav-global.js"></script>
+    <script>
+        let allCatalogBooks = [];
+        let selectedBookForModal = null;
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            const user = window.RuralLibAuth ? window.RuralLibAuth.getUser() : null;
+            if (user) {
+                document.getElementById('welcomeStudentGreeting').textContent = `Welcome back, ${user.name}! 🎓`;
+            }
+
+            // Notification Bell Drawer Toggle
+            const bell = document.getElementById('notifBellBtn');
+            const drawer = document.getElementById('notifDrawer');
+            if (bell && drawer) {
+                bell.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    drawer.classList.toggle('active');
+                });
+                document.addEventListener('click', () => drawer.classList.remove('active'));
+            }
+
+            renderNotifications();
+            renderLoansAndStats();
+            renderHistoryAndSaved();
+
+            // Fetch Catalog Books
+            try {
+                const res = await fetch('/api/v1/books');
+                if (res.ok) {
+                    const data = await res.json();
+                    allCatalogBooks = Array.isArray(data) ? data : (data.books || []);
+                    renderStudentCatalog(allCatalogBooks);
+                }
+            } catch (e) {
+                console.warn('[Student Dashboard] Failed to load catalog from server. Using local cache.', e);
+                allCatalogBooks = JSON.parse(localStorage.getItem('rural_lib_books_v1') || '[]');
+                renderStudentCatalog(allCatalogBooks);
+            }
+
+            // Search filter listener
+            document.getElementById('studentSearchInput').addEventListener('input', filterCatalog);
+            document.getElementById('studentCategoryFilter').addEventListener('change', filterCatalog);
+        });
+
+        function renderNotifications() {
+            const notifs = window.RuralLibStudentLoans.getNotifications();
+            const unreadCount = notifs.filter(n => !n.read).length;
+            document.getElementById('notifBadgeCount').textContent = unreadCount;
+
+            const container = document.getElementById('notifListContainer');
+            if (!container) return;
+
+            if (!notifs.length) {
+                container.innerHTML = '<div style="padding: 20px; text-align: center; color: var(--text-muted);">No new notifications</div>';
+                return;
+            }
+
+            container.innerHTML = notifs.map(n => `
+                <div class="announcement-item ${n.read ? '' : 'unread'}" style="background: ${n.read ? 'transparent' : 'var(--primary-50)'};">
+                    <div style="font-size: 1.2rem;">${n.type === 'success' ? '✅' : 'ℹ️'}</div>
+                    <div>
+                        <strong>${n.title}</strong>
+                        <p>${n.message}</p>
+                        <small style="font-size: 0.72rem; color: var(--text-muted);">${new Date(n.timestamp).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</small>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderLoansAndStats() {
+            const loans = window.RuralLibStudentLoans.getLoans();
+            document.getElementById('activeLoansCount').textContent = loans.length + ' Book' + (loans.length !== 1 ? 's' : '');
+
+            const container = document.getElementById('activeLoansContainer');
+            if (!container) return;
+
+            if (!loans.length) {
+                container.innerHTML = `
+                    <div style="text-align: center; padding: 2rem; background: var(--bg-surface-hover); border-radius: 16px; color: var(--text-muted);">
+                        <p>You have no active borrowed books. Search the catalog below to borrow your next digital textbook!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = loans.map(loan => `
+                <div class="reading-resume-card" style="margin-bottom: 12px;">
+                    <img src="${loan.coverUrl}" alt="${loan.title}" class="resume-cover-img">
+                    <div class="resume-details">
+                        <div class="category-badge">${loan.category}</div>
+                        <h3>${loan.title}</h3>
+                        <p class="resume-author">by ${loan.author} • Due: ${new Date(loan.dueDate).toLocaleDateString()}</p>
+                        <div class="progress-bar-wrap">
+                            <div class="progress-bar-label">
+                                <span>Reading Progress</span>
+                                <strong>${loan.progressPercent || 0}% Completed</strong>
+                            </div>
+                            <div class="progress-track">
+                                <div class="progress-fill" style="width: ${loan.progressPercent || 0}%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="resume-action-box">
+                        <a href="story15.html" class="btn btn-primary btn-sm">Read Now</a>
+                        <button type="button" class="btn btn-outline btn-sm" style="color: var(--accent-rose); border-color: var(--accent-rose);" onclick="handleReturnBook('${loan.id}')">Return Book</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderHistoryAndSaved() {
+            const history = window.RuralLibStudentLoans.getHistory();
+            const savedIds = window.RuralLibStudentLoans.getSaved();
+
+            let totalHours = history.reduce((sum, h) => sum + (h.durationHours || 2), 14.5);
+            document.getElementById('totalHistoryHours').textContent = totalHours.toFixed(1) + ' Hours';
+            document.getElementById('savedWishlistCount').textContent = savedIds.length + ' Books';
+
+            const histContainer = document.getElementById('readingHistoryContainer');
+            if (histContainer) {
+                histContainer.innerHTML = history.slice(0, 3).map(h => `
+                    <div class="announcement-item" style="margin-bottom: 8px;">
+                        <div style="font-size: 1.2rem;">🏆</div>
+                        <div>
+                            <strong>${h.title}</strong>
+                            <p>Completed on ${new Date(h.completedDate).toLocaleDateString()} • ${h.durationHours} hrs read</p>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            const savedContainer = document.getElementById('savedWishlistContainer');
+            if (savedContainer) {
+                savedContainer.innerHTML = `
+                    <div style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.6;">
+                        <div>📌 <strong>${savedIds.length} Textbooks Bookmarked</strong></div>
+                        <p style="margin-top: 4px; font-size: 0.8rem;">Saved for quick offline access during low bandwidth connectivity.</p>
+                        <a href="story3.html" class="btn btn-sm btn-outline" style="margin-top: 10px;">Inspect Offline Cache</a>
+                    </div>
+                `;
+            }
+        }
+
+        function renderStudentCatalog(books) {
+            const container = document.getElementById('studentCatalogGrid');
+            if (!container) return;
+
+            const savedIds = window.RuralLibStudentLoans.getSaved();
+            const loans = window.RuralLibStudentLoans.getLoans();
+
+            container.innerHTML = books.map(book => {
+                const isBorrowed = loans.some(l => l.id === book.id || l.title === book.title);
+                const isSaved = savedIds.includes(book.id);
+
+                return `
+                    <div class="featured-book-card">
+                        <div class="book-card-cover-wrap">
+                            <img src="${book.coverUrl || book.coverImage || 'assets/images/science.jpg'}" alt="${book.title}" class="book-cover-img">
+                            <span class="category-chip">${book.category || 'General'}</span>
+                        </div>
+                        <div class="book-card-body">
+                            <h4 class="book-card-title">${book.title}</h4>
+                            <p class="book-card-author">by ${book.author}</p>
+                            <p class="book-card-desc">${book.description || book.shortDesc || 'NCERT Rural digital textbook edition.'}</p>
+                            <div class="book-card-footer">
+                                <span class="stock-status-chip">${book.availableCopies || 5} Available</span>
+                                <div style="display: flex; gap: 6px;">
+                                    <button type="button" class="btn btn-sm btn-outline" onclick="openBookDetailsModal('${book.id}')">Details</button>
+                                    ${isBorrowed 
+                                        ? `<span class="badge" style="background:#e0e7ff; color:#4338ca;">Borrowed</span>`
+                                        : `<button type="button" class="btn btn-sm btn-primary" onclick="handleBorrowBookDirect('${book.id}')">Borrow</button>`
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function filterCatalog() {
+            const query = document.getElementById('studentSearchInput').value.toLowerCase().trim();
+            const cat = document.getElementById('studentCategoryFilter').value;
+
+            const filtered = allCatalogBooks.filter(b => {
+                const matchQ = (b.title || '').toLowerCase().includes(query) || (b.author || '').toLowerCase().includes(query);
+                const matchC = cat === 'all' || (b.category || '').toLowerCase().includes(cat.toLowerCase());
+                return matchQ && matchC;
+            });
+
+            renderStudentCatalog(filtered);
+        }
+
+        function openBookDetailsModal(bookId) {
+            const book = allCatalogBooks.find(b => b.id === bookId) || allCatalogBooks[0];
+            selectedBookForModal = book;
+
+            document.getElementById('modalBookCategory').textContent = (book.category || 'General').toUpperCase();
+            document.getElementById('modalBookTitle').textContent = book.title;
+            document.getElementById('modalBookAuthor').textContent = 'by ' + book.author;
+            document.getElementById('modalBookDesc').textContent = book.description || book.shortDesc || 'Digital textbook resource.';
+            document.getElementById('modalBookGrade').textContent = book.grade || book.level || 'Class 8';
+            document.getElementById('modalBookLanguage').textContent = book.language || 'Hindi & English';
+            document.getElementById('modalBookStock').textContent = (book.availableCopies || 5) + ' Copies Available';
+            if (book.coverUrl || book.coverImage) {
+                document.getElementById('modalBookCover').src = book.coverUrl || book.coverImage;
+            }
+
+            const borrowBtn = document.getElementById('modalBorrowBtn');
+            borrowBtn.onclick = () => {
+                handleBorrowBookDirect(book.id);
+                closeBookDetailsModal();
+            };
+
+            document.getElementById('bookDetailsModalBackdrop').classList.add('active');
+        }
+
+        function closeBookDetailsModal() {
+            document.getElementById('bookDetailsModalBackdrop').classList.remove('active');
+        }
+
+        function handleBorrowBookDirect(bookId) {
+            const book = allCatalogBooks.find(b => b.id === bookId);
+            if (!book) return;
+
+            const res = window.RuralLibStudentLoans.borrowBook(book);
+            alert(res.message);
+            renderLoansAndStats();
+            renderNotifications();
+            renderStudentCatalog(allCatalogBooks);
+        }
+
+        function handleReturnBook(bookId) {
+            const res = window.RuralLibStudentLoans.returnBook(bookId);
+            alert(res.message);
+            renderLoansAndStats();
+            renderNotifications();
+            renderHistoryAndSaved();
+            renderStudentCatalog(allCatalogBooks);
+        }
+    </script>
+</body>
+</html>

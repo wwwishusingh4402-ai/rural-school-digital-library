@@ -1,0 +1,75 @@
+/* STORY 18 STYLES: Offline Book List Display & Storage Management */
+
+:root {
+    --s18-primary: #10b981;
+    --s18-primary-hover: #059669;
+    --s18-bg-card: #ffffff;
+    --s18-border: #a7f3d0;
+    --s18-text-main: #0f172a;
+    --s18-text-muted: #64748b;
+    --s18-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="dark"] {
+    --s18-bg-card: #1e293b;
+    --s18-border: #064e3b;
+    --s18-text-main: #f8fafc;
+    --s18-text-muted: #94a3b8;
+}
+
+.s18-hero-section {
+    background: linear-gradient(135deg, #064e3b 0%, #10b981 100%);
+    color: #ffffff;
+    padding: 2.5rem 2rem;
+    border-radius: 16px;
+    margin-bottom: 2rem;
+    box-shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.35);
+}
+
+.s18-storage-bar {
+    background: var(--s18-bg-card);
+    border: 1px solid var(--s18-border);
+    padding: 1.25rem;
+    border-radius: 12px;
+    margin-bottom: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: var(--s18-shadow);
+}
+
+.s18-meter-container {
+    flex: 1;
+    min-width: 240px;
+}
+
+.s18-meter-track {
+    width: 100%;
+    height: 10px;
+    background: #e2e8f0;
+    border-radius: 5px;
+    overflow: hidden;
+    margin-top: 0.4rem;
+}
+
+.s18-meter-fill {
+    height: 100%;
+    background: var(--s18-primary);
+    width: 35%;
+    transition: width 0.4s ease;
+}
+
+.s18-badge-offline-download {
+    background: rgba(16, 185, 129, 0.15);
+    color: #059669;
+    border: 1px solid rgba(16, 185, 129, 0.4);
+    font-size: 0.78rem;
+    font-weight: 800;
+    padding: 0.25rem 0.65rem;
+    border-radius: 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}

@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Offline Distraction-Free Reading Mode | Rural School Digital Library</title>
+    <meta name="description" content="Read previously downloaded books offline, Previous/Next navigation, adjustable font size, light/dark/sepia themes, reading progress tracker, and error recovery options.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700&family=Fira+Code:wght@500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="story2-styles.css">
+    <link rel="stylesheet" href="story3-styles.css">
+    <link rel="stylesheet" href="story4-styles.css">
+    <link rel="stylesheet" href="story5-styles.css">
+    <link rel="stylesheet" href="story6-styles.css">
+    <link rel="stylesheet" href="story7-styles.css">
+    <link rel="stylesheet" href="story8-styles.css">
+    <link rel="stylesheet" href="story9-styles.css">
+    <link rel="stylesheet" href="story10-styles.css">
+    <link rel="stylesheet" href="story11-styles.css">
+    <link rel="stylesheet" href="story12-styles.css">
+    <link rel="stylesheet" href="story13-styles.css">
+    <link rel="stylesheet" href="story14-styles.css">
+    <link rel="stylesheet" href="story15-styles.css">
+    <script src="auth-guard.js"></script>
+</head>
+<body>
+    <!-- Top Navigation Bar -->
+    <header class="top-nav">
+        <div class="nav-container">
+            <div class="brand-group">
+                <div class="brand-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                        <path d="M12 6v6"></path>
+                        <path d="M9 9h6"></path>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-title">ज्ञानगंगा Digital Lib</span>
+                    <span class="brand-subtitle">Rural School Resource Management System</span>
+                </div>
+            </div>
+
+            <!-- Module Navigation Tabs -->
+            <nav class="platform-grouped-nav">
+            <!-- 1. HOME DASHBOARD -->
+            <a href="dashboard.html" class="nav-group-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                <span>Home Dashboard</span>
+            </a>
+
+            <!-- 2. LIBRARY CATALOG DROPDOWN -->
+            <div class="nav-dropdown-wrap">
+                <button type="button" class="nav-group-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                    <span>Library Catalog</span>
+                    <svg class="dropdown-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </button>
+                <div class="nav-dropdown-menu">
+                    <a href="story7.html" class="nav-dropdown-item">
+                        <span class="dropdown-icon">📖</span>
+                        <div>
+                            <strong>Book Catalog & Pagination</strong>
+                            <small>Browse all 28+ textbooks with local language i18n</small>
+                        </div>
+                    </a>
+                    <a href="story14.html" class="nav-dropdown-item">
+                        <span class="dropdown-icon">🔍</span>
+                        <div>
+                            <strong>Search & Multi-Criteria Filter</strong>
+                            <span class="dropdown-subtext">Real-time keyword search & filtering</span>
+                        </div>
+                    </a>
+                    <a href="story13.html" class="nav-dropdown-item">
+                        <span class="dropdown-icon">📡</span>
+                        <div>
+                            <strong>Low-Bandwidth Digital Library</strong>
+                            <span class="dropdown-subtext">Optimized catalog for rural low data connectivity</span>
+                        </div>
+                    </a>
+                    <a href="story2.html" class="nav-dropdown-item">
+                        <span class="dropdown-icon">🏷️</span>
+                        <div>
+                            <strong>Book Categories & Tagging</strong>
+                            <span class="dropdown-subtext">Filter resources by subject and grade tags</span>
+                        </div>
+                    </a>
+                    <a href="story24.html" class="nav-dropdown-item">
+                        <span class="dropdown-icon">🙋</span>
+                        <div>
+                            <strong>Student Book Requests</strong>
+                            <span class="dropdown-subtext">Request new titles & upvote peer suggestions</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 3. AI LEARNING TOOLS DROPDOWN -->
+            <div class="nav-dropdown-wrap">
+                <button type="button" class="nav-group-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                    <span>AI Learning Tools</span>
+                    <svg class="dropdown-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </button>
+                <div class="nav-dropdown-menu">
+                    <a href="story28.html" class="nav-dropdown-item">
+                        <span class="dropdown-icon">💡</span>
+                        <div>
+                            <strong>AI Explanation Display & Feedback</strong>
+                            <span class="dropdown-subtext">Hugging Face explanations with rating controls</span>
+                        </div>
+                    </a>
+                    <a href="story4.html" class="nav-dropdown-item">
+                        <span class="dropdown-icon">⭐</span>
+                        <div>
+                            <strong>AI Feedback Workbench</strong>
+                            <span class="dropdown-subtext">Rate AI explanations & submit learning feedback</span>
+                        </div>
+                    </a>
+                    <a href="story5.html" class="nav-dropdown-item">
+                        <span class="dropdown-icon">⚙️</span>
+                        <div>
+                            <strong>Express NLP API Workbench</strong>
+                            <span class="dropdown-subtext">Node.js Hugging Face transformer backend API</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 4. OFFLINE & SYNC DROPDOWN -->
+            <div class="nav-dropdown-wrap">
+                <button type="button" class="nav-group-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                    <span>Offline & Sync</span>
+                    <svg class="dropdown-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </button>
+                <div class="nav-dropdown-menu">
+                    <a href="story15.html" class="nav-dropdown-item">
+                        <span class="dropdown-icon">🧘</span>
+                        <div>
+                            <strong>Distraction-Free Reader Pro</strong>
+                            <span class="dropdown-subtext">Offline textbook reader with night mode & font sizing</span>
+                        </div>
+                    </a>
+                    <a href="story3.html" class="nav-dropdown-item">
+                        <span class="dropdown-icon">⚡</span>
+                        <div>
+                            <strong>Offline Reading Mode</strong>
+                            <span class="dropdown-subtext">IndexedDB local storage for rural school network drops</span>
+                        </div>
+                    </a>
+                    <a href="story18.html" class="nav-dropdown-item">
+                        <span class="dropdown-icon">💾</span>
+                        <div>
+                            <strong>Offline Storage & Cache Inspector</strong>
+                            <span class="dropdown-subtext">Manage local storage quota & inspect offline books</span>
+                        </div>
+                    </a>
+                    <a href="story17.html" class="nav-dropdown-item">
+                        <span class="dropdown-icon">🔄</span>
+                        <div>
+                            <strong>Progress Tracking & Background Sync</strong>
+                            <span class="dropdown-subtext">Automatic reading progress tracking & auto-sync</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 5. ADMINISTRATION DROPDOWN -->
+            <div class="nav-dropdown-wrap">
+                <button type="button" class="nav-group-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                    <span>Administration</span>
+                    <svg class="dropdown-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </button>
+                <div class="nav-dropdown-menu">
+                    <a href="index.html" class="nav-dropdown-item">
+                        <span class="dropdown-icon">✏️</span>
+                        <div>
+                            <strong>Catalog Manager & Add Book</strong>
+                            <span class="dropdown-subtext">Edit details, add new titles, & manage physical stock</span>
+                        </div>
+                    </a>
+                    <a href="story20.html" class="nav-dropdown-item">
+                        <span class="dropdown-icon">📊</span>
+                        <div>
+                            <strong>Enterprise Admin Dashboard</strong>
+                            <span class="dropdown-subtext">High-level library statistics, metrics & CRUD APIs</span>
+                        </div>
+                    </a>
+                    <a href="story25.html" class="nav-dropdown-item">
+                        <span class="dropdown-icon">🛡️</span>
+                        <div>
+                            <strong>Book Audit Trail & Soft Delete</strong>
+                            <span class="dropdown-subtext">Soft deletion, restore recycle bin & librarian logs</span>
+                        </div>
+                    </a>
+                    <a href="story19.html" class="nav-dropdown-item">
+                        <span class="dropdown-icon">🌐</span>
+                        <div>
+                            <strong>Multilingual i18n Translation Manager</strong>
+                            <span class="dropdown-subtext">Manage Hindi/English UI translations & preferences</span>
+                        </div>
+                    </a>
+                    <a href="story8.html" class="nav-dropdown-item">
+                        <span class="dropdown-icon">🗄️</span>
+                        <div>
+                            <strong>Database Data Model Inspector</strong>
+                            <span class="dropdown-subtext">MongoDB & Mongoose schema analytics</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </nav>
+        </div>
+    </header>
+
+    <main class="main-content" style="max-width: 1200px; margin: 2rem auto; padding: 0 1.5rem;">
+        <div id="s15ReaderWrapper" class="s15-reader-wrapper" data-reader-theme="light">
+            <!-- Reader Control Toolbar -->
+            <header class="s15-toolbar">
+                <div class="s15-book-meta">
+                    <span class="s15-offline-badge">⚡ Offline Ready</span>
+                    <h2 id="s15BookTitleHeader" style="font-size: 1.1rem; font-weight: 700; color: var(--s15-text-main);">
+                        Book Title
+                    </h2>
+                </div>
+
+                <div class="s15-controls-group">
+                    <select id="s15BookSelect" class="s15-select-theme" aria-label="Select Offline Book">
+                        <option value="b1">📖 विज्ञान ज्ञान - भाग १ (Hindi)</option>
+                        <option value="b2">📘 Basic Mathematics (English)</option>
+                        <option value="corrupted">⚠️ Test Corrupted File Recovery</option>
+                    </select>
+
+                    <button id="s15FontDecrease" class="s15-btn-icon" title="Decrease Font Size">A-</button>
+                    <span id="s15FontSizeLabel" style="font-size: 0.85rem; font-weight: 700; min-width: 35px; text-align: center;">17px</span>
+                    <button id="s15FontIncrease" class="s15-btn-icon" title="Increase Font Size">A+</button>
+
+                    <select id="s15ThemeSelect" class="s15-select-theme" aria-label="Reader Theme">
+                        <option value="light">☀️ Light Theme</option>
+                        <option value="dark">🌙 Dark Theme</option>
+                        <option value="sepia">📜 Sepia Theme</option>
+                    </select>
+                </div>
+            </header>
+
+            <!-- Distraction-Free Reader Content Frame -->
+            <main id="s15ReaderFrame" class="s15-reader-frame" aria-label="Book Page Content">
+                <div id="s15PageContent" class="s15-page-content">
+                    <!-- Dynamic page text loaded by story15-app.js -->
+                </div>
+            </main>
+
+            <!-- Corrupted File Error State -->
+            <section id="s15ErrorView" class="s15-error-box" style="display: none;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-bottom: 1rem;"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                <h3 style="font-size: 1.25rem; font-weight: 800; margin-bottom: 0.5rem;">File Missing or Corrupted</h3>
+                <p style="font-size: 0.95rem; line-height: 1.5; margin-bottom: 1.5rem;">
+                    The downloaded book cache appears to be corrupted or incompletely stored on this offline device.
+                </p>
+                <button class="s15-nav-btn" style="margin: 0 auto;" onclick="window.story15App.repairAndRecover()">
+                    🔧 Repair Cache & Restore Content
+                </button>
+            </section>
+
+            <!-- Navigation & Progress Bar -->
+            <footer id="s15NavBar" class="s15-navigation-bar">
+                <div class="s15-progress-track">
+                    <div id="s15ProgressFill" class="s15-progress-fill"></div>
+                </div>
+
+                <div class="s15-nav-controls">
+                    <button id="s15PrevBtn" class="s15-nav-btn" onclick="window.story15App.prevPage()">
+                        ❮ Previous Page
+                    </button>
+
+                    <span id="s15PageStatus" style="font-weight: 700; font-size: 0.9rem; color: var(--s15-text-muted);">
+                        Page 1 of 5
+                    </span>
+
+                    <button id="s15NextBtn" class="s15-nav-btn" onclick="window.story15App.nextPage()">
+                        Next Page ❯
+                    </button>
+                </div>
+            </footer>
+        </div>
+    </main>
+
+    <script src="story15-app.js"></script>
+    <script src="auth-header-init.js"></script>
+    <script src="nav-global.js"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help Centre & FAQ | Rural School Digital Library</title>
+    <meta name="description" content="Frequently asked questions, student borrowing guides, offline reading instructions, and educator help.">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="top-nav">
+        <div class="nav-container">
+            <div class="brand-group">
+                <div class="brand-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-title">ज्ञानगंगा Digital Lib</span>
+                    <span class="brand-subtitle">Help Centre & Support</span>
+                </div>
+            </div>
+            <nav class="platform-grouped-nav">
+                <a href="index.html" class="nav-group-btn">Home</a>
+                <a href="about.html" class="nav-group-btn">About Us</a>
+                <a href="help.html" class="nav-group-btn active">Help & FAQ</a>
+                <a href="contact.html" class="nav-group-btn">Contact</a>
+            </nav>
+            <a href="login.html" class="btn btn-primary" style="height: 40px; padding: 0 18px;">🔑 Portal Login</a>
+        </div>
+    </header>
+
+    <main class="main-content" style="max-width: 1000px; margin: 2rem auto; padding: 0 1.5rem;">
+        <section class="dashboard-hero-banner" style="background: linear-gradient(135deg, #1e3a8a 0%, #172554 100%);">
+            <span class="badge" style="background: rgba(255,255,255,0.2); color: white;">HELP CENTRE</span>
+            <h1 style="font-size: 2.2rem; margin: 10px 0;">Frequently Asked Questions</h1>
+            <p style="font-size: 1rem; opacity: 0.9;">Find quick answers for borrowing digital textbooks, offline sync, AI explanation tutors, and account permissions.</p>
+        </section>
+
+        <section class="dashboard-section-card" style="margin-top: 2rem;">
+            <div style="display: flex; flex-direction: column; gap: 16px;">
+                <div style="padding: 16px; background: var(--bg-surface-hover); border-radius: 12px;">
+                    <strong style="font-size: 1.05rem; color: var(--primary-600);">Q: How does offline book borrowing work?</strong>
+                    <p style="margin-top: 6px; font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6;">A: When you click "Borrow Book" on your Student Portal while connected to internet, the digital textbook is automatically cached to your device's local storage (IndexedDB). You can read it anytime offline for up to 14 days.</p>
+                </div>
+
+                <div style="padding: 16px; background: var(--bg-surface-hover); border-radius: 12px;">
+                    <strong style="font-size: 1.05rem; color: var(--primary-600);">Q: What is the AI Concept Tutor?</strong>
+                    <p style="margin-top: 6px; font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6;">A: The AI Concept Tutor uses Hugging Face Flan-T5 transformers to explain complex textbook passages in simple Hindi or English with bullet-point concept summaries.</p>
+                </div>
+
+                <div style="padding: 16px; background: var(--bg-surface-hover); border-radius: 12px;">
+                    <strong style="font-size: 1.05rem; color: var(--primary-600);">Q: How do educators approve student book requests?</strong>
+                    <p style="margin-top: 6px; font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6;">A: Teachers log into the Educator Console, view the Student Book Requests queue, and click "Approve & Procure" to add the title to the official school library inventory.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
