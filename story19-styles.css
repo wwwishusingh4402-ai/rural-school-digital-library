@@ -1,0 +1,88 @@
+/* STORY 19 STYLES: Multi-Language i18n Translation & Preference Manager */
+
+:root {
+    --s19-primary: #ec4899;
+    --s19-primary-hover: #db2777;
+    --s19-bg-card: #ffffff;
+    --s19-border: #fbcfe8;
+    --s19-text-main: #0f172a;
+    --s19-text-muted: #64748b;
+    --s19-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="dark"] {
+    --s19-bg-card: #1e293b;
+    --s19-border: #831843;
+    --s19-text-main: #f8fafc;
+    --s19-text-muted: #94a3b8;
+}
+
+.s19-hero-section {
+    background: linear-gradient(135deg, #831843 0%, #ec4899 100%);
+    color: #ffffff;
+    padding: 2.5rem 2rem;
+    border-radius: 16px;
+    margin-bottom: 2rem;
+    box-shadow: 0 10px 25px -5px rgba(236, 72, 153, 0.35);
+}
+
+.s19-lang-bar {
+    background: var(--s19-bg-card);
+    border: 1px solid var(--s19-border);
+    padding: 1.25rem;
+    border-radius: 12px;
+    margin-bottom: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: var(--s19-shadow);
+}
+
+.s19-lang-btn {
+    padding: 0.6rem 1.1rem;
+    border: 1px solid var(--s19-border);
+    background: var(--s19-bg-card);
+    color: var(--s19-text-main);
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.s19-lang-btn.active {
+    background: var(--s19-primary);
+    color: #ffffff;
+    border-color: var(--s19-primary);
+    box-shadow: 0 4px 12px rgba(236, 72, 153, 0.3);
+}
+
+.s19-playground-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.s19-card {
+    background: var(--s19-bg-card);
+    border: 1px solid var(--s19-border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: var(--s19-shadow);
+}
+
+.s19-diagnostics-box {
+    background: rgba(236, 72, 153, 0.05);
+    border: 1px dashed var(--s19-primary);
+    padding: 1rem;
+    border-radius: 8px;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.88rem;
+    color: var(--s19-text-main);
+}

@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise Admin Dashboard | Rural School Digital Library</title>
+    <meta name="description" content="Master administrative management console for system configuration, user access control, teacher approvals, book catalog CRUD, activity monitoring, analytics charts, and report exports.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="auth-guard.js"></script>
+</head>
+<body>
+
+    <!-- Top Navigation Header -->
+    <header class="top-nav">
+        <div class="nav-container">
+            <div class="brand-group">
+                <div class="brand-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-title">ज्ञानगंगा Digital Lib</span>
+                    <span class="brand-subtitle">Master Administration Console</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content" style="max-width: 1380px; margin: 2rem auto; padding: 0 1.5rem;">
+        
+        <!-- ADMIN HERO BANNER -->
+        <section class="dashboard-hero-banner" style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%); border-left: 6px solid var(--accent-teal);">
+            <div class="hero-banner-content">
+                <span class="badge" style="background: rgba(13, 148, 136, 0.25); color: #2dd4bf; border: 1px solid #0d9488;">🛡️ System Administration & Governance</span>
+                <h1>Master Enterprise Control Console</h1>
+                <p>Manage registered user accounts, approve pending educator registrations, inspect digital textbook inventory, monitor real-time AI analytics, and export CSV audit reports.</p>
+            </div>
+            <div class="hero-banner-actions">
+                <button type="button" class="btn btn-primary" onclick="exportUsersToCSV()">📥 Export Users Report (CSV)</button>
+                <button type="button" class="btn btn-outline" style="color: white; border-color: white;" onclick="exportAuditToCSV()">📜 Export Audit Log (CSV)</button>
+            </div>
+        </section>
+
+        <!-- ADMIN METRIC OVERVIEW CARDS -->
+        <section class="stats-grid" style="margin-top: 1.5rem;">
+            <div class="stat-card">
+                <div class="stat-icon icon-blue">👥</div>
+                <div class="stat-data">
+                    <span class="stat-value" id="adminTotalUsers">1,240 Users</span>
+                    <span class="stat-label">Total Accounts (Students & Teachers)</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon icon-green">📚</div>
+                <div class="stat-data">
+                    <span class="stat-value">28 Titles</span>
+                    <span class="stat-label">Catalog Digital Books</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon icon-purple">👩‍🏫</div>
+                <div class="stat-data">
+                    <span class="stat-value" id="adminPendingTeachers">2 Pending</span>
+                    <span class="stat-label">Teacher Approval Requests</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon icon-teal">⚡</div>
+                <div class="stat-data">
+                    <span class="stat-value">99.9% Uptime</span>
+                    <span class="stat-label">Express & MongoDB Server</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ADMIN NAVIGATION TABS -->
+        <div class="auth-tabs" style="margin-top: 2rem; background: var(--bg-surface);">
+            <button type="button" class="auth-tab-btn active" id="tabAdminUsersBtn">👥 User Management & Approvals</button>
+            <button type="button" class="auth-tab-btn" id="tabAdminBooksBtn">📚 Book Catalog & Inventory</button>
+            <button type="button" class="auth-tab-btn" id="tabAdminAnalyticsBtn">📊 Visual Analytics & Charts</button>
+            <button type="button" class="auth-tab-btn" id="tabAdminCategoriesBtn">🏷️ Category Manager</button>
+            <button type="button" class="auth-tab-btn" id="tabAdminActivityBtn">📜 Activity Audit Log</button>
+            <button type="button" class="auth-tab-btn" id="tabAdminSettingsBtn">⚙️ System Settings</button>
+        </div>
+
+        <!-- SECTION 1: USER MANAGEMENT & TEACHER APPROVAL QUEUE -->
+        <section class="dashboard-section-card" id="secAdminUsers">
+            <!-- PENDING TEACHER APPROVALS QUEUE -->
+            <div style="background: var(--primary-50); border: 1px solid var(--primary-100); border-radius: 16px; padding: 20px; margin-bottom: 24px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                    <div>
+                        <span class="badge" style="background: var(--primary-600); color: white;">REQUIRES ACTION</span>
+                        <h3 style="font-size: 1.1rem; margin-top: 4px;">Pending Educator Account Approvals</h3>
+                    </div>
+                </div>
+                <div id="pendingTeacherQueueList">
+                    <!-- Rendered by JS -->
+                </div>
+            </div>
+
+            <!-- REGISTERED USER DIRECTORY TABLE -->
+            <div class="section-title-row">
+                <div class="section-title-group">
+                    <span class="section-badge">USER DIRECTORY</span>
+                    <h2>Registered Accounts Directory</h2>
+                </div>
+                <div style="display: flex; gap: 10px;">
+                    <select id="adminUserRoleFilter" style="height: 38px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--border-color);">
+                        <option value="all">All Roles</option>
+                        <option value="student">Students</option>
+                        <option value="teacher">Teachers & Librarians</option>
+                    </select>
+                </div>
+            </div>
+
+            <div style="overflow-x: auto;">
+                <table class="data-table" style="width: 100%; border-collapse: collapse; font-size: 0.9rem;">
+                    <thead>
+                        <tr style="background: var(--bg-surface-hover); text-align: left; border-bottom: 2px solid var(--border-color);">
+                            <th style="padding: 12px 16px;">User Name</th>
+                            <th style="padding: 12px 16px;">Email</th>
+                            <th style="padding: 12px 16px;">Role</th>
+                            <th style="padding: 12px 16px;">School / Grade</th>
+                            <th style="padding: 12px 16px;">Status</th>
+                            <th style="padding: 12px 16px; text-align: right;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminUserDirectoryTbody">
+                        <!-- Rendered by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- SECTION 2: BOOK CATALOG & INVENTORY CONTROLS -->
+        <section class="dashboard-section-card" id="secAdminBooks" style="display: none;">
+            <div class="section-title-row">
+                <div class="section-title-group">
+                    <span class="section-badge">CATALOG MANAGEMENT</span>
+                    <h2>Digital Book Inventory & Stock Controls</h2>
+                </div>
+                <a href="index.html" class="btn btn-primary btn-sm">+ Add New Book</a>
+            </div>
+
+            <div class="featured-books-grid" id="adminBookCatalogGrid">
+                <!-- Rendered dynamically by JS -->
+            </div>
+        </section>
+
+        <!-- SECTION 3: VISUAL ANALYTICS & CHARTS -->
+        <section class="dashboard-section-card" id="secAdminAnalytics" style="display: none;">
+            <div class="section-title-row">
+                <div class="section-title-group">
+                    <span class="section-badge">SYSTEM METRICS</span>
+                    <h2>Visual Analytics & Platform Growth Charts</h2>
+                </div>
+            </div>
+
+            <div class="dashboard-dual-grid">
+                <!-- Monthly Reading Volume Chart (SVG Bar) -->
+                <div style="background: var(--bg-surface-hover); padding: 20px; border-radius: 16px;">
+                    <h4 style="font-size: 1rem; margin-bottom: 14px;">📈 Monthly Digital Book Loans (2026)</h4>
+                    <svg viewBox="0 0 400 160" style="width: 100%; height: auto;">
+                        <rect x="20" y="100" width="30" height="40" fill="#3b82f6" rx="4"></rect>
+                        <text x="35" y="155" font-size="10" text-anchor="middle" fill="var(--text-secondary)">Apr</text>
+
+                        <rect x="80" y="70" width="30" height="70" fill="#3b82f6" rx="4"></rect>
+                        <text x="95" y="155" font-size="10" text-anchor="middle" fill="var(--text-secondary)">May</text>
+
+                        <rect x="140" y="40" width="30" height="100" fill="#3b82f6" rx="4"></rect>
+                        <text x="155" y="155" font-size="10" text-anchor="middle" fill="var(--text-secondary)">Jun</text>
+
+                        <rect x="200" y="20" width="30" height="120" fill="#0d9488" rx="4"></rect>
+                        <text x="215" y="155" font-size="10" text-anchor="middle" fill="var(--text-secondary)">Jul (Peak)</text>
+                    </svg>
+                </div>
+
+                <!-- Subject Category Distribution Chart (SVG Donut) -->
+                <div style="background: var(--bg-surface-hover); padding: 20px; border-radius: 16px;">
+                    <h4 style="font-size: 1rem; margin-bottom: 14px;">🍩 Category Distribution</h4>
+                    <div style="display: flex; align-items: center; gap: 20px;">
+                        <svg viewBox="0 0 100 100" style="width: 120px; height: 120px;">
+                            <circle cx="50" cy="50" r="38" fill="transparent" stroke="#2563eb" stroke-width="20" stroke-dasharray="100 140"></circle>
+                            <circle cx="50" cy="50" r="38" fill="transparent" stroke="#0d9488" stroke-width="20" stroke-dasharray="60 180" stroke-dashoffset="-100"></circle>
+                            <circle cx="50" cy="50" r="38" fill="transparent" stroke="#8b5cf6" stroke-width="20" stroke-dasharray="40 200" stroke-dashoffset="-160"></circle>
+                        </svg>
+                        <div style="font-size: 0.85rem; line-height: 1.8;">
+                            <div><span style="color:#2563eb;">■</span> Science & Nature (35%)</div>
+                            <div><span style="color:#0d9488;">■</span> Mathematics (25%)</div>
+                            <div><span style="color:#8b5cf6;">■</span> Folk Tales (20%)</div>
+                            <div><span style="color:#f59e0b;">■</span> Agriculture (20%)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: CATEGORY MANAGER -->
+        <section class="dashboard-section-card" id="secAdminCategories" style="display: none;">
+            <div class="section-title-row">
+                <div class="section-title-group">
+                    <span class="section-badge">SUBJECT TAXONOMY</span>
+                    <h2>Book Subject Domain Manager</h2>
+                </div>
+            </div>
+
+            <div class="categories-domain-grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));">
+                <div class="category-domain-card">
+                    <span style="font-size: 1.8rem;">🔬</span>
+                    <h3>Science & Nature</h3>
+                    <p>8 Digital Textbooks</p>
+                </div>
+                <div class="category-domain-card">
+                    <span style="font-size: 1.8rem;">📐</span>
+                    <h3>Mathematics</h3>
+                    <p>5 Digital Guides</p>
+                </div>
+                <div class="category-domain-card">
+                    <span style="font-size: 1.8rem;">📖</span>
+                    <h3>Folk Tales & Literature</h3>
+                    <p>6 Moral Storybooks</p>
+                </div>
+                <div class="category-domain-card">
+                    <span style="font-size: 1.8rem;">🌾</span>
+                    <h3>Agriculture & Environment</h3>
+                    <p>4 Vocational Guides</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: ACTIVITY AUDIT LOG -->
+        <section class="dashboard-section-card" id="secAdminActivity" style="display: none;">
+            <div class="section-title-row">
+                <div class="section-title-group">
+                    <span class="section-badge">AUDIT TRAIL</span>
+                    <h2>System Administrative Log</h2>
+                </div>
+            </div>
+
+            <div class="announcement-list">
+                <div class="announcement-item">
+                    <div style="font-size: 1.3rem;">🛡️</div>
+                    <div>
+                        <strong>Teacher Approved: Ramesh Sundaram</strong>
+                        <p>Approved Educator credentials for District Rural High School • Today, 2:10 PM</p>
+                    </div>
+                </div>
+                <div class="announcement-item">
+                    <div style="font-size: 1.3rem;">✏️</div>
+                    <div>
+                        <strong>Resource Created: "QA Test Book Resource"</strong>
+                        <p>Created by Admin Anita Sharma • Today, 1:45 PM</p>
+                    </div>
+                </div>
+                <div class="announcement-item">
+                    <div style="font-size: 1.3rem;">⚡</div>
+                    <div>
+                        <strong>IndexedDB Storage Quota Inspected</strong>
+                        <p>Cache verified healthy across rural connectivity drops • July 27, 4:00 PM</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 6: SYSTEM SETTINGS -->
+        <section class="dashboard-section-card" id="secAdminSettings" style="display: none;">
+            <div class="section-title-row">
+                <div class="section-title-group">
+                    <span class="section-badge">SYSTEM CONFIGURATION</span>
+                    <h2>Global RBAC & Server Parameters</h2>
+                </div>
+            </div>
+
+            <div style="max-width: 600px; display: flex; flex-direction: column; gap: 16px;">
+                <div style="padding: 14px; background: var(--bg-surface-hover); border-radius: 12px; display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <strong>Strict Student RBAC Guard</strong>
+                        <p style="font-size: 0.8rem; color: var(--text-secondary);">Block student accounts from administrative pages.</p>
+                    </div>
+                    <span class="badge" style="background:#dcfce7; color:#15803d;">ENABLED</span>
+                </div>
+
+                <div style="padding: 14px; background: var(--bg-surface-hover); border-radius: 12px; display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <strong>Default School Organization Name</strong>
+                        <p style="font-size: 0.8rem; color: var(--text-secondary);">Government Rural School, Saran</p>
+                    </div>
+                    <button type="button" class="btn btn-sm btn-outline" onclick="alert('Organization configuration updated.')">Edit</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="auth-header-init.js"></script>
+    <script src="nav-global.js"></script>
+    <script src="admin-dashboard.js"></script>
+</body>
+</html>

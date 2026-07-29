@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise Book Organization Dashboard | Rural School Digital Library</title>
+    <meta name="description" content="Admin dashboard with KPI stat cards, Table & Grid view toggle, category & tag management, book upload modal, and REST API integration.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700&family=Fira+Code:wght@500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="story2-styles.css">
+    <link rel="stylesheet" href="story3-styles.css">
+    <link rel="stylesheet" href="story4-styles.css">
+    <link rel="stylesheet" href="story5-styles.css">
+    <link rel="stylesheet" href="story6-styles.css">
+    <link rel="stylesheet" href="story7-styles.css">
+    <link rel="stylesheet" href="story8-styles.css">
+    <link rel="stylesheet" href="story9-styles.css">
+    <link rel="stylesheet" href="story10-styles.css">
+    <link rel="stylesheet" href="story11-styles.css">
+    <link rel="stylesheet" href="story12-styles.css">
+    <link rel="stylesheet" href="story13-styles.css">
+    <link rel="stylesheet" href="story14-styles.css">
+    <link rel="stylesheet" href="story15-styles.css">
+    <link rel="stylesheet" href="story16-styles.css">
+    <link rel="stylesheet" href="story17-styles.css">
+    <link rel="stylesheet" href="story18-styles.css">
+    <link rel="stylesheet" href="story19-styles.css">
+    <link rel="stylesheet" href="story20-styles.css">
+    <script src="auth-guard.js"></script>
+</head>
+<body>
+    <!-- Top Navigation Bar -->
+    <header class="top-nav">
+        <div class="nav-container">
+            <div class="brand-group">
+                <div class="brand-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                        <path d="M12 6v6"></path>
+                        <path d="M9 9h6"></path>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-title">ज्ञानगंगा Digital Lib</span>
+                    <span class="brand-subtitle">Rural School Resource Management System</span>
+                </div>
+            </div>
+
+            <!-- Module Navigation Tabs -->
+            <nav class="platform-grouped-nav">
+            <!-- 1. HOME DASHBOARD -->
+            <a href="dashboard.html" class="nav-group-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                <span>Home Dashboard</span>
+            </a>
+
+            <!-- 2. LIBRARY CATALOG DROPDOWN -->
+            <div class="nav-dropdown-wrap">
+                <button type="button" class="nav-group-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                    <span>Library Catalog</span>
+                    <svg class="dropdown-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </button>
+                <div class="nav-dropdown-menu">
+                    <a href="story7.html" class="nav-dropdown-item">
+                        <span class="dropdown-icon">📖</span>
+                        <div>
+                            <strong>Book Catalog & Pagination</strong>
+                            <small>Browse all 28+ textbooks with local language i18n</small>
+                        </div>
+                    </a>
+                    <a href="story14.html" class="nav-dropdown-item">
+                        <span class="dropdown-icon">🔍</span>
+                        <div>
+                            <strong>Search & Multi-Criteria Filter</strong>
+                            <span class="dropdown-subtext">Real-time keyword search & filtering</span>
+                        </div>
+                    </a>
+                    <a href="story13.html" class="nav-dropdown-item">
+                        <span class="dropdown-icon">📡</span>
+                        <div>
+                            <strong>Low-Bandwidth Digital Library</strong>
+                            <span class="dropdown-subtext">Optimized catalog for rural low data connectivity</span>
+                        </div>
+                    </a>
+                    <a href="story2.html" class="nav-dropdown-item">
+                        <span class="dropdown-icon">🏷️</span>
+                        <div>
+                            <strong>Book Categories & Tagging</strong>
+                            <span class="dropdown-subtext">Filter resources by subject and grade tags</span>
+                        </div>
+                    </a>
+                    <a href="story24.html" class="nav-dropdown-item">
+                        <span class="dropdown-icon">🙋</span>
+                        <div>
+                            <strong>Student Book Requests</strong>
+                            <span class="dropdown-subtext">Request new titles & upvote peer suggestions</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 3. AI LEARNING TOOLS DROPDOWN -->
+            <div class="nav-dropdown-wrap">
+                <button type="button" class="nav-group-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                    <span>AI Learning Tools</span>
+                    <svg class="dropdown-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </button>
+                <div class="nav-dropdown-menu">
+                    <a href="story28.html" class="nav-dropdown-item">
+                        <span class="dropdown-icon">💡</span>
+                        <div>
+                            <strong>AI Explanation Display & Feedback</strong>
+                            <span class="dropdown-subtext">Hugging Face explanations with rating controls</span>
+                        </div>
+                    </a>
+                    <a href="story4.html" class="nav-dropdown-item">
+                        <span class="dropdown-icon">⭐</span>
+                        <div>
+                            <strong>AI Feedback Workbench</strong>
+                            <span class="dropdown-subtext">Rate AI explanations & submit learning feedback</span>
+                        </div>
+                    </a>
+                    <a href="story5.html" class="nav-dropdown-item">
+                        <span class="dropdown-icon">⚙️</span>
+                        <div>
+                            <strong>Express NLP API Workbench</strong>
+                            <span class="dropdown-subtext">Node.js Hugging Face transformer backend API</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 4. OFFLINE & SYNC DROPDOWN -->
+            <div class="nav-dropdown-wrap">
+                <button type="button" class="nav-group-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                    <span>Offline & Sync</span>
+                    <svg class="dropdown-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </button>
+                <div class="nav-dropdown-menu">
+                    <a href="story15.html" class="nav-dropdown-item">
+                        <span class="dropdown-icon">🧘</span>
+                        <div>
+                            <strong>Distraction-Free Reader Pro</strong>
+                            <span class="dropdown-subtext">Offline textbook reader with night mode & font sizing</span>
+                        </div>
+                    </a>
+                    <a href="story3.html" class="nav-dropdown-item">
+                        <span class="dropdown-icon">⚡</span>
+                        <div>
+                            <strong>Offline Reading Mode</strong>
+                            <span class="dropdown-subtext">IndexedDB local storage for rural school network drops</span>
+                        </div>
+                    </a>
+                    <a href="story18.html" class="nav-dropdown-item">
+                        <span class="dropdown-icon">💾</span>
+                        <div>
+                            <strong>Offline Storage & Cache Inspector</strong>
+                            <span class="dropdown-subtext">Manage local storage quota & inspect offline books</span>
+                        </div>
+                    </a>
+                    <a href="story17.html" class="nav-dropdown-item">
+                        <span class="dropdown-icon">🔄</span>
+                        <div>
+                            <strong>Progress Tracking & Background Sync</strong>
+                            <span class="dropdown-subtext">Automatic reading progress tracking & auto-sync</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 5. ADMINISTRATION DROPDOWN -->
+            <div class="nav-dropdown-wrap">
+                <button type="button" class="nav-group-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                    <span>Administration</span>
+                    <svg class="dropdown-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </button>
+                <div class="nav-dropdown-menu">
+                    <a href="index.html" class="nav-dropdown-item">
+                        <span class="dropdown-icon">✏️</span>
+                        <div>
+                            <strong>Catalog Manager & Add Book</strong>
+                            <span class="dropdown-subtext">Edit details, add new titles, & manage physical stock</span>
+                        </div>
+                    </a>
+                    <a href="story20.html" class="nav-dropdown-item">
+                        <span class="dropdown-icon">📊</span>
+                        <div>
+                            <strong>Enterprise Admin Dashboard</strong>
+                            <span class="dropdown-subtext">High-level library statistics, metrics & CRUD APIs</span>
+                        </div>
+                    </a>
+                    <a href="story25.html" class="nav-dropdown-item">
+                        <span class="dropdown-icon">🛡️</span>
+                        <div>
+                            <strong>Book Audit Trail & Soft Delete</strong>
+                            <span class="dropdown-subtext">Soft deletion, restore recycle bin & librarian logs</span>
+                        </div>
+                    </a>
+                    <a href="story19.html" class="nav-dropdown-item">
+                        <span class="dropdown-icon">🌐</span>
+                        <div>
+                            <strong>Multilingual i18n Translation Manager</strong>
+                            <span class="dropdown-subtext">Manage Hindi/English UI translations & preferences</span>
+                        </div>
+                    </a>
+                    <a href="story8.html" class="nav-dropdown-item">
+                        <span class="dropdown-icon">🗄️</span>
+                        <div>
+                            <strong>Database Data Model Inspector</strong>
+                            <span class="dropdown-subtext">MongoDB & Mongoose schema analytics</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </nav>
+        </div>
+    </header>
+
+    <main class="main-content" style="max-width: 1380px; margin: 2rem auto; padding: 0 1.5rem;">
+        <!-- Hero Banner -->
+        <section class="s20-hero-section">
+            <h1 style="font-size: 2.2rem; font-weight: 800; margin-bottom: 0.5rem;">
+                ⚙️ Book Organization & Admin Dashboard
+            </h1>
+            <p style="font-size: 1.05rem; opacity: 0.9;">
+                Comprehensive digital library management portal for teachers, librarians, and administrators.
+            </p>
+        </section>
+
+        <!-- Admin Layout Grid -->
+        <div class="s20-admin-layout">
+            <!-- Sidebar Navigation -->
+            <aside class="s20-sidebar">
+                <nav>
+                    <a href="#overview" class="s20-sidebar-link active">📊 Dashboard Overview</a>
+                    <a href="#books" class="s20-sidebar-link">📚 Book Catalog</a>
+                    <a href="#categories" class="s20-sidebar-link" onclick="window.story20App.openTagModal()">🏷️ Categories & Tags</a>
+                    <a href="#analytics" class="s20-sidebar-link">📈 Analytics & Reports</a>
+                </nav>
+            </aside>
+
+            <!-- Dashboard Main Content Area -->
+            <div>
+                <!-- KPI Statistics Cards -->
+                <section class="s20-stats-grid">
+                    <div class="s20-stat-card">
+                        <div style="font-size: 0.85rem; font-weight: 700; color: var(--s20-text-muted);">TOTAL BOOKS</div>
+                        <div id="s20ValBooks" class="s20-stat-val">12</div>
+                    </div>
+                    <div class="s20-stat-card">
+                        <div style="font-size: 0.85rem; font-weight: 700; color: var(--s20-text-muted);">CATEGORIES</div>
+                        <div id="s20ValCategories" class="s20-stat-val">9</div>
+                    </div>
+                    <div class="s20-stat-card">
+                        <div style="font-size: 0.85rem; font-weight: 700; color: var(--s20-text-muted);">LANGUAGES</div>
+                        <div id="s20ValLanguages" class="s20-stat-val">6</div>
+                    </div>
+                    <div class="s20-stat-card">
+                        <div style="font-size: 0.85rem; font-weight: 700; color: var(--s20-text-muted);">ACTIVE USERS</div>
+                        <div id="s20ValUsers" class="s20-stat-val">1,240</div>
+                    </div>
+                    <div class="s20-stat-card">
+                        <div style="font-size: 0.85rem; font-weight: 700; color: var(--s20-text-muted);">DOWNLOADS</div>
+                        <div id="s20ValDownloads" class="s20-stat-val">3,850</div>
+                    </div>
+                </section>
+
+                <!-- Search & Control Toolbar -->
+                <section class="s13-controls-bar">
+                    <div class="s13-search-box">
+                        <svg class="s13-search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                        <input type="text" id="s20SearchInput" class="s13-search-input" placeholder="Search catalog by title, author, ISBN..." />
+                    </div>
+
+                    <div class="s13-filter-group">
+                        <select id="s20CategorySelect" class="s13-select">
+                            <option value="all">📚 All Categories</option>
+                            <option value="Science">🔬 Science</option>
+                            <option value="Mathematics">📐 Mathematics</option>
+                            <option value="Literature">📖 Literature</option>
+                        </select>
+
+                        <div style="display: flex; gap: 0.35rem;">
+                            <button id="s20BtnViewTable" class="s15-btn-icon active">📋 Table</button>
+                            <button id="s20BtnViewGrid" class="s15-btn-icon">🔲 Grid</button>
+                        </div>
+
+                        <button id="s20BtnUploadModal" class="s13-btn-action" style="background: var(--s20-primary);">
+                            + Upload New Book
+                        </button>
+                        <button id="s20BtnTagModal" class="s15-btn-icon">
+                            🏷️ Manage Tags
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Content Area: Table View -->
+                <section id="s20TableView" style="background: var(--s20-bg-card); border: 1px solid var(--s20-border); border-radius: 12px; overflow: hidden; box-shadow: var(--s20-shadow);">
+                    <table class="s20-data-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 60px;">Cover</th>
+                                <th>Book Title & ISBN</th>
+                                <th>Author</th>
+                                <th>Category</th>
+                                <th>Lang</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="s20TableBody">
+                            <!-- Populated dynamically -->
+                        </tbody>
+                    </table>
+                </section>
+
+                <!-- Content Area: Grid View -->
+                <section id="s20GridView" class="s13-books-grid" style="display: none; margin-top: 1rem;">
+                    <!-- Populated dynamically -->
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Upload Book Modal -->
+    <div id="s20UploadModalBackdrop" class="s16-modal-backdrop">
+        <div class="s16-modal-card">
+            <div class="s16-modal-header">
+                <h3 style="font-size: 1.15rem; font-weight: 700;">📤 Upload & Register New Book</h3>
+                <button class="s14-btn-close" onclick="window.story20App.closeModals()">✕</button>
+            </div>
+            <form id="s20UploadForm">
+                <div class="s16-modal-body">
+                    <div class="s16-form-field">
+                        <label class="s16-form-label">Book Title</label>
+                        <input type="text" id="s20UpTitle" class="s16-form-input" required minlength="3" placeholder="e.g. Science Fundamentals" />
+                    </div>
+                    <div class="s16-form-field">
+                        <label class="s16-form-label">Author Name</label>
+                        <input type="text" id="s20UpAuthor" class="s16-form-input" required placeholder="e.g. Dr. A.P.J. Abdul Kalam" />
+                    </div>
+                    <div class="s16-form-field">
+                        <label class="s16-form-label">ISBN Code</label>
+                        <input type="text" id="s20UpIsbn" class="s16-form-input" placeholder="978-81-7000-123-4" />
+                    </div>
+                    <div class="s16-form-field">
+                        <label class="s16-form-label">Category</label>
+                        <select id="s20UpCategory" class="s16-form-input">
+                            <option value="Science">Science</option>
+                            <option value="Mathematics">Mathematics</option>
+                            <option value="Environmental">Environmental</option>
+                            <option value="Literature">Literature</option>
+                            <option value="Language">Language</option>
+                        </select>
+                    </div>
+                    <div class="s16-form-field">
+                        <label class="s16-form-label">Language</label>
+                        <select id="s20UpLanguage" class="s16-form-input">
+                            <option value="hi">Hindi (hi)</option>
+                            <option value="en">English (en)</option>
+                            <option value="mr">Marathi (mr)</option>
+                            <option value="bn">Bengali (bn)</option>
+                        </select>
+                    </div>
+                    <div class="s16-form-field">
+                        <label class="s16-form-label">Total Page Count</label>
+                        <input type="number" id="s20UpPageCount" class="s16-form-input" value="120" />
+                    </div>
+                    <div class="s16-form-field">
+                        <label class="s16-form-label">Short Description</label>
+                        <textarea id="s20UpDesc" class="s16-form-input" style="height: 70px; resize: none;"></textarea>
+                    </div>
+                    <div class="s16-form-field">
+                        <label class="s16-form-label">Cover Image URL</label>
+                        <input type="url" id="s20UpCover" class="s16-form-input" placeholder="https://images.unsplash.com/..." />
+                    </div>
+                </div>
+                <div style="padding: 1.25rem 1.5rem; border-top: 1px solid var(--s20-border); display: flex; justify-content: flex-end; gap: 0.75rem;">
+                    <button type="button" class="s15-btn-icon" onclick="window.story20App.closeModals()">Cancel</button>
+                    <button type="submit" class="s13-btn-action" style="background: var(--s20-primary);">Upload & Add Book</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Tag & Category Management Modal -->
+    <div id="s20TagModalBackdrop" class="s16-modal-backdrop">
+        <div class="s16-modal-card" style="max-width: 480px;">
+            <div class="s16-modal-header">
+                <h3 style="font-size: 1.15rem; font-weight: 700;">🏷️ Category & Tag Manager</h3>
+                <button class="s14-btn-close" onclick="window.story20App.closeModals()">✕</button>
+            </div>
+            <div class="s16-modal-body">
+                <div style="display: flex; gap: 0.5rem;">
+                    <input type="text" id="s20NewTagInput" class="s16-form-input" placeholder="Enter new tag name..." />
+                    <button class="s13-btn-action" style="background: var(--s20-primary);" onclick="window.story20App.addTag()">Add Tag</button>
+                </div>
+                <div id="s20TagsList" style="margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.4rem;">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="story20-app.js"></script>
+    <script src="auth-header-init.js"></script>
+    <script src="nav-global.js"></script>
+</body>
+</html>

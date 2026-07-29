@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Authentication Portal | Rural School Digital Library</title>
+    <meta name="description" content="Enterprise authentication portal for students and teachers of Rural School Digital Library. Access textbooks, AI explanations, and digital learning resources.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="auth-guard.js"></script>
+</head>
+<body class="auth-page-body">
+
+    <div class="auth-split-wrapper">
+        <!-- Left Side: Educational Hero Brand Section -->
+        <div class="auth-hero-section">
+            <div class="auth-hero-overlay"></div>
+            
+            <div class="auth-hero-content">
+                <div class="auth-brand-badge">
+                    <div class="brand-icon-lg">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                            <path d="M12 6v6"></path>
+                            <path d="M9 9h6"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="auth-brand-title">ज्ञानगंगा Digital Lib</span>
+                        <span class="auth-brand-subtitle">Rural School Resource Management System</span>
+                    </div>
+                </div>
+
+                <div class="auth-hero-illustration">
+                    <img src="assets/images/science.jpg" alt="Rural Education Digital Knowledge" class="hero-illustration-img" onerror="this.style.display='none'">
+                </div>
+
+                <div class="auth-quote-card">
+                    <p class="quote-text">
+                        "Education is the most powerful weapon which you can use to change the world. Digital access brings quality learning to every village child."
+                    </p>
+                    <div class="quote-author">— Dr. APJ Abdul Kalam Knowledge Mission</div>
+                </div>
+
+                <div class="auth-features-row">
+                    <div class="feature-pill">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                        <span>Offline Sync Ready</span>
+                    </div>
+                    <div class="feature-pill">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                        <span>Local Language i18n</span>
+                    </div>
+                    <div class="feature-pill">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                        <span>Hugging Face AI Helper</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Side: Login / Register Form Panel -->
+        <div class="auth-form-section">
+            <div class="auth-card-container">
+                <div class="auth-card-header">
+                    <h2>Welcome to Knowledge Portal</h2>
+                    <p>Select your account role to sign in or register</p>
+                </div>
+
+                <!-- STEP 1: ROLE SELECTION CARDS -->
+                <div class="role-selection-wrapper">
+                    <div class="role-card selected" id="roleStudentCard">
+                        <div class="role-icon student-icon">🎓</div>
+                        <div class="role-details">
+                            <span class="role-title">Student Portal</span>
+                            <span class="role-desc">Access books, reading tracker, AI tutor & upvote requests</span>
+                        </div>
+                        <div class="role-check">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        </div>
+                    </div>
+
+                    <div class="role-card" id="roleTeacherCard">
+                        <div class="role-icon teacher-icon">👩‍🏫</div>
+                        <div class="role-details">
+                            <span class="role-title">Teacher / Librarian</span>
+                            <span class="role-desc">Manage catalog, student metrics, RBAC & approvals</span>
+                        </div>
+                        <div class="role-check">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="display: flex; justify-content: space-between; align-items: center; margin: 16px 0;">
+                    <span class="role-indicator-chip student-chip" id="selectedRoleBadge">ROLE: STUDENT</span>
+                    <span style="font-size: 0.78rem; color: var(--text-muted);">Enterprise Authentication Engine</span>
+                </div>
+
+                <!-- STEP 2: LOGIN / REGISTER TABS -->
+                <div class="auth-tabs">
+                    <button type="button" class="auth-tab-btn active" id="tabLoginBtn">Sign In</button>
+                    <button type="button" class="auth-tab-btn" id="tabRegisterBtn">Create Account</button>
+                </div>
+
+                <!-- LOGIN FORM -->
+                <form id="loginForm" class="auth-form">
+                    <div class="form-group">
+                        <label for="loginEmail">Email Address <span class="required">*</span></label>
+                        <div class="input-icon-wrap">
+                            <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                            <input type="email" id="loginEmail" required placeholder="name@school.edu.in" value="student@school.edu.in">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="loginPassword">Password <span class="required">*</span></label>
+                        <div class="input-icon-wrap">
+                            <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                            <input type="password" id="loginPassword" required placeholder="••••••••" value="student123">
+                            <button type="button" class="toggle-password-btn" id="toggleLoginPasswordBtn" title="Toggle Password Visibility">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="auth-options-row">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="rememberMe" checked>
+                            <span>Remember my login</span>
+                        </label>
+                        <a href="javascript:void(0)" class="forgot-password-link" onclick="alert('Demo Mode: Click Demo Student or Demo Teacher buttons below for instant access.')">Forgot Password?</a>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary auth-submit-btn">
+                        <span>Sign In to Knowledge Portal</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </button>
+                </form>
+
+                <!-- REGISTER FORM (Initially Hidden) -->
+                <form id="registerForm" class="auth-form" style="display: none;">
+                    <div class="form-group">
+                        <label for="regName">Full Name <span class="required">*</span></label>
+                        <div class="input-icon-wrap">
+                            <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                            <input type="text" id="regName" placeholder="e.g. Priya Sharma">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="regEmail">Email Address <span class="required">*</span></label>
+                        <div class="input-icon-wrap">
+                            <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                            <input type="email" id="regEmail" placeholder="e.g. priya@school.edu.in">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="regPassword">Password <span class="required">*</span></label>
+                            <div class="input-icon-wrap">
+                                <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                                <input type="password" id="regPassword" placeholder="Min 6 chars">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="regConfirmPassword">Confirm Password <span class="required">*</span></label>
+                            <div class="input-icon-wrap">
+                                <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                <input type="password" id="regConfirmPassword" placeholder="Re-type password">
+                                <button type="button" class="toggle-password-btn" id="toggleRegPasswordBtn" title="Toggle Password">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary auth-submit-btn">
+                        <span>Register & Sign In</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </button>
+                </form>
+
+                <!-- DEMO QUICK LOGIN PILLS -->
+                <div class="demo-logins-box">
+                    <div class="demo-title">⚡ One-Click Instant Demo Access</div>
+                    <div class="demo-buttons-grid">
+                        <button type="button" class="demo-pill-btn student-pill" id="demoStudentBtn">
+                            <span>🎓 Demo Student</span>
+                            <small>student@school.edu.in</small>
+                        </button>
+                        <button type="button" class="demo-pill-btn teacher-pill" id="demoTeacherBtn">
+                            <span>👩‍🏫 Demo Teacher</span>
+                            <small>teacher@school.edu.in</small>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="auth-footer-text">
+                    Protected by Enterprise RBAC & Offline Sync Engine • Rural School Digital Library v4.0
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST CONTAINER FOR AUTH MESSAGES -->
+    <div class="auth-toast-container" id="authToastContainer"></div>
+
+    <script src="auth.js"></script>
+</body>
+</html>

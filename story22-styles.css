@@ -1,0 +1,63 @@
+/* STORY 22 STYLES: Enterprise Book Browsing Screen */
+
+:root {
+    --s22-primary: #2563eb;
+    --s22-primary-hover: #1d4ed8;
+    --s22-bg-card: #ffffff;
+    --s22-border: #cbd5e1;
+    --s22-text-main: #0f172a;
+    --s22-text-muted: #64748b;
+    --s22-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="dark"] {
+    --s22-bg-card: #1e293b;
+    --s22-border: #334155;
+    --s22-text-main: #f8fafc;
+    --s22-text-muted: #94a3b8;
+}
+
+.s22-hero-section {
+    background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 100%);
+    color: #ffffff;
+    padding: 2.5rem 2rem;
+    border-radius: 16px;
+    margin-bottom: 2rem;
+    box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.35);
+}
+
+.s22-card-footer-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--s22-text-muted);
+    margin-bottom: 1rem;
+}
+
+.s22-bookmark-btn {
+    background: none;
+    border: 1px solid var(--s22-border);
+    color: var(--s22-text-muted);
+    padding: 0.45rem 0.75rem;
+    border-radius: 6px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.s22-bookmark-btn.bookmarked {
+    background: #fef3c7;
+    color: #b45309;
+    border-color: #f59e0b;
+}
+
+.s22-sentinel {
+    height: 40px;
+    margin-top: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}

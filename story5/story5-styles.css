@@ -1,0 +1,166 @@
+/* ==========================================================================
+   STORY 5: NLP EXPLANATION API ENDPOINT STYLES
+   ========================================================================== */
+
+.story5-badge {
+    background-color: var(--primary-50);
+    color: var(--primary-600);
+    border: 1px solid var(--primary-100);
+}
+
+/* Workbench Grid Layout */
+.nlp-workbench-grid {
+    display: grid;
+    grid-template-columns: 460px 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+@media (max-width: 980px) {
+    .nlp-workbench-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.workbench-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.sample-passages-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+
+.sample-passage-chips {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.passage-chip {
+    padding: 8px 12px;
+    background-color: var(--bg-surface-hover);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    cursor: pointer;
+    text-align: left;
+    transition: all var(--transition-fast);
+}
+
+.passage-chip:hover {
+    background-color: var(--primary-50);
+    border-color: var(--primary-500);
+    color: var(--primary-600);
+}
+
+/* Response Inspector & Metrics Bar */
+.http-badge {
+    padding: 4px 10px;
+    background-color: var(--accent-teal-light);
+    color: var(--accent-teal);
+    border: 1px solid var(--accent-teal);
+    border-radius: var(--radius-full);
+    font-size: 0.78rem;
+    font-weight: 800;
+}
+
+.response-metrics-bar {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 10px 14px;
+    background-color: var(--bg-surface-hover);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+}
+
+.metric-item strong {
+    color: var(--primary-600);
+}
+
+/* Rendered API Output Card */
+.api-rendered-card {
+    background-color: var(--bg-surface-hover);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 18px;
+    margin-bottom: 16px;
+}
+
+.api-rendered-card h4 {
+    font-size: 1.15rem;
+    margin-bottom: 6px;
+}
+
+.api-rendered-card p {
+    font-size: 0.92rem;
+    line-height: 1.6;
+    margin-bottom: 12px;
+}
+
+.local-lang-box {
+    background-color: var(--primary-50);
+    border-left: 4px solid var(--primary-500);
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    font-size: 0.88rem;
+    margin-bottom: 12px;
+}
+
+.local-lang-box strong {
+    color: var(--primary-700);
+    display: block;
+    font-size: 0.78rem;
+    margin-bottom: 2px;
+}
+
+.concepts-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+/* JSON Code Viewer */
+.json-code-box {
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+}
+
+.code-header {
+    padding: 8px 14px;
+    background-color: var(--bg-surface-hover);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-muted);
+}
+
+.json-code-viewer {
+    background-color: #0f172a;
+    color: #38bdf8;
+    padding: 16px;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.82rem;
+    line-height: 1.6;
+    overflow-x: auto;
+    border-radius: 0;
+    margin: 0;
+}

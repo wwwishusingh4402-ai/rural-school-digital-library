@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ज्ञानगंगा Digital Library | Empowering Rural Education</title>
+    <meta name="description" content="An enterprise-grade, offline-first digital library platform powered by Node.js, Express, MongoDB, and Hugging Face AI for rural Indian schools.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Top Navigation Header -->
+    <header class="top-nav">
+        <div class="nav-container">
+            <div class="brand-group">
+                <div class="brand-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                        <path d="M12 6v6"></path>
+                        <path d="M9 9h6"></path>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-title">ज्ञानगंगा Digital Lib</span>
+                    <span class="brand-subtitle">Rural School Learning Platform</span>
+                </div>
+            </div>
+
+            <!-- Public Navigation Links -->
+            <nav class="platform-grouped-nav">
+                <a href="index.html" class="nav-group-btn active">Home</a>
+                <a href="about.html" class="nav-group-btn">About Us</a>
+                <a href="help.html" class="nav-group-btn">Help & FAQ</a>
+                <a href="contact.html" class="nav-group-btn">Contact</a>
+            </nav>
+
+            <div style="display: flex; gap: 10px;">
+                <a href="login.html" class="btn btn-primary" style="height: 40px; padding: 0 18px;">🔑 Portal Login</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        
+        <!-- HERO SECTION -->
+        <section class="dashboard-hero-banner" style="max-width: 1380px; margin: 2rem auto; background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #1e3a8a 100%); padding: 3.5rem 2.5rem;">
+            <div style="max-width: 800px;">
+                <span class="badge" style="background: rgba(37, 99, 235, 0.25); color: #60a5fa; border: 1px solid #2563eb; margin-bottom: 12px;">🌟 OFFINE-FIRST AI RURAL EDUCATION PLATFORM</span>
+                <h1 style="font-size: 2.8rem; line-height: 1.2; margin: 10px 0;">Empowering Rural Schools with AI & Offline Digital Libraries</h1>
+                <p style="font-size: 1.1rem; opacity: 0.9; line-height: 1.7; margin-bottom: 24px;">Transforming rural education through localized digital textbooks, Hugging Face AI concept explanations, distraction-free reading, and background offline sync for low bandwidth areas.</p>
+                <div style="display: flex; gap: 14px; flex-wrap: wrap;">
+                    <a href="login.html" class="btn btn-primary" style="height: 48px; padding: 0 28px; font-weight: 700;">🚀 Launch Application Portal</a>
+                    <a href="about.html" class="btn btn-outline" style="height: 48px; padding: 0 24px; color: white; border-color: white;">📖 Learn About Our Mission</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- LIVE METRICS COUNTER BAR -->
+        <section style="max-width: 1380px; margin: 0 auto; padding: 0 1.5rem;">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon icon-blue">📚</div>
+                    <div class="stat-data">
+                        <span class="stat-value">28+ Textbooks</span>
+                        <span class="stat-label">NCERT & Rural Curriculum</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon icon-green">🎓</div>
+                    <div class="stat-data">
+                        <span class="stat-value">1,240+ Students</span>
+                        <span class="stat-label">Active Rural Readers</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon icon-purple">🤖</div>
+                    <div class="stat-data">
+                        <span class="stat-value">3,500+ AI Answers</span>
+                        <span class="stat-label">Hugging Face Explanations</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon icon-teal">⚡</div>
+                    <div class="stat-data">
+                        <span class="stat-value">100% Offline Sync</span>
+                        <span class="stat-label">Low Bandwidth Resilience</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FEATURE SHOWCASE GRID -->
+        <section style="max-width: 1380px; margin: 3rem auto; padding: 0 1.5rem;">
+            <div style="text-align: center; max-width: 700px; margin: 0 auto 2.5rem auto;">
+                <span class="section-badge">PLATFORM ARCHITECTURE</span>
+                <h2 style="font-size: 2.2rem; margin-top: 6px;">Enterprise Features Built for Rural Impact</h2>
+                <p style="color: var(--text-secondary); margin-top: 8px;">Combining modern AI transformer intelligence with robust offline storage engines to ensure zero learning interruption.</p>
+            </div>
+
+            <div class="dashboard-shortcut-grid">
+                <div class="shortcut-card">
+                    <div class="shortcut-icon">💡</div>
+                    <h3>AI Concept Explanations</h3>
+                    <p>Powered by Hugging Face Flan-T5 models, simplifying complex science and math passages into local language notes.</p>
+                    <a href="login.html" class="shortcut-link-text">Try AI Tutor &rarr;</a>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-icon">📡</div>
+                    <h3>Low-Bandwidth Resilience</h3>
+                    <p>IndexedDB and ServiceWorker caching allow students to download textbooks once and read uninterrupted offline.</p>
+                    <a href="login.html" class="shortcut-link-text">Explore Offline Reader &rarr;</a>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-icon">🔐</div>
+                    <h3>Role-Based Access Control</h3>
+                    <p>Tailored portals for Students (Borrowing, Reading Streak, History) and Educators (Catalog CRUD, Approvals, Analytics).</p>
+                    <a href="login.html" class="shortcut-link-text">Select Role Portal &rarr;</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ROLE EXPLORER CTA -->
+        <section style="max-width: 1380px; margin: 3rem auto; padding: 0 1.5rem;">
+            <div class="dashboard-dual-grid">
+                <div class="dashboard-section-card" style="background: linear-gradient(135deg, #172554 0%, #1e3a8a 100%); color: white;">
+                    <span class="badge" style="background: rgba(255,255,255,0.2); color: white;">STUDENT PORTAL</span>
+                    <h3 style="font-size: 1.6rem; margin: 10px 0;">Interactive Learning & Reading Habit Tracker</h3>
+                    <p style="opacity: 0.9; line-height: 1.6; margin-bottom: 20px;">Search 28+ digital textbooks, borrow books for 14 days, practice with AI explanation tutors, and track your 5-day reading streak.</p>
+                    <a href="login.html" class="btn btn-primary" style="align-self: flex-start;">Login as Student</a>
+                </div>
+
+                <div class="dashboard-section-card" style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: white;">
+                    <span class="badge" style="background: rgba(13, 148, 136, 0.3); color: #2dd4bf;">EDUCATOR CONSOLE</span>
+                    <h3 style="font-size: 1.6rem; margin: 10px 0;">Catalog Administration & Approval Queue</h3>
+                    <p style="opacity: 0.9; line-height: 1.6; margin-bottom: 20px;">Manage catalog inventory CRUD, approve student book procurement requests, monitor enrolled reader metrics, and export CSV reports.</p>
+                    <a href="login.html" class="btn btn-outline" style="color: white; border-color: white; align-self: flex-start;">Login as Teacher / Librarian</a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- UNIFIED FOOTER -->
+    <footer style="background: var(--bg-surface); border-top: 1px solid var(--border-color); padding: 3rem 1.5rem 1.5rem 1.5rem; margin-top: 4rem;">
+        <div style="max-width: 1380px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem;">
+            <div>
+                <div class="brand-group" style="margin-bottom: 12px;">
+                    <div class="brand-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                    </div>
+                    <span class="brand-title">ज्ञानगंगा Digital Lib</span>
+                </div>
+                <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6;">Empowering rural school education with AI explanations and offline digital textbook access.</p>
+            </div>
+
+            <div>
+                <h4 style="font-size: 0.95rem; margin-bottom: 12px; color: var(--text-primary);">Navigation</h4>
+                <div style="display: flex; flex-direction: column; gap: 8px; font-size: 0.85rem;">
+                    <a href="index.html" style="color: var(--text-secondary); text-decoration: none;">Home Landing Page</a>
+                    <a href="about.html" style="color: var(--text-secondary); text-decoration: none;">About Us</a>
+                    <a href="login.html" style="color: var(--text-secondary); text-decoration: none;">Portal Login</a>
+                    <a href="help.html" style="color: var(--text-secondary); text-decoration: none;">Help Centre & FAQ</a>
+                </div>
+            </div>
+
+            <div>
+                <h4 style="font-size: 0.95rem; margin-bottom: 12px; color: var(--text-primary);">Legal & Support</h4>
+                <div style="display: flex; flex-direction: column; gap: 8px; font-size: 0.85rem;">
+                    <a href="privacy.html" style="color: var(--text-secondary); text-decoration: none;">Privacy Policy</a>
+                    <a href="terms.html" style="color: var(--text-secondary); text-decoration: none;">Terms & Conditions</a>
+                    <a href="contact.html" style="color: var(--text-secondary); text-decoration: none;">Contact Support</a>
+                </div>
+            </div>
+        </div>
+
+        <div style="max-width: 1380px; margin: 2rem auto 0 auto; padding-top: 1.5rem; border-top: 1px solid var(--border-color); text-align: center; font-size: 0.8rem; color: var(--text-muted);">
+            © 2026 Rural School Digital Library (ज्ञानगंगा). All rights reserved. Enterprise MERN Digital Library Platform.
+        </div>
+    </footer>
+
+</body>
+</html>

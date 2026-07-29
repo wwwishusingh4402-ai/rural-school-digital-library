@@ -1,0 +1,75 @@
+/* STORY 28 STYLES: AI Explanation Display Modal & Collapsible Sidebar */
+
+:root {
+    --s28-primary: #14b8a6;
+    --s28-primary-hover: #0d9488;
+    --s28-bg-card: #ffffff;
+    --s28-border: #99f6e4;
+    --s28-text-main: #0f172a;
+    --s28-text-muted: #64748b;
+    --s28-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="dark"] {
+    --s28-bg-card: #1e293b;
+    --s28-border: #115e59;
+    --s28-text-main: #f8fafc;
+    --s28-text-muted: #94a3b8;
+}
+
+.s28-hero-section {
+    background: linear-gradient(135deg, #115e59 0%, #14b8a6 100%);
+    color: #ffffff;
+    padding: 2.5rem 2rem;
+    border-radius: 16px;
+    margin-bottom: 2rem;
+    box-shadow: 0 10px 25px -5px rgba(20, 184, 166, 0.35);
+}
+
+.s28-sidebar-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 420px;
+    height: 100vh;
+    background: var(--s28-bg-card);
+    box-shadow: -5px 0 25px rgba(0, 0, 0, 0.15);
+    z-index: 9999;
+    transform: translateX(100%);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+}
+
+.s28-sidebar-drawer.open {
+    transform: translateX(0);
+}
+
+.s28-rating-btn {
+    flex: 1;
+    padding: 0.6rem 1rem;
+    border: 1px solid var(--s28-border);
+    background: var(--s28-bg-card);
+    color: var(--s28-text-main);
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+}
+
+.s28-rating-btn.active-helpful {
+    background: #dcfce7;
+    color: #15803d;
+    border-color: #22c55e;
+}
+
+.s28-rating-btn.active-nothelpful {
+    background: #fee2e2;
+    color: #b91c1c;
+    border-color: #ef4444;
+}

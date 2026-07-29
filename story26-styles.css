@@ -1,0 +1,57 @@
+/* STORY 26 STYLES: High-Performance Paginated Book Browsing Engine */
+
+:root {
+    --s26-primary: #0284c7;
+    --s26-primary-hover: #0369a1;
+    --s26-bg-card: #ffffff;
+    --s26-border: #bae6fd;
+    --s26-text-main: #0f172a;
+    --s26-text-muted: #64748b;
+    --s26-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="dark"] {
+    --s26-bg-card: #1e293b;
+    --s26-border: #0369a1;
+    --s26-text-main: #f8fafc;
+    --s26-text-muted: #94a3b8;
+}
+
+.s26-hero-section {
+    background: linear-gradient(135deg, #0369a1 0%, #0284c7 100%);
+    color: #ffffff;
+    padding: 2.5rem 2rem;
+    border-radius: 16px;
+    margin-bottom: 2rem;
+    box-shadow: 0 10px 25px -5px rgba(2, 132, 199, 0.35);
+}
+
+.s26-pagination-bar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 2rem;
+}
+
+.s26-page-btn {
+    padding: 0.5rem 0.9rem;
+    border: 1px solid var(--s26-border);
+    background: var(--s26-bg-card);
+    color: var(--s26-text-main);
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.s26-page-btn.active {
+    background: var(--s26-primary);
+    color: #ffffff;
+    border-color: var(--s26-primary);
+}
+
+.s26-page-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}

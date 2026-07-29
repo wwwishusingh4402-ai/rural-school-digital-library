@@ -1,0 +1,203 @@
+/* STORY 15 STYLES: Distraction-Free Offline Reading Interface */
+
+:root {
+    --s15-bg: #f8fafc;
+    --s15-bg-card: #ffffff;
+    --s15-text-main: #0f172a;
+    --s15-text-muted: #64748b;
+    --s15-border: #e2e8f0;
+    --s15-primary: #059669;
+    --s15-primary-hover: #047857;
+    --s15-font-size: 17px;
+    --s15-line-height: 1.75;
+}
+
+/* Reader Color Themes */
+[data-reader-theme="dark"] {
+    --s15-bg: #0f172a;
+    --s15-bg-card: #1e293b;
+    --s15-text-main: #f8fafc;
+    --s15-text-muted: #94a3b8;
+    --s15-border: #334155;
+    --s15-primary: #10b981;
+}
+
+[data-reader-theme="sepia"] {
+    --s15-bg: #fbf0d9;
+    --s15-bg-card: #f4e4bc;
+    --s15-text-main: #42321c;
+    --s15-text-muted: #786347;
+    --s15-border: #e6d3a7;
+    --s15-primary: #b45309;
+}
+
+.s15-reader-wrapper {
+    background: var(--s15-bg);
+    color: var(--s15-text-main);
+    min-height: calc(100vh - 120px);
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    transition: background 0.25s ease, color 0.25s ease;
+}
+
+/* Top Toolbar */
+.s15-toolbar {
+    background: var(--s15-bg-card);
+    border: 1px solid var(--s15-border);
+    padding: 0.85rem 1.25rem;
+    border-radius: 12px;
+    margin-bottom: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.s15-book-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.s15-offline-badge {
+    background: rgba(16, 185, 129, 0.12);
+    color: var(--s15-primary);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.25rem 0.6rem;
+    border-radius: 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.s15-controls-group {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.s15-btn-icon {
+    background: var(--s15-bg);
+    border: 1px solid var(--s15-border);
+    color: var(--s15-text-main);
+    padding: 0.45rem 0.75rem;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.s15-btn-icon:hover {
+    background: rgba(0, 0, 0, 0.05);
+}
+
+.s15-select-theme {
+    padding: 0.45rem 0.75rem;
+    border: 1px solid var(--s15-border);
+    border-radius: 8px;
+    background: var(--s15-bg);
+    color: var(--s15-text-main);
+    font-size: 0.88rem;
+    cursor: pointer;
+}
+
+/* Distraction-Free Reader Frame */
+.s15-reader-frame {
+    background: var(--s15-bg-card);
+    border: 1px solid var(--s15-border);
+    border-radius: 12px;
+    padding: 2.5rem;
+    max-width: 860px;
+    margin: 0 auto 1.5rem auto;
+    min-height: 440px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+}
+
+.s15-page-content {
+    font-size: var(--s15-font-size);
+    line-height: var(--s15-line-height);
+    color: var(--s15-text-main);
+}
+
+.s15-page-content h3 {
+    font-size: 1.4em;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: var(--s15-primary);
+}
+
+.s15-page-content p {
+    margin-bottom: 1.25rem;
+    text-align: justify;
+}
+
+/* Bottom Progress & Page Navigation */
+.s15-navigation-bar {
+    background: var(--s15-bg-card);
+    border: 1px solid var(--s15-border);
+    padding: 1rem 1.5rem;
+    border-radius: 12px;
+    max-width: 860px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+.s15-nav-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.s15-progress-track {
+    width: 100%;
+    height: 8px;
+    background: var(--s15-border);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.s15-progress-fill {
+    height: 100%;
+    background: var(--s15-primary);
+    width: 0%;
+    transition: width 0.3s ease;
+}
+
+.s15-nav-btn {
+    background: var(--s15-primary);
+    color: #ffffff;
+    border: none;
+    padding: 0.6rem 1.25rem;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: opacity 0.2s ease;
+}
+
+.s15-nav-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* Error & Corrupted State Overlay */
+.s15-error-box {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #991b1b;
+    padding: 2.5rem 1.5rem;
+    border-radius: 12px;
+    text-align: center;
+    max-width: 600px;
+    margin: 2rem auto;
+}

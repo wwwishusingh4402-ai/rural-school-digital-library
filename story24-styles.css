@@ -1,0 +1,62 @@
+/* STORY 24 STYLES: Student Book Request & Recommendations Portal */
+
+:root {
+    --s24-primary: #8b5cf6;
+    --s24-primary-hover: #7c3aed;
+    --s24-bg-card: #ffffff;
+    --s24-border: #ddd6fe;
+    --s24-text-main: #0f172a;
+    --s24-text-muted: #64748b;
+    --s24-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="dark"] {
+    --s24-bg-card: #1e293b;
+    --s24-border: #4c1d95;
+    --s24-text-main: #f8fafc;
+    --s24-text-muted: #94a3b8;
+}
+
+.s24-hero-section {
+    background: linear-gradient(135deg, #4c1d95 0%, #8b5cf6 100%);
+    color: #ffffff;
+    padding: 2.5rem 2rem;
+    border-radius: 16px;
+    margin-bottom: 2rem;
+    box-shadow: 0 10px 25px -5px rgba(139, 92, 246, 0.35);
+}
+
+.s24-status-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.65rem;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 800;
+}
+
+.s24-status-pending { background: #fef3c7; color: #b45309; }
+.s24-status-approved { background: #e0f2fe; color: #0369a1; }
+.s24-status-procuring { background: #f3e8ff; color: #6b21a8; }
+.s24-status-available { background: #dcfce7; color: #15803d; }
+
+.s24-upvote-btn {
+    background: #f1f5f9;
+    border: 1px solid var(--s24-border);
+    color: var(--s24-text-main);
+    padding: 0.5rem 0.85rem;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.s24-upvote-btn.upvoted {
+    background: #8b5cf6;
+    color: #ffffff;
+    border-color: #8b5cf6;
+}

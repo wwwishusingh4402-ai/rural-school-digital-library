@@ -1,0 +1,110 @@
+/* STORY 20 STYLES: Book Organization Dashboard & Admin Management */
+
+:root {
+    --s20-primary: #0284c7;
+    --s20-primary-hover: #0369a1;
+    --s20-bg-card: #ffffff;
+    --s20-border: #e0f2fe;
+    --s20-text-main: #0f172a;
+    --s20-text-muted: #64748b;
+    --s20-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="dark"] {
+    --s20-bg-card: #1e293b;
+    --s20-border: #0369a1;
+    --s20-text-main: #f8fafc;
+    --s20-text-muted: #94a3b8;
+}
+
+.s20-admin-layout {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 1.5rem;
+}
+
+@media (max-width: 900px) {
+    .s20-admin-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+.s20-sidebar {
+    background: var(--s20-bg-card);
+    border: 1px solid var(--s20-border);
+    border-radius: 12px;
+    padding: 1.25rem;
+    box-shadow: var(--s20-shadow);
+}
+
+.s20-sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.7rem 1rem;
+    border-radius: 8px;
+    color: var(--s20-text-muted);
+    font-weight: 600;
+    text-decoration: none;
+    margin-bottom: 0.35rem;
+    transition: all 0.15s ease;
+}
+
+.s20-sidebar-link:hover, .s20-sidebar-link.active {
+    background: rgba(2, 132, 199, 0.1);
+    color: var(--s20-primary);
+}
+
+.s20-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1.25rem;
+    margin-bottom: 1.5rem;
+}
+
+.s20-stat-card {
+    background: var(--s20-bg-card);
+    border: 1px solid var(--s20-border);
+    border-radius: 12px;
+    padding: 1.25rem;
+    box-shadow: var(--s20-shadow);
+}
+
+.s20-stat-val {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--s20-primary);
+    margin-top: 0.25rem;
+}
+
+.s20-data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.s20-data-table th, .s20-data-table td {
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid var(--s20-border);
+    text-align: left;
+}
+
+.s20-data-table th {
+    font-weight: 700;
+    color: var(--s20-text-muted);
+    text-transform: uppercase;
+    font-size: 0.78rem;
+}
+
+.s20-tag-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    background: #e0f2fe;
+    color: #0369a1;
+    padding: 0.25rem 0.6rem;
+    border-radius: 16px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin: 0.2rem;
+}

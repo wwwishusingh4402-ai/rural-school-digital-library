@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit & Delete Book Catalog | Rural School Digital Library</title>
+    <meta name="description" content="Manage, edit, catalog, and safely delete books and digital resources for rural school libraries and community learning centers.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="story2-styles.css">
+    <link rel="stylesheet" href="story3-styles.css">
+    <link rel="stylesheet" href="story4-styles.css">
+    <link rel="stylesheet" href="story5-styles.css">
+    <link rel="stylesheet" href="story6-styles.css">
+</head>
+<body>
+    <!-- Top Navigation Bar -->
+    <header class="top-nav">
+        <div class="nav-container">
+            <div class="brand-group">
+                <div class="brand-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                        <path d="M12 6v6"></path>
+                        <path d="M9 9h6"></path>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-title">ज्ञानगंगा Digital Lib</span>
+                    <span class="brand-subtitle">Rural School Resource Management System</span>
+                </div>
+            </div>
+
+            <!-- Module Navigation Tabs -->
+            <nav class="module-nav-tabs">
+                <a href="index.html" class="module-tab active">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                    <span>Story 1: Edit & Delete Catalog</span>
+                </a>
+                <a href="story2.html" class="module-tab">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                    <span>Story 2: Book Organization</span>
+                </a>
+                <a href="story3.html" class="module-tab">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+                    <span>Story 3: Offline Reading Mode</span>
+                </a>
+                <a href="story4.html" class="module-tab">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                    <span>Story 4: AI Help & Feedback</span>
+                </a>
+                <a href="story5.html" class="module-tab">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                    <span>Story 5: Express NLP API</span>
+                </a>
+                <a href="story6.html" class="module-tab">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><polyline points="10 12 13 15 18 10"></polyline></svg>
+                    <span>Story 6: Offline Book List</span>
+                </a>
+            </nav>
+
+            <div class="nav-actions">
+                <div class="status-indicator online" title="Local Offline Sync Ready">
+                    <span class="status-dot"></span>
+                    <span class="status-text">Rural Sync: Connected</span>
+                </div>
+
+                <button class="theme-toggle-btn" id="themeToggle" title="Toggle Theme" aria-label="Toggle dark/light theme">
+                    <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                    <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+
+                <div class="user-profile">
+                    <div class="avatar">AS</div>
+                    <div class="user-info">
+                        <span class="user-name">Anita Sharma</span>
+                        <span class="user-role">Head Librarian / Teacher</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="main-layout">
+        <!-- Dashboard Header & Stats -->
+        <section class="dashboard-header">
+            <div class="header-content">
+                <div class="title-area">
+                    <div class="badge story-badge">Story 1: Resource Maintenance</div>
+                    <h1>Edit & Delete Book Catalog</h1>
+                    <p class="subtitle">Update resource metadata, modify stock count, reassign categories, or safely archive and delete books with audit history.</p>
+                </div>
+                <div class="action-area">
+                    <button class="btn btn-primary" id="openAddModalBtn">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                        </svg>
+                        <span>Add New Resource</span>
+                    </button>
+                    <button class="btn btn-outline" id="toggleTrashBtn">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="3 6 5 6 21 6"></polyline>
+                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                        </svg>
+                        <span>Recycle Bin (<span id="trashCount">0</span>)</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Stats Bar -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon icon-blue">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                    </div>
+                    <div class="stat-data">
+                        <span class="stat-value" id="statTotal">0</span>
+                        <span class="stat-label">Total Resources</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon icon-green">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </div>
+                    <div class="stat-data">
+                        <span class="stat-value" id="statAvailable">0</span>
+                        <span class="stat-label">Available for Loan</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon icon-amber">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                    </div>
+                    <div class="stat-data">
+                        <span class="stat-value" id="statBorrowed">0</span>
+                        <span class="stat-label">Currently Issued</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon icon-purple">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+                    </div>
+                    <div class="stat-data">
+                        <span class="stat-value" id="statEdits">0</span>
+                        <span class="stat-label">Edits Today</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Controls & Filters Toolbar -->
+        <section class="controls-toolbar">
+            <div class="search-box">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="text" id="searchInput" placeholder="Search by title, author, category, ISBN..." aria-label="Search resources">
+                <button class="clear-btn" id="clearSearchBtn" hidden>&times;</button>
+            </div>
+
+            <div class="filter-group">
+                <select id="categoryFilter" aria-label="Filter by Category">
+                    <option value="ALL">All Categories</option>
+                    <option value="Science & Nature">Science & Nature</option>
+                    <option value="Mathematics">Mathematics</option>
+                    <option value="Folk Tales & Literature">Folk Tales & Literature</option>
+                    <option value="Social Studies">Social Studies</option>
+                    <option value="English Reader">English Reader</option>
+                    <option value="Audiobooks & Media">Audiobooks & Media</option>
+                </select>
+
+                <select id="languageFilter" aria-label="Filter by Language">
+                    <option value="ALL">All Languages</option>
+                    <option value="Hindi">Hindi (हिंदी)</option>
+                    <option value="English">English</option>
+                    <option value="Bilingual">Bilingual (Hindi/Eng)</option>
+                    <option value="Bengali">Bengali (বাংলা)</option>
+                    <option value="Tamil">Tamil (தமிழ்)</option>
+                </select>
+
+                <select id="statusFilter" aria-label="Filter by Status">
+                    <option value="ALL">All Statuses</option>
+                    <option value="Available">Available</option>
+                    <option value="Low Stock">Low Stock</option>
+                    <option value="Out of Stock">Out of Stock</option>
+                    <option value="Maintenance">Maintenance</option>
+                </select>
+
+                <select id="sortBy" aria-label="Sort resources">
+                    <option value="title-asc">Title: A to Z</option>
+                    <option value="title-desc">Title: Z to A</option>
+                    <option value="updated-desc">Recently Updated</option>
+                    <option value="copies-desc">Most Copies Available</option>
+                </select>
+            </div>
+
+            <div class="view-toggle">
+                <button class="toggle-btn active" id="gridViewBtn" title="Grid View">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="14" width="7" height="7"></rect>
+                        <rect x="3" y="14" width="7" height="7"></rect>
+                    </svg>
+                </button>
+                <button class="toggle-btn" id="tableViewBtn" title="Table Data View">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="8" y1="6" x2="21" y2="6"></line>
+                        <line x1="8" y1="12" x2="21" y2="12"></line>
+                        <line x1="8" y1="18" x2="21" y2="18"></line>
+                        <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                        <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                        <line x1="3" y1="18" x2="3.01" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- Active Filter Pills & Results Info -->
+        <section class="results-bar">
+            <div class="results-count">
+                Showing <strong id="visibleCount">0</strong> of <span id="totalCount">0</span> books in library catalog
+            </div>
+            <div class="active-filters-chips" id="activeFiltersContainer">
+                <!-- Filter pills populated via JS -->
+            </div>
+        </section>
+
+        <!-- Catalog Container (Grid / Table) -->
+        <section class="catalog-section">
+            <!-- Grid View -->
+            <div class="books-grid" id="booksGrid">
+                <!-- Dynamic cards inserted here -->
+            </div>
+
+            <!-- Table View -->
+            <div class="books-table-container" id="booksTableContainer" hidden>
+                <table class="books-table">
+                    <thead>
+                        <tr>
+                            <th>Book / Resource</th>
+                            <th>ISBN / Code</th>
+                            <th>Category</th>
+                            <th>Language</th>
+                            <th>Grade Level</th>
+                            <th>Stock Status</th>
+                            <th>Format</th>
+                            <th class="text-right">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="booksTableBody">
+                        <!-- Dynamic table rows inserted here -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Empty State -->
+            <div class="empty-state" id="emptyState" hidden>
+                <div class="empty-icon">📚</div>
+                <h3>No Books Found</h3>
+                <p>We couldn't find any resources matching your criteria. Try adjusting search terms or clear filters.</p>
+                <button class="btn btn-outline" id="resetFiltersBtn">Reset All Filters</button>
+            </div>
+        </section>
+
+        <!-- Activity Audit Log Section -->
+        <section class="activity-log-section">
+            <div class="section-header">
+                <div class="section-title">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="12 8 12 12 14 14"></polyline>
+                        <path d="M3.05 11a9 9 0 1 1 .5 4m-.5 5v-5h5"></path>
+                    </svg>
+                    <span>Librarian Modification Log (Audit Trail)</span>
+                </div>
+                <button class="btn-text" id="clearLogBtn">Clear Log</button>
+            </div>
+            <div class="log-timeline" id="logTimeline">
+                <!-- Log entries added dynamically -->
+            </div>
+        </section>
+    </main>
+
+    <!-- EDIT / ADD BOOK MODAL -->
+    <div class="modal-backdrop" id="editModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-card modal-lg">
+            <div class="modal-header">
+                <div class="modal-title-group">
+                    <div class="modal-badge" id="modalBadge">EDIT RESOURCE</div>
+                    <h2 id="modalTitle">Edit Book Details</h2>
+                    <span class="modal-subtitle" id="modalSubtitle">ID: ISBN-978-81-7001</span>
+                </div>
+                <button class="close-modal-btn" id="closeEditModalBtn" aria-label="Close modal">&times;</button>
+            </div>
+
+            <form id="editBookForm" class="modal-body form-grid-layout">
+                <!-- Hidden Book ID -->
+                <input type="hidden" id="editBookId">
+
+                <!-- Left Column: Form Controls -->
+                <div class="form-main-fields">
+                    <div class="form-group">
+                        <label for="editTitle">Book / Resource Title <span class="required">*</span></label>
+                        <input type="text" id="editTitle" required placeholder="e.g. Panchatantra Stories & Moral Tales">
+                        <span class="form-hint">Enter full official title as printed on cover</span>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editAuthor">Author / Contributor <span class="required">*</span></label>
+                            <input type="text" id="editAuthor" required placeholder="e.g. Vishnu Sharma / NCERT">
+                        </div>
+                        <div class="form-group">
+                            <label for="editIsbn">ISBN / Barcode ID <span class="required">*</span></label>
+                            <input type="text" id="editIsbn" required placeholder="e.g. 978-81-7001-098-1">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editCategory">Category / Subject <span class="required">*</span></label>
+                            <select id="editCategory" required>
+                                <option value="Science & Nature">Science & Nature</option>
+                                <option value="Mathematics">Mathematics</option>
+                                <option value="Folk Tales & Literature">Folk Tales & Literature</option>
+                                <option value="Social Studies">Social Studies</option>
+                                <option value="English Reader">English Reader</option>
+                                <option value="Audiobooks & Media">Audiobooks & Media</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="editLanguage">Language <span class="required">*</span></label>
+                            <select id="editLanguage" required>
+                                <option value="Hindi">Hindi (हिंदी)</option>
+                                <option value="English">English</option>
+                                <option value="Bilingual">Bilingual (Hindi/Eng)</option>
+                                <option value="Bengali">Bengali (বাংলা)</option>
+                                <option value="Tamil">Tamil (தமிழ்)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editGrade">Target Grade / Level <span class="required">*</span></label>
+                            <select id="editGrade" required>
+                                <option value="Primary (Class 1-5)">Primary (Class 1-5)</option>
+                                <option value="Middle (Class 6-8)">Middle (Class 6-8)</option>
+                                <option value="Secondary (Class 9-10)">Secondary (Class 9-10)</option>
+                                <option value="Teachers & Reference">Teachers & Reference</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="editFormat">Resource Format <span class="required">*</span></label>
+                            <select id="editFormat" required>
+                                <option value="Physical Book">Physical Book</option>
+                                <option value="Digital PDF / E-Book">Digital PDF / E-Book</option>
+                                <option value="Audiobook">Audiobook</option>
+                                <option value="Interactive Quiz">Interactive Quiz</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editTotalCopies">Total Physical Copies <span class="required">*</span></label>
+                            <input type="number" id="editTotalCopies" min="0" max="500" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="editAvailableCopies">Available Copies <span class="required">*</span></label>
+                            <input type="number" id="editAvailableCopies" min="0" max="500" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editCoverUrl">Cover Image Path / URL</label>
+                        <div class="input-with-button">
+                            <input type="text" id="editCoverUrl" placeholder="assets/images/science.jpg or custom URL">
+                            <button type="button" class="btn btn-sm btn-outline" id="presetCoverBtn">Sample Cover</button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editDescription">Description & Summary</label>
+                        <textarea id="editDescription" rows="3" placeholder="Brief synopsis, learning outcome, or book summary..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editTags">Tags (comma separated)</label>
+                        <input type="text" id="editTags" placeholder="e.g. STEM, Experiments, Illustrated, Primary">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editStatus">Inventory Status <span class="required">*</span></label>
+                        <select id="editStatus" required>
+                            <option value="Available">Available (In Catalog)</option>
+                            <option value="Low Stock">Low Stock</option>
+                            <option value="Maintenance">Under Repair / Maintenance</option>
+                            <option value="Archived">Archived</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Right Column: Live Book Card Preview -->
+                <div class="form-preview-side">
+                    <div class="preview-header">Live Card Preview</div>
+                    <div class="preview-card-wrap">
+                        <div class="book-card preview-card">
+                            <div class="card-cover-wrap">
+                                <img id="previewImage" src="assets/images/science.jpg" alt="Cover Preview" onerror="this.src='https://via.placeholder.com/200x280/1a365d/ffffff?text=Book+Cover'">
+                                <span class="badge format-badge" id="previewFormatBadge">Physical Book</span>
+                                <span class="badge lang-badge" id="previewLangBadge">Hindi</span>
+                            </div>
+                            <div class="card-body">
+                                <div class="card-category" id="previewCategory">Science & Nature</div>
+                                <h3 class="card-title" id="previewTitle">Panchatantra Stories</h3>
+                                <div class="card-author" id="previewAuthor">by Vishnu Sharma</div>
+                                <div class="card-meta">
+                                    <span class="meta-tag" id="previewGrade">Primary (Class 1-5)</span>
+                                </div>
+                                <div class="stock-bar-wrap">
+                                    <div class="stock-info">
+                                        <span class="stock-label">Stock Status</span>
+                                        <span class="stock-count" id="previewStockText">5 of 5 Available</span>
+                                    </div>
+                                    <div class="progress-track">
+                                        <div class="progress-fill" id="previewStockBar" style="width: 100%;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="preview-tip">
+                        💡 Changes update live as you type. Click "Save Changes" to apply to the library database.
+                    </div>
+                </div>
+            </form>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="cancelEditBtn">Cancel</button>
+                <button type="button" class="btn btn-danger-soft" id="deleteFromEditBtn">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                    <span>Delete Resource</span>
+                </button>
+                <button type="submit" form="editBookForm" class="btn btn-primary" id="saveBookBtn">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    <span>Save Changes</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SAFE DELETE CONFIRMATION MODAL -->
+    <div class="modal-backdrop" id="deleteModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+        <div class="modal-card modal-sm">
+            <div class="modal-header danger-header">
+                <div class="danger-icon-bubble">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                        <line x1="12" y1="9" x2="12" y2="13"></line>
+                        <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                    </svg>
+                </div>
+                <div>
+                    <h2 id="deleteModalTitle">Confirm Resource Deletion</h2>
+                    <span class="danger-subtitle">Safety verification required</span>
+                </div>
+                <button class="close-modal-btn" id="closeDeleteModalBtn" aria-label="Close modal">&times;</button>
+            </div>
+
+            <div class="modal-body">
+                <div class="delete-target-card">
+                    <img id="deleteBookCover" src="" alt="Book Cover">
+                    <div class="target-info">
+                        <h4 id="deleteBookTitle">Book Title</h4>
+                        <span class="target-author" id="deleteBookAuthor">by Author</span>
+                        <span class="target-isbn" id="deleteBookIsbn">ISBN: ---</span>
+                    </div>
+                </div>
+
+                <div class="deletion-options">
+                    <label class="radio-card selected" id="softDeleteOption">
+                        <input type="radio" name="deleteMode" value="soft" checked>
+                        <div class="radio-content">
+                            <div class="radio-title">
+                                ♻️ Move to Recycle Bin (Recommended)
+                            </div>
+                            <div class="radio-desc">
+                                Keeps resource in Trash for 30 days. Teachers can restore it anytime with 1-click.
+                            </div>
+                        </div>
+                    </label>
+
+                    <label class="radio-card" id="hardDeleteOption">
+                        <input type="radio" name="deleteMode" value="hard">
+                        <div class="radio-content">
+                            <div class="radio-title text-danger">
+                                ⚠️ Permanent Purge
+                            </div>
+                            <div class="radio-desc">
+                                Irreversibly erases resource records and borrowing logs from the database.
+                            </div>
+                        </div>
+                    </label>
+                </div>
+
+                <div class="form-group" id="hardDeleteConfirmGroup" style="display: none; margin-top: 12px;">
+                    <label for="deleteConfirmInput" class="text-danger font-semibold">
+                        Type <mark id="deleteConfirmPhrase">DELETE</mark> to confirm permanent action:
+                    </label>
+                    <input type="text" id="deleteConfirmInput" placeholder="Type DELETE here...">
+                </div>
+
+                <div class="form-group" style="margin-top: 12px;">
+                    <label for="deleteReason">Reason for Deletion (Optional)</label>
+                    <select id="deleteReason">
+                        <option value="Damaged / Lost Copy">Damaged or Lost Copy</option>
+                        <option value="Outdated Curriculum">Outdated Curriculum</option>
+                        <option value="Duplicate Entry">Duplicate Catalog Entry</option>
+                        <option value="Replaced by New Edition">Replaced by New Edition</option>
+                        <option value="Other">Other / Administrative</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="cancelDeleteBtn">Cancel, Keep Book</button>
+                <button type="button" class="btn btn-danger" id="confirmDeleteBtn">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                    <span id="confirmDeleteText">Move to Recycle Bin</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- RECYCLE BIN / TRASH DRAWER -->
+    <div class="drawer-backdrop" id="trashDrawerBackdrop">
+        <div class="drawer-panel">
+            <div class="drawer-header">
+                <div>
+                    <h2>Recycle Bin (Soft Deleted Books)</h2>
+                    <span class="drawer-subtitle">Items stored here can be restored to active library catalog</span>
+                </div>
+                <button class="close-modal-btn" id="closeTrashDrawerBtn">&times;</button>
+            </div>
+
+            <div class="drawer-body" id="trashItemsList">
+                <!-- Trash items populated via JS -->
+            </div>
+
+            <div class="drawer-footer">
+                <button class="btn btn-outline" id="emptyTrashBtn">Empty Trash Permanently</button>
+                <button class="btn btn-secondary" id="closeTrashBtn">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION CONTAINER -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- JavaScript -->
+    <script src="app.js"></script>
+</body>
+</html>
