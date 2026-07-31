@@ -8,8 +8,8 @@
     "language": "English",
     "coverImage": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=400&q=80",
     "content": "Our Solar System consists of a central star called the Sun, and all the objects that travel around it. These objects include eight planets: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, and Neptune. Mercury is the closest planet to the Sun. It is very hot during the day and freezing cold at night. Venus is the brightest object in our night sky after the Moon, and it has thick clouds of acid. Earth is our home, the only planet known to harbor life and liquid water. Mars is known as the Red Planet because of its iron-rich soil. Jupiter is the largest planet, famous for its Great Red Spot, a giant storm. Saturn has beautiful rings made of ice and rock. Uranus tilts on its side as it orbits, and Neptune is a windy, blue ice giant. Beyond these planets are dwarf planets like Pluto, and millions of asteroids and comets.",
-    "borrowedCount": 19,
-    "readCount": 31,
+    "borrowedCount": 20,
+    "readCount": 34,
     "available": true
   },
   {
@@ -34,7 +34,7 @@
     "language": "English",
     "coverImage": "https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=400&q=80",
     "content": "Mathematics is not just about memorizing formulas; it is a way of thinking! Let's explore a simple puzzle. Imagine you have a basket of apples. If you double the number of apples and add 5, you get 25. How many apples did you start with? Let's solve this step by step. First, write down the equation: 2 * x + 5 = 25. Next, subtract 5 from both sides of the equation: 2 * x = 20. Finally, divide both sides by 2: x = 10. You started with 10 apples! Mathematics helps us solve real-life puzzles every day, from calculating change at a shop to measuring ingredients for cooking.",
-    "borrowedCount": 10,
+    "borrowedCount": 11,
     "readCount": 15,
     "available": true
   },

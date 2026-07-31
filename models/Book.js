@@ -8,8 +8,7 @@ const mongoose = require('mongoose');
 const BookSchema = new mongoose.Schema({
     id: {
         type: String,
-        required: true,
-        unique: true,
+        required: false,
         index: true
     },
     title: {
@@ -67,6 +66,50 @@ const BookSchema = new mongoose.Schema({
     description: {
         type: String,
         default: ''
+    },
+    content: {
+        type: String,
+        default: ''
+    },
+    borrowedCount: {
+        type: Number,
+        default: 0
+    },
+    readCount: {
+        type: Number,
+        default: 0
+    },
+    available: {
+        type: Boolean,
+        default: true
+    },
+    fileId: {
+        type: String,
+        default: ''
+    },
+    fileName: {
+        type: String,
+        default: ''
+    },
+    fileType: {
+        type: String,
+        default: ''
+    },
+    fileSize: {
+        type: Number,
+        default: 0
+    },
+    fileUrl: {
+        type: String,
+        default: ''
+    },
+    allowedGrades: {
+        type: [String],
+        default: ['All']
+    },
+    allowedGroups: {
+        type: [String],
+        default: ['All']
     },
     totalCopies: {
         type: Number,

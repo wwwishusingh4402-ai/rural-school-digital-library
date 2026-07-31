@@ -63,7 +63,7 @@ const bookSchema = new mongoose.Schema({
   allowedGroups: { type: [String], default: ['All'] }
 }, { timestamps: true });
 
-const Book = mongoose.model('Book', bookSchema);
+const Book = mongoose.models.Book || mongoose.model('Book', bookSchema);
 
 // Student Progress Schema
 const studentProgressSchema = new mongoose.Schema({
@@ -80,7 +80,7 @@ const studentProgressSchema = new mongoose.Schema({
   status: { type: String, default: 'In Progress' }
 }, { timestamps: true });
 
-const StudentProgress = mongoose.model('StudentProgress', studentProgressSchema);
+const StudentProgress = mongoose.models.StudentProgress || mongoose.model('StudentProgress', studentProgressSchema);
 
 // Helper to get student progress (from DB or File)
 async function getStudentProgressFromStorage() {
@@ -958,6 +958,10 @@ app.get('/api/dashboard/filters', async (req, res) => {
   }
 });
 
-app.listen(PORT, () => {
-  console.log(`Server is running on port ${PORT}`);
-});
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`Server is running on port ${PORT}`);
+  });
+}
+
+module.exports = app;

@@ -8,6 +8,8 @@ const express = require('express');
 const cors = require('cors');
 const mongoose = require('mongoose');
 const crypto = require('crypto');
+const path = require('path');
+const fs = require('fs');
 
 // Import Mongoose Models
 const StudentProgress = require('./models/StudentProgress');
@@ -22,7 +24,7 @@ const PORT = process.env.PORT || 5000;
 const MONGO_URI = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/rural_school_digital_lib';
 
 let isMongoConnected = false;
-let inMemoryProgressStore = [];
+let inMemoryProgressStore = getOriginalProgressRecords();
 
 // Pre-seeded Demo Users (In-Memory & MongoDB Sync)
 const DEMO_USERS = [
@@ -91,6 +93,8 @@ app.use(express.json({ limit: '2mb' }));
 
 // Serve static frontend assets & HTML pages
 app.use(express.static(__dirname));
+app.use('/app', express.static(path.join(__dirname, 'frontend', 'dist')));
+app.use('/frontend/dist', express.static(path.join(__dirname, 'frontend', 'dist')));
 
 // Middleware: Request Logger
 app.use((req, res, next) => {
@@ -661,37 +665,66 @@ app.get('/api/v1/progress/all', async (req, res) => {
     } catch (error) { return res.status(500).json({ success: false, error: error.message }); }
 });
 
-// STORY 14 & 26 ENHANCEMENT: Catalog books supporting all 28 Stories
-const ENHANCED_BOOKS_CATALOG = [
-    { id: 'b1', title: 'विज्ञान ज्ञान - भाग १ (Science Discoveries)', author: 'डाॅ. ए.पी.जे. अब्दुल कलाम', category: 'Science', language: 'hi', pageCount: 140, pubYear: 2021, popularity: 4.9, level: 'Class 5-8', coverImage: 'https://images.unsplash.com/photo-1532012197267-da84d127e765?auto=format&fit=crop&w=400&q=75', shortDesc: 'Explore foundational science, solar system concepts, and physics for rural school students in simple Hindi.' },
-    { id: 'b2', title: 'Basic Mathematics & Logic', author: 'Srinivasa Ramanujan Inst.', category: 'Mathematics', language: 'en', pageCount: 180, pubYear: 2020, popularity: 4.8, level: 'Class 6-10', coverImage: 'https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=400&q=75', shortDesc: 'Interactive arithmetic, fractions, geometry principles, and problem solving step-by-step.' },
-    { id: 'b3', title: 'पर्यावरण एवं जैव विविधता (Environment)', author: 'सुनीता नारायण', category: 'Environmental', language: 'hi', pageCount: 110, pubYear: 2022, popularity: 4.6, level: 'Class 3-7', coverImage: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=400&q=75', shortDesc: 'Understanding trees, clean water, recycling, and rural ecology conservation in North India.' },
-    { id: 'b4', title: 'आनंदकथा: पंचतंत्र की कहानियां', author: 'विष्णु शर्मा', category: 'Literature', language: 'hi', pageCount: 95, pubYear: 2018, popularity: 4.95, level: 'Class 1-5', coverImage: 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=400&q=75', shortDesc: 'Timeless Panchatantra moral fables retold in simple language with colorful illustrations.' },
-    { id: 'b5', title: 'English Grammar & Vocabulary Companion', author: 'Prof. R. K. Sharma', category: 'Language', language: 'en', pageCount: 160, pubYear: 2019, popularity: 4.5, level: 'Class 5-10', coverImage: 'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=400&q=75', shortDesc: 'Essential verbs, sentence formation, spoken English practice, and daily vocabulary building.' },
-    { id: 'b6', title: 'भारतीय इतिहास परिचय (Indian History)', author: 'प्रो. रोमिला थापर', category: 'History', language: 'hi', pageCount: 220, pubYear: 2017, popularity: 4.7, level: 'Class 8-12', coverImage: 'https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=400&q=75', shortDesc: 'Ancient civilisations, freedom movement, national heroes, and cultural heritage of India.' },
-    { id: 'b7', title: 'डिजिटल साक्षरता मार्गदर्शिका (Digital Literacy)', author: 'ग्रामीण शिक्षा मिशन', category: 'Technology', language: 'hi', pageCount: 130, pubYear: 2023, popularity: 4.85, level: 'All Classes', coverImage: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=400&q=75', shortDesc: 'Computer basics, internet safety, smartphone utility, and e-learning resources for students.' },
-    { id: 'b8', title: 'मराठी भाषा आणि व्याकरण (Marathi Grammar)', author: 'वीणा देशपांडे', category: 'Language', language: 'mr', pageCount: 145, pubYear: 2021, popularity: 4.6, level: 'Class 4-8', coverImage: 'https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=400&q=75', shortDesc: 'मराठी व्याकरण, शब्दसंपदा, आणि सुलभ निबंध लेखन पद्धती.' },
-    { id: 'b9', title: 'বাংলা সহজ পাঠ (Bengali Sahaj Path)', author: 'रवीन्द्रनाथ टैगोर', category: 'Literature', language: 'bn', pageCount: 105, pubYear: 2016, popularity: 4.9, level: 'Class 1-4', coverImage: 'https://images.unsplash.com/photo-1476275466078-4007374efbbe?auto=format&fit=crop&w=400&q=75', shortDesc: 'ছোটদের সহজ পাঠ, সুন্দর ব্যাকরণ ও वर्ण পরিচয় গল্প।' },
-    { id: 'b10', title: 'Health, Sanitation & Solar Energy', author: 'National Rural Health Council', category: 'Health', language: 'en', pageCount: 125, pubYear: 2022, popularity: 4.4, level: 'Class 6-10', coverImage: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=400&q=75', shortDesc: 'Hygiene practices, nutrition for young children, clean solar light setup, and community health.' },
-    { id: 'b11', title: 'कृषि विज्ञान और मृदा स्वास्थ्य (Agriculture Science)', author: 'डाॅ. एम. एस. स्वामीनाथन संस्थान', category: 'Agriculture', language: 'hi', pageCount: 175, pubYear: 2020, popularity: 4.75, level: 'Class 7-12', coverImage: 'https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=400&q=75', shortDesc: 'Crop rotation, organic farming techniques, rainfall forecasting, and modern soil testing.' },
-    { id: 'b12', title: 'Stories of Great Indian Scientists', author: 'Dr. Vikram Sarabhai Foundation', category: 'Biography', language: 'en', pageCount: 150, pubYear: 2019, popularity: 4.88, level: 'Class 5-10', coverImage: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=400&q=75', shortDesc: 'Inspiring life journeys of Homi Bhabha, C.V. Raman, J.C. Bose, and Kalpana Chawla.' },
-    { id: 'b13', title: 'Low-Bandwidth Digital Library Guide', author: 'Rural Digital Lib Team', category: 'Technology', language: 'en', pageCount: 115, pubYear: 2024, popularity: 4.7, level: 'All Classes', coverImage: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=400&q=75', shortDesc: 'Optimizing web pages and media for low-bandwidth village internet.' },
-    { id: 'b14', title: 'Real-Time Book Search & Filter Master', author: 'Library Tech Group', category: 'Technology', language: 'en', pageCount: 140, pubYear: 2024, popularity: 4.8, level: 'Class 5-10', coverImage: 'https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=400&q=75', shortDesc: 'Instant multi-criteria search and query filtering engine.' },
-    { id: 'b15', title: 'Offline Reading Mode & Distraction-Free Reader', author: 'EdTech Foundation', category: 'Literature', language: 'en', pageCount: 130, pubYear: 2024, popularity: 4.9, level: 'Class 1-8', coverImage: 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=400&q=75', shortDesc: 'Cached offline ebook reader with progress saving.' },
-    { id: 'b16', title: 'Catalog Management & RBAC Permissions', author: 'Admin Systems', category: 'Technology', language: 'en', pageCount: 160, pubYear: 2024, popularity: 4.65, level: 'Class 8-12', coverImage: 'https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=400&q=75', shortDesc: 'Role-based access control for librarians and teachers.' },
-    { id: 'b17', title: 'Automatic Reading Progress Auto-Sync', author: 'Sync Engine Core', category: 'Technology', language: 'en', pageCount: 120, pubYear: 2024, popularity: 4.75, level: 'All Classes', coverImage: 'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=400&q=75', shortDesc: 'Background progress sync across offline and online sessions.' },
-    { id: 'b18', title: 'Offline Storage Manager & Cache Inspector', author: 'IndexedDB Labs', category: 'Technology', language: 'en', pageCount: 110, pubYear: 2024, popularity: 4.6, level: 'Class 6-10', coverImage: 'https://images.unsplash.com/photo-1532012197267-da84d127e765?auto=format&fit=crop&w=400&q=75', shortDesc: 'Managing offline storage space and browser caches.' },
-    { id: 'b19', title: 'Multilingual i18n Translation Handbook', author: 'i18n Society', category: 'Language', language: 'hi', pageCount: 155, pubYear: 2024, popularity: 4.85, level: 'Class 4-10', coverImage: 'https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=400&q=75', shortDesc: 'Language switching for Hindi, Marathi, Bengali, Tamil, and Telugu.' },
-    { id: 'b20', title: 'Enterprise Book Organization Dashboard', author: 'Rural Education Trust', category: 'Technology', language: 'en', pageCount: 190, pubYear: 2024, popularity: 4.9, level: 'All Classes', coverImage: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=400&q=75', shortDesc: 'Comprehensive dashboard analytics and stock management.' },
-    { id: 'b21', title: 'Production Hugging Face Transformer Guide', author: 'AI Research Lab', category: 'Science', language: 'en', pageCount: 210, pubYear: 2025, popularity: 4.95, level: 'Class 8-12', coverImage: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=400&q=75', shortDesc: 'Deploying lightweight NLP models for rural education.' },
-    { id: 'b22', title: 'Enterprise Book Browsing & Infinite Scroll', author: 'UI/UX Engineers', category: 'Literature', language: 'en', pageCount: 145, pubYear: 2025, popularity: 4.8, level: 'All Classes', coverImage: 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=400&q=75', shortDesc: 'Seamless infinite scrolling library grid.' },
-    { id: 'b23', title: 'Material Design Search & Filter Sidebar', author: 'Design System Team', category: 'Technology', language: 'en', pageCount: 135, pubYear: 2025, popularity: 4.75, level: 'Class 5-10', coverImage: 'https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=400&q=75', shortDesc: 'Modern sidebar filters and search highlighting.' },
-    { id: 'b24', title: 'Student Book Requests & Peer Upvoting Engine', author: 'Student Voice Council', category: 'Social Studies', language: 'hi', pageCount: 125, pubYear: 2025, popularity: 4.92, level: 'Class 6-12', coverImage: 'https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=400&q=75', shortDesc: 'Empowering students to request books and vote on library acquisitions.' },
-    { id: 'b25', title: 'Secure Book Editing & Audit Log Engine', author: 'Security Operations', category: 'Technology', language: 'en', pageCount: 170, pubYear: 2025, popularity: 4.85, level: 'All Classes', coverImage: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=400&q=75', shortDesc: 'Soft delete, trash bin recovery, and full audit tracking.' },
-    { id: 'b26', title: 'High-Performance Paginated Book Browsing', author: 'Performance Core', category: 'Technology', language: 'en', pageCount: 150, pubYear: 2025, popularity: 4.88, level: 'All Classes', coverImage: 'https://images.unsplash.com/photo-1532012197267-da84d127e765?auto=format&fit=crop&w=400&q=75', shortDesc: 'Fast pagination with WebP images and low-data modes.' },
-    { id: 'b27', title: 'Hugging Face Transformer NLP Service v4', author: 'AI Services Division', category: 'Science', language: 'hi', pageCount: 200, pubYear: 2026, popularity: 4.96, level: 'Class 6-12', coverImage: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=400&q=75', shortDesc: 'Multi-lingual Hugging Face text explanation engine v4.' },
-    { id: 'b28', title: 'Responsive AI Explanation Display & Rating', author: 'AI Interaction Team', category: 'Science', language: 'en', pageCount: 165, pubYear: 2026, popularity: 4.98, level: 'All Classes', coverImage: 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=400&q=75', shortDesc: 'Modal popups, collapsible sidebars, and helpfulness rating analytics.' }
-];
+function getOriginalProgressRecords() {
+    try {
+        const fs = require('fs');
+        const path = require('path');
+        const progressPath = path.join(__dirname, 'backend', 'data', 'student_progress.json');
+        if (fs.existsSync(progressPath)) {
+            const raw = fs.readFileSync(progressPath, 'utf8');
+            return JSON.parse(raw);
+        }
+    } catch (e) {
+        console.error('[Progress Load Warning]', e.message);
+    }
+    return [];
+}
+
+function getOriginalBooksCatalog() {
+    try {
+        const fs = require('fs');
+        const path = require('path');
+        const booksPath = path.join(__dirname, 'backend', 'data', 'books.json');
+        if (fs.existsSync(booksPath)) {
+            const raw = fs.readFileSync(booksPath, 'utf8');
+            const list = JSON.parse(raw);
+            return list.map((b, idx) => ({
+                id: b._id || b.id || `b${idx + 1}`,
+                _id: b._id || b.id || `b${idx + 1}`,
+                title: b.title,
+                author: b.author,
+                category: b.category,
+                description: b.description,
+                shortDesc: b.description,
+                language: (b.language === 'Hindi' || b.language === 'hi') ? 'hi' : 'en',
+                languageDisplay: b.language || 'English',
+                pageCount: b.pageCount || 120,
+                pubYear: b.pubYear || 2023,
+                popularity: b.popularityScore || ((b.borrowedCount || 0) + (b.readCount || 0)) || 4.8,
+                level: b.level || 'All Classes',
+                coverImage: b.coverImage || 'assets/images/science.jpg',
+                coverUrl: b.coverImage || 'assets/images/science.jpg',
+                content: b.content || '',
+                borrowedCount: b.borrowedCount || 0,
+                readCount: b.readCount || 0,
+                available: b.available !== false,
+                allowedGrades: b.allowedGrades || ['All'],
+                allowedGroups: b.allowedGroups || ['All'],
+                fileId: b.fileId,
+                fileName: b.fileName,
+                fileType: b.fileType,
+                fileSize: b.fileSize,
+                fileUrl: b.fileUrl
+            }));
+        }
+    } catch (e) {
+        console.error('[Catalog Load Warning]', e.message);
+    }
+    return [];
+}
+
+inMemoryProgressStore = getOriginalProgressRecords();
+let ENHANCED_BOOKS_CATALOG = getOriginalBooksCatalog();
 
 app.get('/api/v1/search/suggestions', (req, res) => {
     const q = (req.query.q || '').trim().toLowerCase();
@@ -1289,6 +1322,20 @@ app.get('/api/v1/explanation/analytics', (req, res) => {
         recentFeedback: EXPLANATION_FEEDBACK_STORE.slice(0, 5)
     });
 });
+
+// Mount Teammate's backend API router for full feature integration
+try {
+    const backendApp = require('./backend/server');
+    app.use(backendApp);
+} catch (e) {
+    console.warn('[Backend Bridge Warning] Could not mount backend/server.js:', e.message);
+}
+
+// React App SPA Route Handler
+app.get('/app*', (req, res) => {
+    res.sendFile(path.join(__dirname, 'frontend', 'dist', 'index.html'));
+});
+
 // 404 Handler for Unmatched API Endpoints
 app.use('/api/*', (req, res) => {
     return res.status(404).json({

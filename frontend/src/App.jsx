@@ -5,6 +5,12 @@ import TeacherDashboard from './TeacherDashboard';
 import StudentProgress from './StudentProgress';
 import UploadForm from './UploadForm';
 import PermissionsModal from './PermissionsModal';
+import StoriesShowcase from './StoriesShowcase';
+import StudentPortal from './StudentPortal';
+import EducatorConsole from './EducatorConsole';
+import AdminConsole from './AdminConsole';
+import UserProfile from './UserProfile';
+import LoginPortal from './LoginPortal';
 import { isBookCached, autoCachePopularBooks } from './offlineCache';
 import { isWordDifficult, getSuggestedDifficultWords } from './difficultyDetector';
 
@@ -20,7 +26,13 @@ const i18n = {
     cacheTab: '💾 Offline & Cache',
     progressTab: '📈 Student Progress',
     dashboardTab: '📊 Teacher Dashboard',
-    manageTab: '✏️ Manage Collection (Teachers)',
+    manageTab: '✏️ Manage Collection',
+    portalGeneralTab: '🏠 General Library Dashboard',
+    portalStudentTab: '👨‍🎓 Student Learning Portal',
+    portalEducatorTab: '👨‍🏫 Educator & Teacher Console',
+    portalAdminTab: '⚙️ Enterprise Admin Console',
+    portalProfileTab: '👤 User Profile & Security',
+    portalLoginTab: '🔑 Authentication/Login',
     searchPlaceholder: 'Search books, authors, description...',
     borrowBtn: '📥 Borrow Book',
     borrowingBtn: '⏳ Borrowing...',
@@ -99,7 +111,13 @@ const i18n = {
     cacheTab: '💾 ऑफ़लाइन एवं कैश',
     progressTab: '📈 छात्र प्रगति',
     dashboardTab: '📊 शिक्षक डैशबोर्ड',
-    manageTab: '✏️ संग्रह प्रबंधन (शिक्षक)',
+    manageTab: '✏️ संग्रह प्रबंधन',
+    portalGeneralTab: '🏠 सामान्य पुस्तकालय डैशबोर्ड',
+    portalStudentTab: '👨‍🎓 छात्र शिक्षण पोर्टल',
+    portalEducatorTab: '👨‍🏫 शिक्षक एवं शिक्षक कंसोल',
+    portalAdminTab: '⚙️ एंटरप्राइज़ एडमिन कंसोल',
+    portalProfileTab: '👤 उपयोगकर्ता प्रोफाइल और सुरक्षा',
+    portalLoginTab: '🔑 प्रमाणीकरण / लॉगिन',
     searchPlaceholder: 'पुस्तकें, लेखक, विवरण खोजें...',
     borrowBtn: '📥 पुस्तक उधार लें',
     borrowingBtn: '⏳ उधार ले रहे हैं...',
@@ -187,7 +205,20 @@ function App() {
   const [error, setError] = useState(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
-  const [activeTab, setActiveTab] = useState('browse'); // 'browse' or 'manage'
+  const [activeTab, setActiveTab] = useState(() => {
+    const params = new URLSearchParams(window.location.search);
+    const tabParam = params.get('tab');
+    if (tabParam) {
+      if (tabParam === 'dashboard.html' || tabParam === 'portal-general') return 'portal-general';
+      if (tabParam === 'student-dashboard.html' || tabParam === 'portal-student') return 'portal-student';
+      if (tabParam === 'teacher-dashboard.html' || tabParam === 'portal-educator') return 'portal-educator';
+      if (tabParam === 'admin-dashboard.html' || tabParam === 'portal-admin') return 'portal-admin';
+      if (tabParam === 'profile.html' || tabParam === 'portal-profile') return 'portal-profile';
+      if (tabParam === 'login.html' || tabParam === 'portal-login') return 'portal-login';
+      return tabParam;
+    }
+    return 'browse';
+  });
   
   // Connection & Cache States
   const [isOnline, setIsOnline] = useState(navigator.onLine);
@@ -731,6 +762,8 @@ function App() {
             <span>{isOnline ? t('online') : t('offlineMode')}</span>
           </div>
 
+
+
           {/* Language Toggle Button */}
           <button 
             className="btn-secondary lang-toggle-btn" 
@@ -897,7 +930,7 @@ function App() {
 
       {/* Tab Selectors */}
       <div className="controls-row">
-        <div className="tab-buttons">
+        <div className="tab-buttons" style={{ display: 'flex', flexWrap: 'wrap', gap: '4px' }}>
           <button 
             className={`tab-btn ${activeTab === 'browse' ? 'active' : ''}`}
             onClick={() => { setActiveTab('browse'); setFormSuccess(''); setBorrowMessage(null); }}
@@ -927,6 +960,42 @@ function App() {
             onClick={() => { setActiveTab('manage'); setBorrowMessage(null); }}
           >
             {t('manageTab')}
+          </button>
+          <button 
+            className={`tab-btn ${activeTab === 'portal-general' ? 'active' : ''}`}
+            onClick={() => { setActiveTab('portal-general'); setBorrowMessage(null); }}
+          >
+            {t('portalGeneralTab')}
+          </button>
+          <button 
+            className={`tab-btn ${activeTab === 'portal-student' ? 'active' : ''}`}
+            onClick={() => { setActiveTab('portal-student'); setBorrowMessage(null); }}
+          >
+            {t('portalStudentTab')}
+          </button>
+          <button 
+            className={`tab-btn ${activeTab === 'portal-educator' ? 'active' : ''}`}
+            onClick={() => { setActiveTab('portal-educator'); setBorrowMessage(null); }}
+          >
+            {t('portalEducatorTab')}
+          </button>
+          <button 
+            className={`tab-btn ${activeTab === 'portal-admin' ? 'active' : ''}`}
+            onClick={() => { setActiveTab('portal-admin'); setBorrowMessage(null); }}
+          >
+            {t('portalAdminTab')}
+          </button>
+          <button 
+            className={`tab-btn ${activeTab === 'portal-profile' ? 'active' : ''}`}
+            onClick={() => { setActiveTab('portal-profile'); setBorrowMessage(null); }}
+          >
+            {t('portalProfileTab')}
+          </button>
+          <button 
+            className={`tab-btn ${activeTab === 'portal-login' ? 'active' : ''}`}
+            onClick={() => { setActiveTab('portal-login'); setBorrowMessage(null); }}
+          >
+            {t('portalLoginTab')}
           </button>
         </div>
 
@@ -1310,6 +1379,36 @@ function App() {
             </div>
           </details>
         </section>
+      )}
+
+      {/* Application Portals Content (Connected to Native Components) */}
+      {activeTab === 'portal-general' && (
+        <StoriesShowcase language={uiLang} />
+      )}
+
+      {activeTab === 'portal-student' && (
+        <StudentPortal language={uiLang} userRole={userRole} />
+      )}
+
+      {activeTab === 'portal-educator' && (
+        <EducatorConsole language={uiLang} />
+      )}
+
+      {activeTab === 'portal-admin' && (
+        <AdminConsole language={uiLang} />
+      )}
+
+      {activeTab === 'portal-profile' && (
+        <UserProfile language={uiLang} userRole={userRole} />
+      )}
+
+      {activeTab === 'portal-login' && (
+        <LoginPortal 
+          language={uiLang} 
+          onLoginSuccess={(u) => {
+            if (u && u.role) setUserRole(u.role);
+          }} 
+        />
       )}
 
       {/* Book Reader Modal */}

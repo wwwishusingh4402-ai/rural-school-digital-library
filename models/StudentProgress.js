@@ -48,6 +48,10 @@ const StudentProgressSchema = new mongoose.Schema({
         required: true,
         default: 'Student'
     },
+    class: {
+        type: String,
+        default: 'Class 6'
+    },
     bookId: {
         type: String,
         required: true,
@@ -65,6 +69,10 @@ const StudentProgressSchema = new mongoose.Schema({
         default: 1,
         min: 1
     },
+    pagesRead: {
+        type: Number,
+        default: 0
+    },
     totalPages: {
         type: Number,
         required: true,
@@ -76,6 +84,24 @@ const StudentProgressSchema = new mongoose.Schema({
         default: 0,
         min: 0,
         max: 100
+    },
+    completionPercentage: {
+        type: Number,
+        default: 0,
+        min: 0,
+        max: 100
+    },
+    minutesSpent: {
+        type: Number,
+        default: 0
+    },
+    lastReadDate: {
+        type: String,
+        default: ''
+    },
+    status: {
+        type: String,
+        default: 'In Progress'
     },
     completed: {
         type: Boolean,

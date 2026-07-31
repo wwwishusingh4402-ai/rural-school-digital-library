@@ -5,7 +5,8 @@
 
 (function () {
     const currentPath = window.location.pathname;
-    const isLoginPage = currentPath.endsWith('login.html') || currentPath.endsWith('/login');
+    const publicPages = ['index.html', 'about.html', 'help.html', 'contact.html', 'privacy.html', 'terms.html', 'login.html'];
+    const isPublicPage = publicPages.some(page => currentPath.endsWith(page) || currentPath.endsWith('/' + page) || currentPath === '/' || currentPath.endsWith('/index'));
 
     let sessionRaw = localStorage.getItem('rural_lib_user') || sessionStorage.getItem('rural_lib_user');
     let currentUser = null;
@@ -18,14 +19,14 @@
         }
     }
 
-    if (!currentUser && !isLoginPage) {
+    if (!currentUser && !isPublicPage) {
         // Redirect unauthenticated user to login.html
         console.warn('[AuthGuard] Unauthenticated access attempt. Redirecting to login.html...');
         window.location.href = 'login.html';
         return;
     }
 
-    if (currentUser && isLoginPage) {
+    if (currentUser && currentPath.endsWith('login.html')) {
         // If already logged in and visiting login page, redirect to appropriate dashboard
         const redirectUrl = currentUser.role === 'teacher' ? 'teacher-dashboard.html' : 'student-dashboard.html';
         window.location.href = redirectUrl;
@@ -33,7 +34,7 @@
     }
 
     // STRICT RBAC ROUTE GUARD FOR STUDENTS
-    const teacherOnlyPages = ['admin-dashboard.html', 'teacher-dashboard.html', 'index.html', 'story20.html', 'story25.html', 'story8.html', 'story16.html'];
+    const teacherOnlyPages = ['admin-dashboard.html', 'teacher-dashboard.html', 'story20.html', 'story25.html', 'story16.html'];
     const isTeacherOnlyPage = teacherOnlyPages.some(page => currentPath.endsWith(page) || currentPath.endsWith('/' + page));
 
     if (currentUser && currentUser.role === 'student' && isTeacherOnlyPage) {

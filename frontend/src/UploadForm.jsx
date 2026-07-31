@@ -200,7 +200,7 @@ function UploadForm({ onUploadSuccess, isOnline, t, uiLang }) {
   return (
     <div className="upload-form-card">
       <div className="upload-header">
-        <h2>📤 {uiLang === 'hi' ? 'डिजिटल पुस्तकें एवं संसाधन अपलोड करें (Story 9)' : 'Upload Digital Books & Educational Resources'}</h2>
+        <h2>📤 {uiLang === 'hi' ? 'डिजिटल पुस्तकें एवं संसाधन अपलोड करें' : 'Upload Digital Books & Educational Resources'}</h2>
         <p className="upload-subtitle">
           {uiLang === 'hi'
             ? 'शिक्षकों और पुस्तकालयाध्यक्षों के लिए PDF/EPUB फ़ाइलें और मेटाडेटा डिजिटल लाइब्रेरी में जोड़ने की सुविधा।'
